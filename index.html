@@ -3406,6 +3406,84 @@
       color: var(--text-muted);
       line-height: 1.5;
     }
+    /* Quản lý danh mục phần thưởng */
+    #rewardCatManagerBackdrop {
+      z-index: 95;
+    }
+    .reward-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+    .reward-cat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+    }
+    .reward-cat-row.is-editing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .reward-cat-icon-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .reward-cat-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .reward-cat-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .reward-cat-count {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .reward-cat-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .reward-cat-form-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--bg-surface-2);
+    }
+    .reward-cat-form-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    .reward-cat-inline-grid {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
@@ -4338,6 +4416,7 @@
           </div>
           <div class="reward-hero-actions">
             <button type="button" class="btn btn-primary btn-sm" id="openAddRewardBtn" data-i18n="rew_btn_add">+ Thêm phần thưởng</button>
+            <button type="button" class="btn btn-sm" id="openManageRewardCatsBtn" data-i18n="rew_btn_manage_cats">🏷️ Quản lý danh mục</button>
             <button type="button" class="btn btn-sm" id="rewardResetDefaultBtn" data-i18n="rew_btn_reset_default">Khôi phục mẫu</button>
           </div>
         </div>
@@ -5037,14 +5116,11 @@
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label" for="rewInputCategory" data-i18n="rew_lbl_cat">Danh mục</label>
-            <select class="form-input" id="rewInputCategory">
-              <option value="food" data-i18n="rew_cat_food">🧋 Đồ ăn &amp; uống</option>
-              <option value="fun" data-i18n="rew_cat_fun">🎬 Giải trí</option>
-              <option value="rest" data-i18n="rew_cat_rest">🛌 Nghỉ ngơi</option>
-              <option value="shop" data-i18n="rew_cat_shop">🛍️ Mua sắm</option>
-              <option value="other" data-i18n="rew_cat_other">✨ Khác</option>
-            </select>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
+              <label class="form-label" for="rewInputCategory" data-i18n="rew_lbl_cat" style="margin:0;">Danh mục</label>
+              <button type="button" class="btn btn-xs" id="rewQuickManageCatsBtn" data-i18n="rew_btn_quick_cats" data-i18n-title="rew_btn_quick_cats_title" title="Thêm / sửa / xóa danh mục">⚙️ Sửa</button>
+            </div>
+            <select class="form-input" id="rewInputCategory"></select>
           </div>
         </div>
         <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -5102,6 +5178,63 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-sm" id="rewConfirmCancelBtn">Hủy</button>
         <button type="button" class="btn btn-primary btn-sm" id="rewConfirmOkBtn">Đổi ngay 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARD CATEGORY MANAGER MODAL (THÊM / SỬA / XÓA DANH MỤC) -->
+  <div class="modal-backdrop" id="rewardCatManagerBackdrop" role="dialog" aria-modal="true" aria-labelledby="rewardCatManagerTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="rewardCatManagerTitle" data-i18n="rew_cat_mgr_title">🏷️ Quản lý danh mục phần thưởng</h3>
+          <div style="font-size:12px; color:var(--text-muted);" id="rewardCatManagerSub" data-i18n="rew_cat_mgr_sub">Thêm mới, đổi tên, đổi icon, sắp xếp hoặc xóa danh mục</div>
+        </div>
+        <button type="button" class="icon-btn" id="rewardCatManagerCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="reward-cat-list" id="rewardCatList"></div>
+
+      <form id="rewardCatForm" class="reward-cat-form-box">
+        <input type="hidden" id="rewCatEditId" value="" />
+        <div class="reward-cat-form-title" id="rewCatFormHeading">+ Thêm danh mục mới</div>
+        <div class="reward-cat-inline-grid">
+          <div>
+            <label class="label" for="rewCatIconInput" data-i18n="rew_cat_lbl_icon">Icon</label>
+            <input type="text" class="input" id="rewCatIconInput" maxlength="8" value="✨" style="text-align:center; font-size:17px; padding:6px;" />
+          </div>
+          <div>
+            <label class="label" for="rewCatNameInput" data-i18n="rew_cat_lbl_name">Tên danh mục</label>
+            <input type="text" class="input" id="rewCatNameInput" required maxlength="40" data-i18n-placeholder="rew_cat_ph_name" placeholder="VD: Du lịch, Sách truyện, Làm đẹp..." style="padding:7px 10px;" />
+          </div>
+        </div>
+
+        <div class="reward-emoji-presets" id="rewCatEmojiPresets" style="margin-bottom:10px;">
+          <button type="button" class="reward-emoji-btn" data-catemoji="🧋">🧋</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🎬">🎬</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🛌">🛌</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🛍️">🛍️</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🎮">🎮</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="📚">📚</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="💄">💄</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="✈️">✈️</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🎵">🎵</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🌸">🌸</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="🏆">🏆</button>
+          <button type="button" class="reward-emoji-btn" data-catemoji="✨">✨</button>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-sm" id="rewCatCancelEditBtn" style="display:none;" data-i18n="rew_cat_btn_cancel_edit">Hủy sửa</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="rewCatSaveBtn">+ Thêm danh mục</button>
+        </div>
+      </form>
+
+      <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="rewCatResetDefaultBtn" data-i18n="rew_cat_btn_reset">↺ Khôi phục mặc định</button>
+        <button type="button" class="btn btn-primary btn-sm" id="rewardCatManagerDoneBtn" data-i18n="rew_cat_btn_done">Xong</button>
       </div>
     </div>
   </div>
@@ -5194,6 +5327,17 @@
         rew_title: 'Cửa hàng Phần thưởng',
         rew_sub: 'Đổi tim tích lũy từ học tập (chỉ tiêu ngày, từ vựng, ôn tập, chuỗi Streak) lấy phần thưởng tự đặt. Tim bấm "Gửi tim 💖" không tính vào số dư đổi thưởng.',
         rew_btn_add: '+ Thêm phần thưởng',
+        rew_btn_manage_cats: '🏷️ Quản lý danh mục',
+        rew_btn_quick_cats: '⚙️ Sửa',
+        rew_btn_quick_cats_title: 'Thêm / sửa / xóa danh mục',
+        rew_cat_mgr_title: '🏷️ Quản lý danh mục phần thưởng',
+        rew_cat_mgr_sub: 'Thêm mới, đổi tên, đổi icon, sắp xếp hoặc xóa danh mục',
+        rew_cat_lbl_icon: 'Icon',
+        rew_cat_lbl_name: 'Tên danh mục',
+        rew_cat_ph_name: 'VD: Du lịch, Sách truyện, Làm đẹp...',
+        rew_cat_btn_cancel_edit: 'Hủy sửa',
+        rew_cat_btn_reset: '↺ Khôi phục mặc định',
+        rew_cat_btn_done: 'Xong',
         rew_btn_reset_default: 'Khôi phục mẫu',
         rew_kpi_avail: 'Tim khả dụng đổi quà',
         rew_kpi_avail_note: 'Đã trừ tim từ nút Gửi tim',
@@ -5528,6 +5672,17 @@
         rew_title: 'ご褒美ショップ',
         rew_sub: '学習（目標達成・単語・復習・連続記録）で貯めたハートをご褒美と交換できます。「ハートを送る 💖」分のハートは交換残高に含まれません。',
         rew_btn_add: '+ ご褒美を追加',
+        rew_btn_manage_cats: '🏷️ カテゴリ管理',
+        rew_btn_quick_cats: '⚙️ 管理',
+        rew_btn_quick_cats_title: 'カテゴリの追加・編集・削除',
+        rew_cat_mgr_title: '🏷️ ご褒美カテゴリの管理',
+        rew_cat_mgr_sub: 'カテゴリの追加・名前変更・アイコン変更・並び替え・削除ができます',
+        rew_cat_lbl_icon: 'アイコン',
+        rew_cat_lbl_name: 'カテゴリ名',
+        rew_cat_ph_name: '例: 旅行、本・マンガ、美容...',
+        rew_cat_btn_cancel_edit: '編集をキャンセル',
+        rew_cat_btn_reset: '↺ デフォルトに戻す',
+        rew_cat_btn_done: '完了',
         rew_btn_reset_default: '初期リストに戻す',
         rew_kpi_avail: '交換可能ハート',
         rew_kpi_avail_note: '応援送信ハートを除く残高',
@@ -6201,7 +6356,49 @@
       { id: 'rew_shop',    icon: '🛍️', name: 'Mua 1 món đồ nhỏ tự thưởng', cost: 250, category: 'shop', desc: 'Sticker, văn phòng phẩm, mỹ phẩm hoặc món nhỏ trong wishlist.', maxRedemptions: 0 }
     ];
 
-    function normalizeRewards(raw) {
+    const DEFAULT_REWARD_CATEGORIES = [
+      { id: 'food',  icon: '🧋', name: 'Đồ ăn & uống' },
+      { id: 'fun',   icon: '🎬', name: 'Giải trí' },
+      { id: 'rest',  icon: '🛌', name: 'Nghỉ ngơi' },
+      { id: 'shop',  icon: '🛍️', name: 'Mua sắm' },
+      { id: 'other', icon: '✨', name: 'Khác' }
+    ];
+
+    function normalizeRewardCategories(raw) {
+      const arr = toSafeArray(raw);
+      if (!arr.length) return DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c }));
+      const seen = new Set();
+      const cleaned = [];
+      arr.forEach((c, idx) => {
+        if (!c || typeof c !== 'object') return;
+        const id = String(c.id || `cat_${idx}_${Date.now()}`).trim();
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        cleaned.push({
+          id,
+          icon: String(c.icon || '✨').trim() || '✨',
+          name: String(c.name || 'Danh mục').trim() || 'Danh mục'
+        });
+      });
+      return cleaned.length ? cleaned : DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c }));
+    }
+
+    function getRewardCategories() {
+      if (!Array.isArray(state.rewardCategories) || !state.rewardCategories.length) {
+        state.rewardCategories = DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c }));
+      }
+      return state.rewardCategories;
+    }
+
+    function getRewardCategoryInfo(catId) {
+      const cats = getRewardCategories();
+      return cats.find(c => c.id === catId) || cats.find(c => c.id === 'other') || cats[0];
+    }
+
+    function normalizeRewards(raw, categories) {
+      const cats = normalizeRewardCategories(categories);
+      const validIds = new Set(cats.map(c => c.id));
+      const fallbackId = validIds.has('other') ? 'other' : cats[0].id;
       const arr = toSafeArray(raw);
       if (!arr.length) return DEFAULT_REWARD_ITEMS.map(r => ({ ...r }));
       return arr
@@ -6211,7 +6408,7 @@
           icon: String(r.icon || '🎁').trim() || '🎁',
           name: String(r.name || 'Phần thưởng').trim() || 'Phần thưởng',
           cost: Math.max(1, Math.round(Number(r.cost) || 1)),
-          category: ['food', 'fun', 'rest', 'shop', 'other'].includes(r.category) ? r.category : 'other',
+          category: validIds.has(r.category) ? r.category : fallbackId,
           desc: String(r.desc || '').trim(),
           maxRedemptions: Math.max(0, Math.round(Number(r.maxRedemptions) || 0))
         }));
@@ -6263,6 +6460,7 @@
         vocabQuizRewardedDates: {},
         vocabQuizStats: {},
         customVocab: [],
+        rewardCategories: DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c })),
         rewards: DEFAULT_REWARD_ITEMS.map(r => ({ ...r })),
         rewardRedemptions: []
       };
@@ -6290,6 +6488,7 @@
         const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
         mergedSettings.dailyTargetHistory = normalizeTargetHistory(parsed.settings && parsed.settings.dailyTargetHistory);
         mergedSettings.streakRules = normalizeStreakRules(parsed.settings && parsed.settings.streakRules);
+        const rewardCategories = normalizeRewardCategories(parsed.rewardCategories);
         return {
           ...defaultState(),
           ...parsed,
@@ -6308,7 +6507,8 @@
           vocabQuizRewardedDates: normalizeRewardedDates(parsed.vocabQuizRewardedDates),
           vocabQuizStats: (parsed.vocabQuizStats && typeof parsed.vocabQuizStats === 'object') ? parsed.vocabQuizStats : {},
           customVocab: toSafeArray(parsed.customVocab),
-          rewards: normalizeRewards(parsed.rewards),
+          rewardCategories,
+          rewards: normalizeRewards(parsed.rewards, rewardCategories),
           rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions)
         };
       } catch (e) {
@@ -6426,6 +6626,7 @@
       const mergedSettings = { ...base.settings, ...(remote.settings || {}) };
       mergedSettings.dailyTargetHistory = normalizeTargetHistory(remote.settings && remote.settings.dailyTargetHistory);
       mergedSettings.streakRules = normalizeStreakRules(remote.settings && remote.settings.streakRules);
+      const rewardCategories = normalizeRewardCategories(remote.rewardCategories);
       state = {
         ...base,
         settings: mergedSettings,
@@ -6443,7 +6644,8 @@
         vocabQuizRewardedDates: normalizeRewardedDates(remote.vocabQuizRewardedDates),
         vocabQuizStats: (remote.vocabQuizStats && typeof remote.vocabQuizStats === 'object') ? remote.vocabQuizStats : {},
         customVocab: toSafeArray(remote.customVocab),
-        rewards: normalizeRewards(remote.rewards),
+        rewardCategories,
+        rewards: normalizeRewards(remote.rewards, rewardCategories),
         rewardRedemptions: normalizeRewardRedemptions(remote.rewardRedemptions)
       };
       if (typeof ensureStreakState === 'function') ensureStreakState();
@@ -6460,6 +6662,9 @@
       renderAmbientEffects();
       if (typeof renderHeartHistoryModal === 'function' && document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
         renderHeartHistoryModal();
+      }
+      if (typeof renderRewardCategoryList === 'function' && document.getElementById('rewardCatManagerBackdrop')?.classList.contains('open')) {
+        renderRewardCategoryList();
       }
       isApplyingRemote = false;
 
@@ -10823,6 +11028,7 @@
           const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
           mergedSettings.dailyTargetHistory = normalizeTargetHistory(parsed.settings && parsed.settings.dailyTargetHistory);
           mergedSettings.streakRules = normalizeStreakRules(parsed.settings && parsed.settings.streakRules);
+          const rewardCategories = normalizeRewardCategories(parsed.rewardCategories);
           state = {
             ...defaultState(),
             ...parsed,
@@ -10841,7 +11047,8 @@
             vocabQuizRewardedDates: normalizeRewardedDates(parsed.vocabQuizRewardedDates),
             vocabQuizStats: (parsed.vocabQuizStats && typeof parsed.vocabQuizStats === 'object') ? parsed.vocabQuizStats : {},
             customVocab: toSafeArray(parsed.customVocab),
-            rewards: normalizeRewards(parsed.rewards),
+            rewardCategories,
+            rewards: normalizeRewards(parsed.rewards, rewardCategories),
             rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions)
           };
           if (typeof ensureStreakState === 'function') ensureStreakState();
@@ -11341,6 +11548,13 @@
         closeHeartHistoryModal();
         closeResetPasscodeModal();
         if (typeof closeVocabQuiz === 'function') closeVocabQuiz();
+        const catMgrModal = document.getElementById('rewardCatManagerBackdrop');
+        if (catMgrModal && catMgrModal.classList.contains('open')) {
+          if (typeof closeRewardCategoryManager === 'function') closeRewardCategoryManager();
+          return;
+        }
+        if (typeof closeRewardEditor === 'function') closeRewardEditor();
+        if (typeof closeRedeemConfirm === 'function') closeRedeemConfirm();
       }
     });
 
@@ -12608,6 +12822,9 @@
     let pendingRedeemId = null;
 
     function ensureRewardState() {
+      if (!Array.isArray(state.rewardCategories) || !state.rewardCategories.length) {
+        state.rewardCategories = DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c }));
+      }
       if (!Array.isArray(state.rewards)) {
         state.rewards = DEFAULT_REWARD_ITEMS.map(r => ({ ...r }));
       }
@@ -12637,22 +12854,8 @@
     }
 
     function getRewardCategoryLabel(cat) {
-      const mapVi = {
-        food: '🧋 Đồ ăn & uống',
-        fun: '🎬 Giải trí',
-        rest: '🛌 Nghỉ ngơi',
-        shop: '🛍️ Mua sắm',
-        other: '✨ Khác'
-      };
-      const mapJa = {
-        food: '🧋 グルメ・ドリンク',
-        fun: '🎬 エンタメ',
-        rest: '🛌 休憩・リラックス',
-        shop: '🛍️ ショッピング',
-        other: '✨ その他'
-      };
-      const map = currentLang === 'ja' ? mapJa : mapVi;
-      return map[cat] || map.other;
+      const info = getRewardCategoryInfo(cat);
+      return `${info.icon} ${info.name}`;
     }
 
     function renderRewardsTab() {
@@ -12661,6 +12864,8 @@
       if (!gridEl || !histEl) return;
 
       ensureRewardState();
+      rewardFilter = renderRewardCategoryFilterRow(rewardFilter);
+      renderRewardCategorySelect();
       const isJaR = currentLang === 'ja';
       const totalHearts = Math.max(0, Number(state.cheerHearts) || 0);
       const sendHearts = getSendHeartsTotal();
@@ -12811,7 +13016,7 @@
       document.getElementById('rewInputName').value = item ? item.name : '';
       document.getElementById('rewInputCost').value = item ? item.cost : 100;
       document.getElementById('rewInputIcon').value = item ? item.icon : '🎁';
-      document.getElementById('rewInputCategory').value = item ? item.category : 'food';
+      renderRewardCategorySelect(item ? item.category : '');
       document.getElementById('rewInputMax').value = item ? (item.maxRedemptions || 0) : 0;
       document.getElementById('rewInputDesc').value = item ? (item.desc || '') : '';
 
@@ -12836,8 +13041,10 @@
       const name = document.getElementById('rewInputName').value.trim();
       const cost = Math.max(1, Math.min(100000, Math.round(Number(document.getElementById('rewInputCost').value) || 1)));
       const icon = document.getElementById('rewInputIcon').value.trim() || '🎁';
+      const cats = getRewardCategories();
       const categoryRaw = document.getElementById('rewInputCategory').value;
-      const category = ['food', 'fun', 'rest', 'shop', 'other'].includes(categoryRaw) ? categoryRaw : 'other';
+      const fallbackCat = cats.find(c => c.id === 'other')?.id || cats[0].id;
+      const category = cats.some(c => c.id === categoryRaw) ? categoryRaw : fallbackCat;
       const maxRedemptions = Math.max(0, Math.min(999, Math.round(Number(document.getElementById('rewInputMax').value) || 0)));
       const desc = document.getElementById('rewInputDesc').value.trim();
 
@@ -13038,12 +13245,275 @@
         currentLang === 'ja' ? '初期リストに戻す' : 'Khôi phục phần thưởng mẫu',
         msg,
         () => {
-          state.rewards = DEFAULT_REWARD_ITEMS.map(r => ({ ...r }));
+          state.rewards = normalizeRewards(DEFAULT_REWARD_ITEMS, state.rewardCategories);
           saveState();
           renderRewardsTab();
           showToast(currentLang === 'ja' ? '初期リストに戻しました！' : 'Đã khôi phục 5 phần thưởng mẫu!', 'success');
         }
       );
+    }
+
+    /* =====================================================================
+       QUẢN LÝ DANH MỤC PHẦN THƯỞNG (THÊM / SỬA / XÓA / SẮP XẾP)
+       ===================================================================== */
+    function renderRewardCategorySelect(selectedId = '') {
+      const sel = document.getElementById('rewInputCategory');
+      if (!sel) return;
+      const cats = getRewardCategories();
+      const currentVal = selectedId || sel.value;
+      sel.innerHTML = cats.map(c =>
+        `<option value="${escHtml(c.id)}">${escHtml(c.icon)} ${escHtml(c.name)}</option>`
+      ).join('');
+      if (cats.some(c => c.id === currentVal)) {
+        sel.value = currentVal;
+      } else if (cats.length) {
+        sel.value = cats[0].id;
+      }
+    }
+
+    function renderRewardCategoryFilterRow(activeFilter = 'all') {
+      const row = document.getElementById('rewardFilterRow');
+      if (!row) return activeFilter;
+      const cats = getRewardCategories();
+      const validFilters = new Set(['all', 'affordable', ...cats.map(c => c.id)]);
+      const current = validFilters.has(activeFilter) ? activeFilter : 'all';
+
+      const fixedHtml = `
+        <button type="button" class="reward-filter-btn ${current === 'all' ? 'active' : ''}" data-rfilter="all">${escHtml(t('rew_f_all'))}</button>
+        <button type="button" class="reward-filter-btn ${current === 'affordable' ? 'active' : ''}" data-rfilter="affordable">${escHtml(t('rew_f_ready'))}</button>
+      `;
+      const catHtml = cats.map(c => `
+        <button type="button" class="reward-filter-btn ${current === c.id ? 'active' : ''}" data-rfilter="${escHtml(c.id)}">${escHtml(c.icon)} ${escHtml(c.name)}</button>
+      `).join('');
+
+      row.innerHTML = fixedHtml + catHtml;
+      return current;
+    }
+
+    function highlightCatEmojiPreset(emoji) {
+      document.querySelectorAll('#rewCatEmojiPresets .reward-emoji-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.catemoji === emoji);
+      });
+    }
+
+    function renderRewardCategoryList() {
+      const listEl = document.getElementById('rewardCatList');
+      if (!listEl) return;
+      const cats = getRewardCategories();
+      const editingId = document.getElementById('rewCatEditId')?.value || '';
+      const rewards = Array.isArray(state.rewards) ? state.rewards : [];
+
+      listEl.innerHTML = cats.map((cat, idx) => {
+        const count = rewards.filter(r => r.category === cat.id).length;
+        const countText = currentLang === 'ja' ? `${count}件のご褒美` : `${count} phần thưởng`;
+        const isEditing = editingId === cat.id;
+        return `
+          <div class="reward-cat-row ${isEditing ? 'is-editing' : ''}" data-catid="${escHtml(cat.id)}">
+            <span class="reward-cat-icon-chip">${escHtml(cat.icon)}</span>
+            <div class="reward-cat-info">
+              <div class="reward-cat-name">${escHtml(cat.name)}</div>
+              <div class="reward-cat-count">${countText}</div>
+            </div>
+            <div class="reward-cat-actions">
+              <button type="button" class="reward-tool-btn" data-catact="up" data-catid="${escHtml(cat.id)}" title="${currentLang === 'ja' ? '上へ移動' : 'Đưa lên'}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="reward-tool-btn" data-catact="down" data-catid="${escHtml(cat.id)}" title="${currentLang === 'ja' ? '下へ移動' : 'Đưa xuống'}" ${idx === cats.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="reward-tool-btn" data-catact="edit" data-catid="${escHtml(cat.id)}" title="${currentLang === 'ja' ? '名前とアイコンを編集' : 'Sửa tên & icon'}">✏️</button>
+              <button type="button" class="reward-tool-btn is-del" data-catact="delete" data-catid="${escHtml(cat.id)}" title="${currentLang === 'ja' ? 'カテゴリを削除' : 'Xóa danh mục'}" ${cats.length <= 1 ? 'disabled' : ''}>🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetRewardCatForm() {
+      const idEl = document.getElementById('rewCatEditId');
+      const iconEl = document.getElementById('rewCatIconInput');
+      const nameEl = document.getElementById('rewCatNameInput');
+      const headEl = document.getElementById('rewCatFormHeading');
+      const saveBtn = document.getElementById('rewCatSaveBtn');
+      const cancelBtn = document.getElementById('rewCatCancelEditBtn');
+
+      if (idEl) idEl.value = '';
+      if (iconEl) iconEl.value = '✨';
+      if (nameEl) nameEl.value = '';
+      if (headEl) headEl.textContent = currentLang === 'ja' ? '+ 新しいカテゴリを追加' : '+ Thêm danh mục mới';
+      if (saveBtn) saveBtn.textContent = currentLang === 'ja' ? '+ カテゴリを追加' : '+ Thêm danh mục';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+      highlightCatEmojiPreset('✨');
+      renderRewardCategoryList();
+    }
+
+    function openRewardCategoryManager() {
+      resetRewardCatForm();
+      document.getElementById('rewardCatManagerBackdrop')?.classList.add('open');
+      setTimeout(() => document.getElementById('rewCatNameInput')?.focus(), 60);
+    }
+
+    function closeRewardCategoryManager() {
+      document.getElementById('rewardCatManagerBackdrop')?.classList.remove('open');
+    }
+
+    function refreshRewardsAfterCategoryChange(preferredSelectId = '') {
+      renderRewardCategorySelect(preferredSelectId);
+      rewardFilter = renderRewardCategoryFilterRow(rewardFilter);
+      renderRewardsTab();
+    }
+
+    function moveRewardCategory(catId, delta) {
+      const cats = getRewardCategories();
+      const idx = cats.findIndex(c => c.id === catId);
+      const targetIdx = idx + delta;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= cats.length) return;
+      [cats[idx], cats[targetIdx]] = [cats[targetIdx], cats[idx]];
+      saveState();
+      renderRewardCategoryList();
+      refreshRewardsAfterCategoryChange();
+    }
+
+    function startEditRewardCategory(catId) {
+      const cat = getRewardCategories().find(c => c.id === catId);
+      if (!cat) return;
+      document.getElementById('rewCatEditId').value = cat.id;
+      document.getElementById('rewCatIconInput').value = cat.icon;
+      document.getElementById('rewCatNameInput').value = cat.name;
+      document.getElementById('rewCatFormHeading').textContent =
+        currentLang === 'ja' ? `✏️ カテゴリを編集: ${cat.name}` : `✏️ Đang sửa danh mục: ${cat.name}`;
+      document.getElementById('rewCatSaveBtn').textContent =
+        currentLang === 'ja' ? '変更を保存' : 'Lưu thay đổi';
+      document.getElementById('rewCatCancelEditBtn').style.display = 'inline-flex';
+      highlightCatEmojiPreset(cat.icon);
+      renderRewardCategoryList();
+      document.getElementById('rewCatNameInput')?.focus();
+    }
+
+    function deleteRewardCategory(catId) {
+      const cats = getRewardCategories();
+      if (cats.length <= 1) {
+        showToast(currentLang === 'ja' ? '最低1つのカテゴリを残す必要があります' : 'Cần giữ lại ít nhất 1 danh mục!', 'warning');
+        return;
+      }
+      const target = cats.find(c => c.id === catId);
+      if (!target) return;
+
+      const remaining = cats.filter(c => c.id !== catId);
+      const fallbackCat = remaining.find(c => c.id === 'other') || remaining[0];
+      const affectedCount = (state.rewards || []).filter(r => r.category === catId).length;
+
+      const msg = affectedCount > 0
+        ? (currentLang === 'ja'
+            ? `カテゴリ「${target.icon} ${target.name}」を削除しますか？属する${affectedCount}件のご褒美は「${fallbackCat.icon} ${fallbackCat.name}」へ移動されます。`
+            : `Xóa danh mục "${target.icon} ${target.name}"? ${affectedCount} phần thưởng thuộc danh mục này sẽ được chuyển sang "${fallbackCat.icon} ${fallbackCat.name}".`)
+        : (currentLang === 'ja'
+            ? `カテゴリ「${target.icon} ${target.name}」を削除しますか？`
+            : `Bạn chắc chắn muốn xóa danh mục "${target.icon} ${target.name}"?`);
+
+      const doDelete = () => {
+        state.rewardCategories = remaining;
+        (state.rewards || []).forEach(r => {
+          if (r.category === catId) r.category = fallbackCat.id;
+        });
+        if (document.getElementById('rewCatEditId')?.value === catId) {
+          resetRewardCatForm();
+        }
+        saveState();
+        renderRewardCategoryList();
+        refreshRewardsAfterCategoryChange(fallbackCat.id);
+        showToast(currentLang === 'ja' ? 'カテゴリを削除しました' : `Đã xóa danh mục "${target.name}"`, 'success');
+      };
+
+      if (typeof openConfirm === 'function') {
+        openConfirm(currentLang === 'ja' ? 'カテゴリの削除' : 'Xóa danh mục', msg, doDelete);
+      } else if (window.confirm(msg)) {
+        doDelete();
+      }
+    }
+
+    function bindRewardCategoryEvents() {
+      document.getElementById('openManageRewardCatsBtn')?.addEventListener('click', openRewardCategoryManager);
+      document.getElementById('rewQuickManageCatsBtn')?.addEventListener('click', openRewardCategoryManager);
+      document.getElementById('rewardCatManagerCloseBtn')?.addEventListener('click', closeRewardCategoryManager);
+      document.getElementById('rewardCatManagerDoneBtn')?.addEventListener('click', closeRewardCategoryManager);
+      document.getElementById('rewardCatManagerBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'rewardCatManagerBackdrop') closeRewardCategoryManager();
+      });
+
+      document.getElementById('rewCatCancelEditBtn')?.addEventListener('click', resetRewardCatForm);
+
+      document.getElementById('rewCatEmojiPresets')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-catemoji]');
+        if (!btn) return;
+        const emoji = btn.dataset.catemoji;
+        const iconInput = document.getElementById('rewCatIconInput');
+        if (iconInput) iconInput.value = emoji;
+        highlightCatEmojiPreset(emoji);
+      });
+
+      document.getElementById('rewCatIconInput')?.addEventListener('input', (e) => {
+        highlightCatEmojiPreset(e.target.value.trim());
+      });
+
+      document.getElementById('rewardCatList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-catact]');
+        if (!btn || btn.disabled) return;
+        const { catact, catid } = btn.dataset;
+        if (catact === 'up') moveRewardCategory(catid, -1);
+        else if (catact === 'down') moveRewardCategory(catid, 1);
+        else if (catact === 'edit') startEditRewardCategory(catid);
+        else if (catact === 'delete') deleteRewardCategory(catid);
+      });
+
+      document.getElementById('rewardCatForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('rewCatEditId').value.trim();
+        const icon = (document.getElementById('rewCatIconInput').value || '').trim() || '✨';
+        const name = (document.getElementById('rewCatNameInput').value || '').trim();
+        if (!name) return;
+
+        const cats = getRewardCategories();
+        let selectedId = editId;
+
+        if (editId) {
+          const existing = cats.find(c => c.id === editId);
+          if (existing) {
+            existing.icon = icon;
+            existing.name = name;
+          }
+          showToast(currentLang === 'ja' ? 'カテゴリを更新しました' : `Đã cập nhật danh mục "${name}"`, 'success');
+        } else {
+          selectedId = uid('cat_');
+          cats.push({ id: selectedId, icon, name });
+          showToast(currentLang === 'ja' ? 'カテゴリを追加しました' : `Đã thêm danh mục "${icon} ${name}"`, 'success');
+        }
+
+        saveState();
+        resetRewardCatForm();
+        refreshRewardsAfterCategoryChange(selectedId);
+      });
+
+      document.getElementById('rewCatResetDefaultBtn')?.addEventListener('click', () => {
+        const msg = currentLang === 'ja'
+          ? 'カテゴリを初期の5種類に戻しますか？（該当しないご褒美は「その他」に移動されます）'
+          : 'Khôi phục lại 5 danh mục mặc định? Các phần thưởng thuộc danh mục tự tạo sẽ chuyển về mục "Khác".';
+        const doReset = () => {
+          state.rewardCategories = DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c }));
+          const validIds = new Set(state.rewardCategories.map(c => c.id));
+          (state.rewards || []).forEach(r => {
+            if (!validIds.has(r.category)) r.category = 'other';
+          });
+          saveState();
+          resetRewardCatForm();
+          refreshRewardsAfterCategoryChange('food');
+          showToast(currentLang === 'ja' ? 'デフォルトのカテゴリに戻しました' : 'Đã khôi phục danh mục mặc định', 'success');
+        };
+        if (typeof openConfirm === 'function') {
+          openConfirm(currentLang === 'ja' ? 'カテゴリをリセット' : 'Khôi phục danh mục', msg, doReset);
+        } else if (window.confirm(msg)) {
+          doReset();
+        }
+      });
+
+      renderRewardCategorySelect();
+      rewardFilter = renderRewardCategoryFilterRow(rewardFilter);
     }
 
     function initRewardsTab() {
@@ -13110,6 +13580,8 @@
         const refundBtn = e.target.closest('[data-rr-refund]');
         if (refundBtn) { refundRedemption(refundBtn.dataset.rrRefund); return; }
       });
+
+      bindRewardCategoryEvents();
     }
   </script>
 
