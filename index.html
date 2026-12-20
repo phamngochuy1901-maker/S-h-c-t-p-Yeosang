@@ -2974,6 +2974,438 @@
         transition: none !important;
       }
     }
+
+    /* ==================== TAB PHẦN THƯỞNG (REWARDS SHOP) ==================== */
+    .hh-item.is-redeem .hh-icon {
+      background: rgba(236, 72, 153, 0.14);
+      border-color: rgba(236, 72, 153, 0.4);
+    }
+    .hh-item.is-redeem .hh-amount {
+      color: var(--danger);
+    }
+
+    .reward-hero {
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--bg-surface) 58%, rgba(236, 72, 153, 0.12) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .reward-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .reward-hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reward-hero-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .reward-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reward-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .reward-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .reward-kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .reward-kpi.is-highlight {
+      border-color: rgba(236, 72, 153, 0.45);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), var(--bg-surface));
+    }
+    .reward-kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .reward-kpi-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .reward-kpi.is-highlight .reward-kpi-val {
+      color: var(--primary);
+    }
+    .reward-kpi-note {
+      font-size: 11px;
+      color: var(--text-subtle);
+      line-height: 1.3;
+    }
+
+    .reward-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .reward-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .reward-filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .reward-filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .reward-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .reward-sort-select {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 980px) {
+      .reward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .reward-grid { grid-template-columns: 1fr; }
+    }
+    .reward-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative;
+    }
+    .reward-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md, 0 8px 20px rgba(0, 0, 0, 0.08));
+      border-color: var(--border-strong);
+    }
+    .reward-card.is-ready {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .reward-card.is-soldout {
+      opacity: 0.72;
+    }
+    .reward-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .reward-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .reward-card-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .reward-tool-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-subtle);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.14s ease;
+    }
+    .reward-tool-btn:hover {
+      background: var(--bg-muted, rgba(148, 163, 184, 0.15));
+      color: var(--text-main);
+    }
+    .reward-tool-btn.is-del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .reward-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin: 0;
+    }
+    .reward-card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0;
+      min-height: 34px;
+    }
+    .reward-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reward-cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-muted, rgba(148, 163, 184, 0.14));
+      color: var(--text-muted);
+    }
+    .reward-price-pill {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .reward-prog-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .reward-prog-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .reward-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #ec4899);
+      transition: width 0.25s ease;
+    }
+    .reward-card.is-ready .reward-prog-fill {
+      background: linear-gradient(90deg, #10b981, #34d399);
+    }
+    .reward-prog-text {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+    .reward-card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .reward-redeem-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .reward-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .reward-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      flex-wrap: wrap;
+    }
+    .reward-hist-item.is-used {
+      opacity: 0.72;
+      background: var(--bg-subtle, var(--bg-surface));
+    }
+    .reward-hist-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .reward-hist-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .reward-hist-info { min-width: 0; }
+    .reward-hist-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .reward-hist-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .reward-status-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .reward-status-badge.is-unused {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .reward-status-badge.is-used {
+      background: var(--bg-muted, rgba(148, 163, 184, 0.18));
+      color: var(--text-subtle);
+    }
+    .reward-hist-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .reward-emoji-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .reward-emoji-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .reward-emoji-btn:hover,
+    .reward-emoji-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: scale(1.06);
+    }
+    .reward-price-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .rew-price-preset {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rew-price-preset:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .reward-confirm-box {
+      text-align: center;
+      padding: 8px 4px 12px;
+    }
+    .reward-confirm-icon {
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .reward-confirm-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .reward-confirm-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -3013,6 +3445,10 @@
         <button class="nav-tab" data-tab="cheer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span data-i18n="nav_cheer">Góc Yeosang</span>
+        </button>
+        <button class="nav-tab" data-tab="rewards">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span data-i18n="nav_rewards">Phần thưởng</span>
         </button>
         <button class="nav-tab" data-tab="settings">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -3890,6 +4326,78 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 4B: PHẦN THƯỞNG ==================== -->
+    <section id="tab-rewards" class="tab-panel">
+      <div class="reward-hero">
+        <div class="reward-hero-top">
+          <div>
+            <h2 class="reward-hero-title">🎁 <span data-i18n="rew_title">Cửa hàng Phần thưởng</span></h2>
+            <p class="reward-hero-sub" id="rewHeroSub" data-i18n="rew_sub">
+              Đổi tim tích lũy từ học tập (chỉ tiêu ngày, từ vựng, ôn tập, chuỗi Streak) lấy phần thưởng tự đặt. Tim bấm "Gửi tim 💖" không tính vào số dư đổi thưởng.
+            </p>
+          </div>
+          <div class="reward-hero-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="openAddRewardBtn" data-i18n="rew_btn_add">+ Thêm phần thưởng</button>
+            <button type="button" class="btn btn-sm" id="rewardResetDefaultBtn" data-i18n="rew_btn_reset_default">Khôi phục mẫu</button>
+          </div>
+        </div>
+
+        <div class="reward-kpi-grid">
+          <div class="reward-kpi is-highlight">
+            <div class="reward-kpi-label" data-i18n="rew_kpi_avail">Tim khả dụng đổi quà</div>
+            <div class="reward-kpi-val" id="rewKpiAvailable">0 💖</div>
+            <div class="reward-kpi-note" data-i18n="rew_kpi_avail_note">Đã trừ tim từ nút Gửi tim</div>
+          </div>
+          <div class="reward-kpi">
+            <div class="reward-kpi-label" data-i18n="rew_kpi_total">Tổng tim hiển thị</div>
+            <div class="reward-kpi-val" id="rewKpiTotal">0 💖</div>
+            <div class="reward-kpi-note" data-i18n="rew_kpi_total_note">Bao gồm mọi nguồn tim</div>
+          </div>
+          <div class="reward-kpi">
+            <div class="reward-kpi-label" data-i18n="rew_kpi_send">Tim từ "Gửi tim" (không đổi)</div>
+            <div class="reward-kpi-val" id="rewKpiSend">0 💖</div>
+            <div class="reward-kpi-note" data-i18n="rew_kpi_send_note">Dùng để cổ vũ Yeosang</div>
+          </div>
+          <div class="reward-kpi">
+            <div class="reward-kpi-label" data-i18n="rew_kpi_redeemed">Quà đã đổi</div>
+            <div class="reward-kpi-val" id="rewKpiRedeemed">0</div>
+            <div class="reward-kpi-note" data-i18n="rew_kpi_redeemed_note">Phiếu thưởng trong kho</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reward-toolbar">
+        <div class="reward-filter-row" id="rewardFilterRow" role="group">
+          <button type="button" class="reward-filter-btn active" data-rfilter="all" data-i18n="rew_f_all">Tất cả</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="affordable" data-i18n="rew_f_ready">✅ Đủ tim đổi</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="food" data-i18n="rew_cat_food">🧋 Đồ ăn &amp; uống</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="fun" data-i18n="rew_cat_fun">🎬 Giải trí</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="rest" data-i18n="rew_cat_rest">🛌 Nghỉ ngơi</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="shop" data-i18n="rew_cat_shop">🛍️ Mua sắm</button>
+          <button type="button" class="reward-filter-btn" data-rfilter="other" data-i18n="rew_cat_other">✨ Khác</button>
+        </div>
+        <select class="reward-sort-select" id="rewardSortSelect" aria-label="Sắp xếp phần thưởng">
+          <option value="default" data-i18n="rew_sort_default">Sắp xếp: Mặc định</option>
+          <option value="cost_asc" data-i18n="rew_sort_asc">Giá tim: Thấp → Cao</option>
+          <option value="cost_desc" data-i18n="rew_sort_desc">Giá tim: Cao → Thấp</option>
+          <option value="ready_first" data-i18n="rew_sort_ready">Ưu tiên món đủ tim</option>
+        </select>
+      </div>
+
+      <div class="reward-grid" id="rewardGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🎟️ <span data-i18n="rew_hist_title">Kho quà đã đổi</span></h3>
+            <p class="card-subtitle" data-i18n="rew_hist_sub">Đánh dấu đã sử dụng hoặc hoàn tác để nhận lại tim nếu đổi nhầm</p>
+          </div>
+          <span class="badge" id="rewardHistoryCount">0</span>
+        </div>
+        <div class="reward-history-list" id="rewardHistoryList"></div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 5: CÀI ĐẶT ==================== -->
     <section id="tab-settings" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
@@ -4370,6 +4878,7 @@
         <button type="button" class="hh-filter-btn" data-hhfilter="vocab_daily" data-i18n="hh_f_vocab">📚 Từ vựng (+20)</button>
         <button type="button" class="hh-filter-btn" data-hhfilter="streak" data-i18n="hh_f_streak">🔥👑 Chuỗi (+50/+100)</button>
         <button type="button" class="hh-filter-btn" data-hhfilter="send" data-i18n="hh_f_send">💖 Gửi tim (+1)</button>
+        <button type="button" class="hh-filter-btn" data-hhfilter="reward_redeem" data-i18n="hh_f_redeem">🎁 Đổi thưởng (-)</button>
       </div>
 
       <div class="hh-list" id="heartHistoryList"></div>
@@ -4501,6 +5010,102 @@
     </div>
   </div>
 
+  <!-- REWARD EDITOR MODAL (THÊM / SỬA PHẦN THƯỞNG) -->
+  <div class="modal-backdrop" id="rewardEditorBackdrop" role="dialog" aria-modal="true" aria-labelledby="rewardEditorTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rewardEditorTitle">🎁 Thêm phần thưởng mới</h3>
+        <button type="button" class="icon-btn" id="rewardEditorCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="rewardEditorForm">
+        <input type="hidden" id="rewEditId" value="" />
+        <div class="form-group">
+          <label class="form-label" for="rewInputName" data-i18n="rew_lbl_name">Tên phần thưởng</label>
+          <input type="text" class="form-input" id="rewInputName" required maxlength="80" placeholder="VD: 1 ly trà sữa full topping..." />
+        </div>
+        <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="rewInputCost" data-i18n="rew_lbl_cost">Số tim cần đổi (💖)</label>
+            <input type="number" class="form-input" id="rewInputCost" required min="1" max="100000" value="100" />
+            <div class="reward-price-presets">
+              <button type="button" class="rew-price-preset" data-rprice="50">50</button>
+              <button type="button" class="rew-price-preset" data-rprice="100">100</button>
+              <button type="button" class="rew-price-preset" data-rprice="200">200</button>
+              <button type="button" class="rew-price-preset" data-rprice="500">500</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rewInputCategory" data-i18n="rew_lbl_cat">Danh mục</label>
+            <select class="form-input" id="rewInputCategory">
+              <option value="food" data-i18n="rew_cat_food">🧋 Đồ ăn &amp; uống</option>
+              <option value="fun" data-i18n="rew_cat_fun">🎬 Giải trí</option>
+              <option value="rest" data-i18n="rew_cat_rest">🛌 Nghỉ ngơi</option>
+              <option value="shop" data-i18n="rew_cat_shop">🛍️ Mua sắm</option>
+              <option value="other" data-i18n="rew_cat_other">✨ Khác</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="rewInputIcon" data-i18n="rew_lbl_icon">Biểu tượng (Emoji)</label>
+            <input type="text" class="form-input" id="rewInputIcon" maxlength="8" value="🎁" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rewInputMax" data-i18n="rew_lbl_max">Giới hạn lượt đổi (0 = không giới hạn)</label>
+            <input type="number" class="form-input" id="rewInputMax" min="0" max="999" value="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="reward-emoji-presets" id="rewEmojiPresets">
+            <button type="button" class="reward-emoji-btn" data-remoji="🧋">🧋</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🍰">🍰</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🍜">🍜</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🎬">🎬</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🎮">🎮</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🛌">🛌</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🛍️">🛍️</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="💄">💄</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🎵">🎵</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🎁">🎁</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="🌸">🌸</button>
+            <button type="button" class="reward-emoji-btn" data-remoji="✈️">✈️</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rewInputDesc" data-i18n="rew_lbl_desc">Mô tả ngắn (tuỳ chọn)</label>
+          <textarea class="form-input" id="rewInputDesc" rows="2" maxlength="180" placeholder="Ghi chú điều kiện hoặc niềm vui khi nhận thưởng..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm" id="rewardEditorCancelBtn" data-i18n="rew_btn_cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="rewardEditorSaveBtn" data-i18n="rew_btn_save">Lưu phần thưởng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REWARD REDEEM CONFIRM MODAL -->
+  <div class="modal-backdrop" id="rewardRedeemBackdrop" role="dialog" aria-modal="true" aria-labelledby="rewConfirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="rewConfirmTitle">🎁 Xác nhận đổi thưởng</h3>
+        <button type="button" class="icon-btn" id="rewConfirmCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="reward-confirm-box">
+        <div class="reward-confirm-icon" id="rewConfirmIcon">🎁</div>
+        <div class="reward-confirm-name" id="rewConfirmName"></div>
+        <div class="reward-confirm-body" id="rewConfirmBody"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm" id="rewConfirmCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" id="rewConfirmOkBtn">Đổi ngay 💖</button>
+      </div>
+    </div>
+  </div>
+
   <div class="chart-tooltip" id="chartTooltip"></div>
   <div class="toast-container" id="toastContainer"></div>
 
@@ -4584,6 +5189,41 @@
         nav_ledger: 'Lịch & Sổ nợ',
         nav_analytics: 'Thống kê',
         nav_cheer: 'Góc Yeosang',
+        nav_rewards: 'Phần thưởng',
+        hh_f_redeem: '🎁 Đổi thưởng (-)',
+        rew_title: 'Cửa hàng Phần thưởng',
+        rew_sub: 'Đổi tim tích lũy từ học tập (chỉ tiêu ngày, từ vựng, ôn tập, chuỗi Streak) lấy phần thưởng tự đặt. Tim bấm "Gửi tim 💖" không tính vào số dư đổi thưởng.',
+        rew_btn_add: '+ Thêm phần thưởng',
+        rew_btn_reset_default: 'Khôi phục mẫu',
+        rew_kpi_avail: 'Tim khả dụng đổi quà',
+        rew_kpi_avail_note: 'Đã trừ tim từ nút Gửi tim',
+        rew_kpi_total: 'Tổng tim hiển thị',
+        rew_kpi_total_note: 'Bao gồm mọi nguồn tim',
+        rew_kpi_send: 'Tim từ "Gửi tim" (không đổi)',
+        rew_kpi_send_note: 'Dùng để cổ vũ Yeosang',
+        rew_kpi_redeemed: 'Quà đã đổi',
+        rew_kpi_redeemed_note: 'Phiếu thưởng trong kho',
+        rew_f_all: 'Tất cả',
+        rew_f_ready: '✅ Đủ tim đổi',
+        rew_cat_food: '🧋 Đồ ăn & uống',
+        rew_cat_fun: '🎬 Giải trí',
+        rew_cat_rest: '🛌 Nghỉ ngơi',
+        rew_cat_shop: '🛍️ Mua sắm',
+        rew_cat_other: '✨ Khác',
+        rew_sort_default: 'Sắp xếp: Mặc định',
+        rew_sort_asc: 'Giá tim: Thấp → Cao',
+        rew_sort_desc: 'Giá tim: Cao → Thấp',
+        rew_sort_ready: 'Ưu tiên món đủ tim',
+        rew_hist_title: 'Kho quà đã đổi',
+        rew_hist_sub: 'Đánh dấu đã sử dụng hoặc hoàn tác để nhận lại tim nếu đổi nhầm',
+        rew_lbl_name: 'Tên phần thưởng',
+        rew_lbl_cost: 'Số tim cần đổi (💖)',
+        rew_lbl_cat: 'Danh mục',
+        rew_lbl_icon: 'Biểu tượng (Emoji)',
+        rew_lbl_max: 'Giới hạn lượt đổi (0 = không giới hạn)',
+        rew_lbl_desc: 'Mô tả ngắn (tuỳ chọn)',
+        rew_btn_cancel: 'Hủy',
+        rew_btn_save: 'Lưu phần thưởng',
         nav_settings: 'Cài đặt',
         theme_light: 'Sáng',
         theme_dark: 'Tối',
@@ -4883,6 +5523,41 @@
         nav_ledger: 'カレンダー・帳簿',
         nav_analytics: '統計',
         nav_cheer: 'ヨサンコーナー',
+        nav_rewards: 'ご褒美',
+        hh_f_redeem: '🎁 ご褒美交換 (-)',
+        rew_title: 'ご褒美ショップ',
+        rew_sub: '学習（目標達成・単語・復習・連続記録）で貯めたハートをご褒美と交換できます。「ハートを送る 💖」分のハートは交換残高に含まれません。',
+        rew_btn_add: '+ ご褒美を追加',
+        rew_btn_reset_default: '初期リストに戻す',
+        rew_kpi_avail: '交換可能ハート',
+        rew_kpi_avail_note: '応援送信ハートを除く残高',
+        rew_kpi_total: '合計表示ハート',
+        rew_kpi_total_note: 'すべての獲得ハート合計',
+        rew_kpi_send: '「ハートを送る」分（対象外）',
+        rew_kpi_send_note: 'ヨサン応援専用ハート',
+        rew_kpi_redeemed: '交換済みご褒美',
+        rew_kpi_redeemed_note: '所持チケット枚数',
+        rew_f_all: 'すべて',
+        rew_f_ready: '✅ 交換可能',
+        rew_cat_food: '🧋 グルメ・ドリンク',
+        rew_cat_fun: '🎬 エンタメ',
+        rew_cat_rest: '🛌 休憩・リラックス',
+        rew_cat_shop: '🛍️ ショッピング',
+        rew_cat_other: '✨ その他',
+        rew_sort_default: '並び替え: 標準',
+        rew_sort_asc: '必要ハート: 低い順',
+        rew_sort_desc: '必要ハート: 高い順',
+        rew_sort_ready: '交換可能を優先',
+        rew_hist_title: '交換済みご褒美チケット',
+        rew_hist_sub: '使用済みにしたり、取り消してハートを戻すことができます',
+        rew_lbl_name: 'ご褒美の名前',
+        rew_lbl_cost: '必要ハート数 (💖)',
+        rew_lbl_cat: 'カテゴリ',
+        rew_lbl_icon: 'アイコン (絵文字)',
+        rew_lbl_max: '交換上限 (0 = 無制限)',
+        rew_lbl_desc: 'メモ・説明（任意）',
+        rew_btn_cancel: 'キャンセル',
+        rew_btn_save: '保存する',
         nav_settings: '設定',
         theme_light: 'ライト',
         theme_dark: 'ダーク',
@@ -5369,7 +6044,7 @@
 
     const ALLOWED_HEART_TYPES = new Set([
       'send', 'daily_goal', 'vocab_daily', 'vocab_quiz',
-      'streak_3', 'streak_7', 'streak_custom', 'legacy'
+      'streak_3', 'streak_7', 'streak_custom', 'reward_redeem', 'legacy'
     ]);
 
     function normalizeHeartHistory(raw) {
@@ -5518,6 +6193,48 @@
       return out;
     }
 
+    const DEFAULT_REWARD_ITEMS = [
+      { id: 'rew_milktea', icon: '🧋', name: '1 ly trà sữa / đồ uống yêu thích', cost: 100, category: 'food', desc: 'Tự thưởng 1 ly đồ uống mát lạnh full topping sau chuỗi ngày chăm chỉ!', maxRedemptions: 0 },
+      { id: 'rew_episode', icon: '🎬', name: 'Xem 1 tập phim / Show ATEEZ', cost: 60, category: 'fun', desc: 'Thoải mái giải trí 1 tập không cần cảm thấy áy náy.', maxRedemptions: 0 },
+      { id: 'rew_snack',   icon: '🍰', name: 'Ăn món tráng miệng yêu thích', cost: 80, category: 'food', desc: 'Bánh ngọt, kem hoặc món ăn vặt khoái khẩu.', maxRedemptions: 0 },
+      { id: 'rew_rest',    icon: '🛌', name: '1 thẻ nghỉ ngơi / ngủ nướng', cost: 150, category: 'rest', desc: 'Tự cho bản thân thư giãn thêm buổi cuối tuần.', maxRedemptions: 0 },
+      { id: 'rew_shop',    icon: '🛍️', name: 'Mua 1 món đồ nhỏ tự thưởng', cost: 250, category: 'shop', desc: 'Sticker, văn phòng phẩm, mỹ phẩm hoặc món nhỏ trong wishlist.', maxRedemptions: 0 }
+    ];
+
+    function normalizeRewards(raw) {
+      const arr = toSafeArray(raw);
+      if (!arr.length) return DEFAULT_REWARD_ITEMS.map(r => ({ ...r }));
+      return arr
+        .filter(r => r && typeof r === 'object')
+        .map((r, i) => ({
+          id: String(r.id || `rew_${i}_${Date.now()}`),
+          icon: String(r.icon || '🎁').trim() || '🎁',
+          name: String(r.name || 'Phần thưởng').trim() || 'Phần thưởng',
+          cost: Math.max(1, Math.round(Number(r.cost) || 1)),
+          category: ['food', 'fun', 'rest', 'shop', 'other'].includes(r.category) ? r.category : 'other',
+          desc: String(r.desc || '').trim(),
+          maxRedemptions: Math.max(0, Math.round(Number(r.maxRedemptions) || 0))
+        }));
+    }
+
+    function normalizeRewardRedemptions(raw) {
+      return toSafeArray(raw)
+        .filter(x => x && typeof x === 'object')
+        .map(x => ({
+          id: String(x.id || uid('rr_')),
+          rewardId: String(x.rewardId || ''),
+          name: String(x.name || 'Phần thưởng'),
+          icon: String(x.icon || '🎁'),
+          cost: Math.max(1, Math.round(Number(x.cost) || 1)),
+          category: String(x.category || 'other'),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : getLocalDateStr(),
+          createdAt: x.createdAt || new Date().toISOString(),
+          used: !!x.used,
+          historyId: x.historyId || ''
+        }))
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    }
+
     function defaultState() {
       const today = getLocalDateStr();
       return {
@@ -5545,7 +6262,9 @@
         vocabRewardedDates: {},
         vocabQuizRewardedDates: {},
         vocabQuizStats: {},
-        customVocab: []
+        customVocab: [],
+        rewards: DEFAULT_REWARD_ITEMS.map(r => ({ ...r })),
+        rewardRedemptions: []
       };
     }
 
@@ -5588,7 +6307,9 @@
           vocabRewardedDates: normalizeRewardedDates(parsed.vocabRewardedDates),
           vocabQuizRewardedDates: normalizeRewardedDates(parsed.vocabQuizRewardedDates),
           vocabQuizStats: (parsed.vocabQuizStats && typeof parsed.vocabQuizStats === 'object') ? parsed.vocabQuizStats : {},
-          customVocab: toSafeArray(parsed.customVocab)
+          customVocab: toSafeArray(parsed.customVocab),
+          rewards: normalizeRewards(parsed.rewards),
+          rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions)
         };
       } catch (e) {
         return defaultState();
@@ -5721,7 +6442,9 @@
         vocabRewardedDates: normalizeRewardedDates(remote.vocabRewardedDates),
         vocabQuizRewardedDates: normalizeRewardedDates(remote.vocabQuizRewardedDates),
         vocabQuizStats: (remote.vocabQuizStats && typeof remote.vocabQuizStats === 'object') ? remote.vocabQuizStats : {},
-        customVocab: toSafeArray(remote.customVocab)
+        customVocab: toSafeArray(remote.customVocab),
+        rewards: normalizeRewards(remote.rewards),
+        rewardRedemptions: normalizeRewardRedemptions(remote.rewardRedemptions)
       };
       if (typeof ensureStreakState === 'function') ensureStreakState();
       try {
@@ -8068,6 +8791,7 @@
       saveState();
       renderCheerWidget();
       renderGalleryHeartTotal();
+      if (typeof renderRewardsTab === 'function') renderRewardsTab();
       if (typeof renderHeartHistoryModal === 'function' && document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
         renderHeartHistoryModal();
       }
@@ -8290,6 +9014,7 @@
       if (typeof renderVocabReviewCard === 'function') renderVocabReviewCard();
       if (typeof renderDailyReminders === 'function') renderDailyReminders();
       if (typeof renderRightStreakPanel === 'function') renderRightStreakPanel();
+      if (typeof renderRewardsTab === 'function') renderRewardsTab();
     }
 
     function updateBrandSub() {
@@ -10115,7 +10840,9 @@
             vocabRewardedDates: normalizeRewardedDates(parsed.vocabRewardedDates),
             vocabQuizRewardedDates: normalizeRewardedDates(parsed.vocabQuizRewardedDates),
             vocabQuizStats: (parsed.vocabQuizStats && typeof parsed.vocabQuizStats === 'object') ? parsed.vocabQuizStats : {},
-            customVocab: toSafeArray(parsed.customVocab)
+            customVocab: toSafeArray(parsed.customVocab),
+            rewards: normalizeRewards(parsed.rewards),
+            rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions)
           };
           if (typeof ensureStreakState === 'function') ensureStreakState();
           ensureTodayVocabPlan(); saveState(); renderAll(); renderVocabPanel();
@@ -10216,6 +10943,16 @@
           icon: sIcon,
           cls: 'is-streak7',
           title: sTitle,
+          detail: whenStr
+        };
+      }
+      if (item.type === 'reward_redeem') {
+        const rName = m.rewardName || (isJaH ? 'ご褒美交換' : 'Đổi phần thưởng');
+        const rIcon = m.rewardIcon || '🎁';
+        return {
+          icon: rIcon,
+          cls: 'is-redeem',
+          title: isJaH ? `ご褒美交換: ${rName}` : `Đổi thưởng: ${rName}`,
           detail: whenStr
         };
       }
@@ -10379,6 +11116,7 @@
       saveState(true);
       renderCheerWidget();
       renderGalleryHeartTotal();
+      if (typeof renderRewardsTab === 'function') renderRewardsTab();
       if (document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
         renderHeartHistoryModal();
       }
@@ -10420,6 +11158,31 @@
       }
 
       const info = getHeartHistoryEntryDisplay(target);
+      if (target.type === 'reward_redeem') {
+        if (typeof ensureRewardState === 'function') ensureRewardState();
+        const linked = (state.rewardRedemptions || []).find(r => r.historyId === target.id);
+        if (linked && typeof refundRedemption === 'function') {
+          refundRedemption(linked.id);
+        } else {
+          const refundAmt = Math.abs(Number(target.amount) || 0);
+          const msg = currentLang === 'ja'
+            ? `「${info.title}」を取り消して +${refundAmt} ハートを返還しますか？`
+            : `Hoàn tác "${info.title}" và hoàn lại +${refundAmt} tim?`;
+          openConfirm(t('confirm_del_heart_entry_title'), msg, () => {
+            const idx = (state.heartHistory || []).findIndex(x => x && x.id === entryId);
+            if (idx !== -1) state.heartHistory.splice(idx, 1);
+            state.cheerHearts = Math.max(0, (Number(state.cheerHearts) || 0) + refundAmt);
+            saveState();
+            renderCheerWidget();
+            renderGalleryHeartTotal();
+            renderHeartHistoryModal();
+            if (typeof renderRewardsTab === 'function') renderRewardsTab();
+            updateClearHeartsButtons();
+            showToast(currentLang === 'ja' ? `+${refundAmt} ハートを返還しました` : `Đã hoàn lại +${refundAmt} tim!`, 'success');
+          });
+        }
+        return;
+      }
       const delAmt = Math.max(0, Number(target.amount) || 0);
       const msg = currentLang === 'ja'
         ? `「${info.title}」（+${delAmt} ハート）を削除しますか？現在の合計から ${delAmt} ハート差し引かれます。`
@@ -11763,6 +12526,7 @@
       renderCustomCardCanvas();
       ensureTodayVocabPlan();
       initStreakFeature();
+      if (typeof initRewardsTab === 'function') initRewardsTab();
       renderAll();
       renderVocabPanel();
       updateTimerUI();
@@ -11835,6 +12599,518 @@
       setExpanded(false);
       updateCountBadge();
     })();
+
+    /* =====================================================================
+       15. TAB PHẦN THƯỞNG (REWARDS SHOP — ĐỔI TIM HỌC TẬP LẤY QUÀ)
+       ===================================================================== */
+    let rewardFilter = 'all';
+    let rewardSort = 'default';
+    let pendingRedeemId = null;
+
+    function ensureRewardState() {
+      if (!Array.isArray(state.rewards)) {
+        state.rewards = DEFAULT_REWARD_ITEMS.map(r => ({ ...r }));
+      }
+      if (!Array.isArray(state.rewardRedemptions)) {
+        state.rewardRedemptions = [];
+      }
+    }
+
+    // Tổng số tim đến từ nút "Gửi tim 💖" (không tính vào số dư đổi thưởng)
+    function getSendHeartsTotal() {
+      const hist = normalizeHeartHistory(state.heartHistory);
+      return hist
+        .filter(item => item.type === 'send')
+        .reduce((sum, item) => sum + Math.max(0, Number(item.amount) || 0), 0);
+    }
+
+    // Số tim khả dụng để đổi thưởng = Tổng tim hiện tại - Tim từ "Gửi tim"
+    function getRedeemableHearts() {
+      const total = Math.max(0, Number(state.cheerHearts) || 0);
+      const sent = getSendHeartsTotal();
+      return Math.max(0, total - sent);
+    }
+
+    function getRewardRedeemedCount(rewardId) {
+      ensureRewardState();
+      return state.rewardRedemptions.filter(x => x.rewardId === rewardId).length;
+    }
+
+    function getRewardCategoryLabel(cat) {
+      const mapVi = {
+        food: '🧋 Đồ ăn & uống',
+        fun: '🎬 Giải trí',
+        rest: '🛌 Nghỉ ngơi',
+        shop: '🛍️ Mua sắm',
+        other: '✨ Khác'
+      };
+      const mapJa = {
+        food: '🧋 グルメ・ドリンク',
+        fun: '🎬 エンタメ',
+        rest: '🛌 休憩・リラックス',
+        shop: '🛍️ ショッピング',
+        other: '✨ その他'
+      };
+      const map = currentLang === 'ja' ? mapJa : mapVi;
+      return map[cat] || map.other;
+    }
+
+    function renderRewardsTab() {
+      const gridEl = document.getElementById('rewardGrid');
+      const histEl = document.getElementById('rewardHistoryList');
+      if (!gridEl || !histEl) return;
+
+      ensureRewardState();
+      const isJaR = currentLang === 'ja';
+      const totalHearts = Math.max(0, Number(state.cheerHearts) || 0);
+      const sendHearts = getSendHeartsTotal();
+      const availHearts = getRedeemableHearts();
+      const redemptions = state.rewardRedemptions || [];
+
+      const kpiAvail = document.getElementById('rewKpiAvailable');
+      const kpiTotal = document.getElementById('rewKpiTotal');
+      const kpiSend = document.getElementById('rewKpiSend');
+      const kpiRed = document.getElementById('rewKpiRedeemed');
+      const histCount = document.getElementById('rewardHistoryCount');
+
+      if (kpiAvail) kpiAvail.textContent = `${availHearts} 💖`;
+      if (kpiTotal) kpiTotal.textContent = `${totalHearts} 💖`;
+      if (kpiSend) kpiSend.textContent = `${sendHearts} 💖`;
+      if (kpiRed) kpiRed.textContent = `${redemptions.length}`;
+      if (histCount) histCount.textContent = `${redemptions.length}`;
+
+      let items = state.rewards.map((item, idx) => {
+        const redeemedTimes = getRewardRedeemedCount(item.id);
+        const isSoldOut = item.maxRedemptions > 0 && redeemedTimes >= item.maxRedemptions;
+        const canAfford = availHearts >= item.cost && !isSoldOut;
+        return { ...item, _idx: idx, redeemedTimes, isSoldOut, canAfford };
+      });
+
+      if (rewardFilter === 'affordable') {
+        items = items.filter(x => x.canAfford);
+      } else if (rewardFilter !== 'all') {
+        items = items.filter(x => x.category === rewardFilter);
+      }
+
+      if (rewardSort === 'cost_asc') {
+        items.sort((a, b) => a.cost - b.cost || a._idx - b._idx);
+      } else if (rewardSort === 'cost_desc') {
+        items.sort((a, b) => b.cost - a.cost || a._idx - b._idx);
+      } else if (rewardSort === 'ready_first') {
+        items.sort((a, b) => Number(b.canAfford) - Number(a.canAfford) || a.cost - b.cost);
+      }
+
+      if (!items.length) {
+        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${
+          isJaR
+            ? '条件に合うご褒美がありません。「+ ご褒美を追加」から作成できます。'
+            : 'Chưa có phần thưởng nào phù hợp bộ lọc. Bấm "+ Thêm phần thưởng" để tự tạo nhé!'
+        }</div>`;
+      } else {
+        gridEl.innerHTML = items.map(item => {
+          const pct = Math.min(100, Math.round((availHearts / Math.max(1, item.cost)) * 100));
+          const missing = Math.max(0, item.cost - availHearts);
+          const limitTxt = item.maxRedemptions > 0
+            ? (isJaR ? `交換済み ${item.redeemedTimes}/${item.maxRedemptions}` : `Đã đổi ${item.redeemedTimes}/${item.maxRedemptions}`)
+            : (item.redeemedTimes > 0
+                ? (isJaR ? `累計 ${item.redeemedTimes}回交換` : `Đã đổi ${item.redeemedTimes} lần`)
+                : (isJaR ? '無制限' : 'Không giới hạn'));
+
+          let statusTxt = '';
+          if (item.isSoldOut) {
+            statusTxt = isJaR ? '交換上限に到達' : 'Đã hết lượt đổi';
+          } else if (item.canAfford) {
+            statusTxt = isJaR ? '✅ 交換できます！' : '✅ Đủ tim để đổi!';
+          } else {
+            statusTxt = isJaR ? `あと ${missing} 💖 不足` : `Còn thiếu ${missing} 💖`;
+          }
+
+          const btnLabel = item.isSoldOut
+            ? (isJaR ? '上限到達' : 'Đã hết lượt')
+            : (item.canAfford
+                ? (isJaR ? `🎁 ${item.cost} 💖 で交換する` : `🎁 Đổi ngay (${item.cost} 💖)`)
+                : (isJaR ? `あと ${missing} 💖` : `Thiếu ${missing} 💖`));
+
+          return `
+            <div class="reward-card ${item.canAfford ? 'is-ready' : ''} ${item.isSoldOut ? 'is-soldout' : ''}">
+              <div class="reward-card-head">
+                <div class="reward-icon-box" aria-hidden="true">${escHtml(item.icon)}</div>
+                <div class="reward-card-tools">
+                  <button type="button" class="reward-tool-btn" data-rew-edit="${escHtml(item.id)}" title="${isJaR ? '編集' : 'Chỉnh sửa'}">✏️</button>
+                  <button type="button" class="reward-tool-btn is-del" data-rew-del="${escHtml(item.id)}" title="${isJaR ? '削除' : 'Xóa'}">🗑️</button>
+                </div>
+              </div>
+              <h4 class="reward-card-title">${escHtml(item.name)}</h4>
+              <p class="reward-card-desc">${escHtml(item.desc || (isJaR ? '頑張った自分へのご褒美！' : 'Phần thưởng khích lệ tinh thần học tập!'))}</p>
+              <div class="reward-meta-row">
+                <span class="reward-cat-badge">${escHtml(getRewardCategoryLabel(item.category))}</span>
+                <span class="reward-price-pill">${item.cost} 💖</span>
+              </div>
+              <div class="reward-prog-wrap">
+                <div class="reward-prog-bar">
+                  <div class="reward-prog-fill" style="width:${item.isSoldOut ? 100 : pct}%;"></div>
+                </div>
+                <div class="reward-prog-text">
+                  <span>${escHtml(statusTxt)}</span>
+                  <span>${escHtml(limitTxt)}</span>
+                </div>
+              </div>
+              <div class="reward-card-footer">
+                <button type="button" class="btn ${item.canAfford ? 'btn-primary' : ''} btn-sm reward-redeem-btn" data-rew-redeem="${escHtml(item.id)}" ${item.canAfford ? '' : 'disabled'}>
+                  ${escHtml(btnLabel)}
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      if (!redemptions.length) {
+        histEl.innerHTML = `<div class="empty-state">${
+          isJaR
+            ? 'まだ交換したご褒美はありません。学習ハートを貯めて最初のチケットをゲットしよう！'
+            : 'Chưa có phần thưởng nào được đổi. Chăm chỉ tích tim học tập để rước món quà đầu tiên nhé!'
+        }</div>`;
+      } else {
+        histEl.innerHTML = redemptions.map(item => {
+          const statusBadge = item.used
+            ? `<span class="reward-status-badge is-used">${isJaR ? '使用済み' : 'Đã dùng'}</span>`
+            : `<span class="reward-status-badge is-unused">${isJaR ? '未使用チケット' : 'Chưa dùng'}</span>`;
+          const toggleLabel = item.used
+            ? (isJaR ? '未使用に戻す' : 'Chưa dùng')
+            : (isJaR ? '✓ 使用済みにする' : '✓ Đánh dấu đã dùng');
+          const refundLabel = isJaR ? '↩ 返還' : '↩ Hoàn tim';
+
+          return `
+            <div class="reward-hist-item ${item.used ? 'is-used' : ''}">
+              <div class="reward-hist-left">
+                <div class="reward-hist-icon" aria-hidden="true">${escHtml(item.icon)}</div>
+                <div class="reward-hist-info">
+                  <div class="reward-hist-name">${escHtml(item.name)} ${statusBadge}</div>
+                  <div class="reward-hist-meta">${formatDisplayDate(item.date)} • -${item.cost} 💖</div>
+                </div>
+              </div>
+              <div class="reward-hist-actions">
+                <button type="button" class="btn btn-sm" data-rr-toggle="${escHtml(item.id)}">${escHtml(toggleLabel)}</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-rr-refund="${escHtml(item.id)}">${escHtml(refundLabel)}</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function openRewardEditor(rewardId = null) {
+      ensureRewardState();
+      const backdrop = document.getElementById('rewardEditorBackdrop');
+      if (!backdrop) return;
+      const item = rewardId ? state.rewards.find(r => r.id === rewardId) : null;
+
+      document.getElementById('rewardEditorTitle').textContent = item
+        ? (currentLang === 'ja' ? '✏️ ご褒美を編集' : '✏️ Chỉnh sửa phần thưởng')
+        : (currentLang === 'ja' ? '🎁 新しいご褒美を追加' : '🎁 Thêm phần thưởng mới');
+      document.getElementById('rewEditId').value = item ? item.id : '';
+      document.getElementById('rewInputName').value = item ? item.name : '';
+      document.getElementById('rewInputCost').value = item ? item.cost : 100;
+      document.getElementById('rewInputIcon').value = item ? item.icon : '🎁';
+      document.getElementById('rewInputCategory').value = item ? item.category : 'food';
+      document.getElementById('rewInputMax').value = item ? (item.maxRedemptions || 0) : 0;
+      document.getElementById('rewInputDesc').value = item ? (item.desc || '') : '';
+
+      const curIcon = document.getElementById('rewInputIcon').value.trim();
+      document.querySelectorAll('#rewEmojiPresets .reward-emoji-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.remoji === curIcon);
+      });
+
+      backdrop.classList.add('open');
+      setTimeout(() => document.getElementById('rewInputName')?.focus(), 40);
+    }
+
+    function closeRewardEditor() {
+      document.getElementById('rewardEditorBackdrop')?.classList.remove('open');
+    }
+
+    function saveRewardFromEditor(e) {
+      e.preventDefault();
+      ensureRewardState();
+
+      const editId = document.getElementById('rewEditId').value.trim();
+      const name = document.getElementById('rewInputName').value.trim();
+      const cost = Math.max(1, Math.min(100000, Math.round(Number(document.getElementById('rewInputCost').value) || 1)));
+      const icon = document.getElementById('rewInputIcon').value.trim() || '🎁';
+      const categoryRaw = document.getElementById('rewInputCategory').value;
+      const category = ['food', 'fun', 'rest', 'shop', 'other'].includes(categoryRaw) ? categoryRaw : 'other';
+      const maxRedemptions = Math.max(0, Math.min(999, Math.round(Number(document.getElementById('rewInputMax').value) || 0)));
+      const desc = document.getElementById('rewInputDesc').value.trim();
+
+      if (!name) {
+        showToast(currentLang === 'ja' ? 'ご褒美の名前を入力してください' : 'Vui lòng nhập tên phần thưởng', 'warning');
+        return;
+      }
+
+      if (editId) {
+        const idx = state.rewards.findIndex(r => r.id === editId);
+        if (idx !== -1) {
+          state.rewards[idx] = { ...state.rewards[idx], name, cost, icon, category, maxRedemptions, desc };
+          showToast(currentLang === 'ja' ? 'ご褒美を更新しました！' : 'Đã cập nhật phần thưởng!', 'success');
+        }
+      } else {
+        state.rewards.push({ id: uid('rew_'), name, cost, icon, category, maxRedemptions, desc });
+        showToast(currentLang === 'ja' ? '新しいご褒美を追加しました！' : 'Đã thêm phần thưởng mới!', 'success');
+      }
+
+      saveState();
+      closeRewardEditor();
+      renderRewardsTab();
+    }
+
+    function deleteRewardItem(rewardId) {
+      ensureRewardState();
+      const item = state.rewards.find(r => r.id === rewardId);
+      if (!item) return;
+      const msg = currentLang === 'ja'
+        ? `「${item.name}」を削除しますか？（交換済みの履歴チケットは残ります）`
+        : `Xóa phần thưởng "${item.name}"? (Các phiếu quà đã đổi trong kho vẫn được giữ nguyên.)`;
+      openConfirm(
+        currentLang === 'ja' ? 'ご褒美を削除' : 'Xóa phần thưởng',
+        msg,
+        () => {
+          state.rewards = state.rewards.filter(r => r.id !== rewardId);
+          saveState();
+          renderRewardsTab();
+          showToast(currentLang === 'ja' ? 'ご褒美を削除しました' : 'Đã xóa phần thưởng', 'warning');
+        }
+      );
+    }
+
+    function openRedeemConfirm(rewardId) {
+      ensureRewardState();
+      const item = state.rewards.find(r => r.id === rewardId);
+      if (!item) return;
+
+      const redeemedTimes = getRewardRedeemedCount(item.id);
+      if (item.maxRedemptions > 0 && redeemedTimes >= item.maxRedemptions) {
+        showToast(currentLang === 'ja' ? 'このご褒美は交換上限に達しました' : 'Phần thưởng này đã hết lượt đổi', 'warning');
+        return;
+      }
+      const avail = getRedeemableHearts();
+      if (avail < item.cost) {
+        showToast(currentLang === 'ja' ? `あと ${item.cost - avail} ハート不足しています` : `Bạn còn thiếu ${item.cost - avail} tim khả dụng`, 'warning');
+        return;
+      }
+
+      pendingRedeemId = item.id;
+      document.getElementById('rewConfirmTitle').textContent = currentLang === 'ja' ? '🎁 交換の確認' : '🎁 Xác nhận đổi thưởng';
+      document.getElementById('rewConfirmIcon').textContent = item.icon;
+      document.getElementById('rewConfirmName').textContent = item.name;
+      document.getElementById('rewConfirmBody').textContent = currentLang === 'ja'
+        ? `${item.cost} ハートを消費して交換しますか？（交換後の残り可能ハート: ${avail - item.cost} 💖）`
+        : `Dùng ${item.cost} tim khả dụng để đổi quà này? (Số tim khả dụng còn lại: ${avail - item.cost} 💖)`;
+      document.getElementById('rewConfirmOkBtn').textContent = currentLang === 'ja' ? '交換する 💖' : 'Đổi ngay 💖';
+      document.getElementById('rewConfirmCancelBtn').textContent = currentLang === 'ja' ? 'キャンセル' : 'Hủy';
+      document.getElementById('rewardRedeemBackdrop')?.classList.add('open');
+    }
+
+    function closeRedeemConfirm() {
+      pendingRedeemId = null;
+      document.getElementById('rewardRedeemBackdrop')?.classList.remove('open');
+    }
+
+    function executeRedeemReward() {
+      if (!pendingRedeemId) return;
+      ensureRewardState();
+      const item = state.rewards.find(r => r.id === pendingRedeemId);
+      if (!item) { closeRedeemConfirm(); return; }
+
+      const redeemedTimes = getRewardRedeemedCount(item.id);
+      const avail = getRedeemableHearts();
+      if (item.maxRedemptions > 0 && redeemedTimes >= item.maxRedemptions) {
+        showToast(currentLang === 'ja' ? '交換上限に達しました' : 'Phần thưởng đã hết lượt đổi', 'warning');
+        closeRedeemConfirm();
+        return;
+      }
+      if (avail < item.cost) {
+        showToast(currentLang === 'ja' ? '交換可能ハートが不足しています' : 'Không đủ tim khả dụng để đổi', 'warning');
+        closeRedeemConfirm();
+        return;
+      }
+
+      const today = getLocalDateStr();
+      const nowIso = new Date().toISOString();
+      state.cheerHearts = Math.max(0, Math.round((Number(state.cheerHearts) || 0) - item.cost));
+
+      recordHeartHistory('reward_redeem', -item.cost, today, {
+        rewardId: item.id,
+        rewardName: item.name,
+        rewardIcon: item.icon
+      });
+      const createdHistId = (state.heartHistory && state.heartHistory[0] && state.heartHistory[0].type === 'reward_redeem')
+        ? state.heartHistory[0].id
+        : '';
+
+      state.rewardRedemptions.unshift({
+        id: uid('rr_'),
+        rewardId: item.id,
+        name: item.name,
+        icon: item.icon,
+        cost: item.cost,
+        category: item.category,
+        date: today,
+        createdAt: nowIso,
+        used: false,
+        historyId: createdHistId
+      });
+
+      closeRedeemConfirm();
+      saveState();
+      renderAll();
+      renderCheerWidget();
+      renderGalleryHeartTotal();
+      if (typeof renderHeartHistoryModal === 'function' && document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
+        renderHeartHistoryModal();
+      }
+      updateClearHeartsButtons();
+      if (state.settings.cuteEffects !== false && typeof launchConfetti === 'function') {
+        launchConfetti();
+      }
+      showToast(
+        currentLang === 'ja'
+          ? `「${item.name}」と交換しました！（-${item.cost} 💖）`
+          : `Đã đổi thành công "${item.name}"! (-${item.cost} 💖)`,
+        'pink'
+      );
+    }
+
+    function toggleRedemptionUsed(redemptionId) {
+      ensureRewardState();
+      const target = state.rewardRedemptions.find(r => r.id === redemptionId);
+      if (!target) return;
+      target.used = !target.used;
+      saveState();
+      renderRewardsTab();
+      showToast(
+        target.used
+          ? (currentLang === 'ja' ? '使用済みにしました ✓' : 'Đã đánh dấu sử dụng quà ✓')
+          : (currentLang === 'ja' ? '未使用に戻しました' : 'Đã chuyển lại trạng thái chưa dùng'),
+        'success'
+      );
+    }
+
+    function refundRedemption(redemptionId) {
+      ensureRewardState();
+      const target = state.rewardRedemptions.find(r => r.id === redemptionId);
+      if (!target) return;
+
+      const msg = currentLang === 'ja'
+        ? `「${target.name}」の交換を取り消して、+${target.cost} ハートを戻しますか？`
+        : `Hoàn tác phiếu quà "${target.name}" và hoàn lại +${target.cost} tim vào số dư?`;
+      openConfirm(
+        currentLang === 'ja' ? '交換の取り消し・返還' : 'Hoàn tim đổi thưởng',
+        msg,
+        () => {
+          state.rewardRedemptions = state.rewardRedemptions.filter(r => r.id !== redemptionId);
+          if (target.historyId && Array.isArray(state.heartHistory)) {
+            state.heartHistory = state.heartHistory.filter(h => h && h.id !== target.historyId);
+          }
+          state.cheerHearts = Math.max(0, Math.round((Number(state.cheerHearts) || 0) + (Number(target.cost) || 0)));
+
+          saveState();
+          renderAll();
+          renderCheerWidget();
+          renderGalleryHeartTotal();
+          if (typeof renderHeartHistoryModal === 'function' && document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
+            renderHeartHistoryModal();
+          }
+          updateClearHeartsButtons();
+          showToast(
+            currentLang === 'ja'
+              ? `+${target.cost} ハートを返還しました！`
+              : `Đã hoàn lại +${target.cost} tim!`,
+            'success'
+          );
+        }
+      );
+    }
+
+    function resetDefaultRewards() {
+      const msg = currentLang === 'ja'
+        ? 'ご褒美リストを初期の5件に戻しますか？（交換済み履歴は残ります）'
+        : 'Khôi phục danh sách phần thưởng về 5 món mẫu ban đầu? (Kho quà đã đổi vẫn giữ nguyên.)';
+      openConfirm(
+        currentLang === 'ja' ? '初期リストに戻す' : 'Khôi phục phần thưởng mẫu',
+        msg,
+        () => {
+          state.rewards = DEFAULT_REWARD_ITEMS.map(r => ({ ...r }));
+          saveState();
+          renderRewardsTab();
+          showToast(currentLang === 'ja' ? '初期リストに戻しました！' : 'Đã khôi phục 5 phần thưởng mẫu!', 'success');
+        }
+      );
+    }
+
+    function initRewardsTab() {
+      document.getElementById('openAddRewardBtn')?.addEventListener('click', () => openRewardEditor(null));
+      document.getElementById('rewardResetDefaultBtn')?.addEventListener('click', resetDefaultRewards);
+      document.getElementById('rewardEditorCloseBtn')?.addEventListener('click', closeRewardEditor);
+      document.getElementById('rewardEditorCancelBtn')?.addEventListener('click', closeRewardEditor);
+      document.getElementById('rewardEditorBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'rewardEditorBackdrop') closeRewardEditor();
+      });
+      document.getElementById('rewardEditorForm')?.addEventListener('submit', saveRewardFromEditor);
+
+      document.querySelectorAll('.rew-price-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('rewInputCost');
+          if (input) input.value = btn.dataset.rprice;
+        });
+      });
+
+      document.querySelectorAll('#rewEmojiPresets .reward-emoji-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('rewInputIcon');
+          if (input) input.value = btn.dataset.remoji;
+          document.querySelectorAll('#rewEmojiPresets .reward-emoji-btn').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+        });
+      });
+
+      document.getElementById('rewConfirmCloseBtn')?.addEventListener('click', closeRedeemConfirm);
+      document.getElementById('rewConfirmCancelBtn')?.addEventListener('click', closeRedeemConfirm);
+      document.getElementById('rewConfirmOkBtn')?.addEventListener('click', executeRedeemReward);
+      document.getElementById('rewardRedeemBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'rewardRedeemBackdrop') closeRedeemConfirm();
+      });
+
+      document.getElementById('rewardFilterRow')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rfilter]');
+        if (!btn) return;
+        rewardFilter = btn.dataset.rfilter || 'all';
+        document.querySelectorAll('#rewardFilterRow [data-rfilter]').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderRewardsTab();
+      });
+
+      document.getElementById('rewardSortSelect')?.addEventListener('change', (e) => {
+        rewardSort = e.target.value || 'default';
+        renderRewardsTab();
+      });
+
+      document.getElementById('rewardGrid')?.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-rew-edit]');
+        if (editBtn) { openRewardEditor(editBtn.dataset.rewEdit); return; }
+        const delBtn = e.target.closest('[data-rew-del]');
+        if (delBtn) { deleteRewardItem(delBtn.dataset.rewDel); return; }
+        const redeemBtn = e.target.closest('[data-rew-redeem]');
+        if (redeemBtn && !redeemBtn.disabled) { openRedeemConfirm(redeemBtn.dataset.rewRedeem); return; }
+      });
+
+      document.getElementById('rewardHistoryList')?.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-rr-toggle]');
+        if (toggleBtn) { toggleRedemptionUsed(toggleBtn.dataset.rrToggle); return; }
+        const refundBtn = e.target.closest('[data-rr-refund]');
+        if (refundBtn) { refundRedemption(refundBtn.dataset.rrRefund); return; }
+      });
+    }
   </script>
 
   <!-- FIREBASE REALTIME DATABASE + ANALYTICS (CDN ES MODULE CHO TRÌNH DUYỆT & GITHUB PAGES) -->
