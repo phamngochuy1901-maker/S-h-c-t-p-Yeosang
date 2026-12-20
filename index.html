@@ -1567,7 +1567,7 @@
         </div>
       </div>
 
-      <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <nav class="nav-tabs" aria-label="Điều hướng chính" data-i18n-aria="aria_nav">
         <button class="nav-tab active" data-tab="today">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span data-i18n="nav_today">Hôm nay</span>
@@ -1591,32 +1591,32 @@
       </nav>
 
       <div class="topbar-actions">
-        <div class="lang-pill-group" role="group" aria-label="Chọn ngôn ngữ / 言語選択">
+        <div class="lang-pill-group" role="group" aria-label="Chọn ngôn ngữ / 言語選択" data-i18n-aria="aria_lang_group">
           <button type="button" class="lang-pill active" data-setlang="vi" title="Tiếng Việt">VN</button>
           <button type="button" class="lang-pill" data-setlang="ja" title="日本語 (Tiếng Nhật)">日本語</button>
         </div>
 
-        <button type="button" class="sync-pill syncing" id="syncStatusBtn" title="Trạng thái đồng bộ Firebase Realtime Database" aria-label="Trạng thái đồng bộ đám mây">
+        <button type="button" class="sync-pill syncing" id="syncStatusBtn" title="Trạng thái đồng bộ Firebase Realtime Database" aria-label="Trạng thái đồng bộ đám mây" data-i18n-aria="aria_sync">
           <span class="sync-dot"></span>
           <span class="hide-xs" id="syncStatusLabel">Đang kết nối</span>
         </button>
 
-        <div class="theme-pill-group" role="group" aria-label="Chọn giao diện màu">
-          <button type="button" class="theme-pill" data-settheme="light" title="Giao diện Sáng">
+        <div class="theme-pill-group" role="group" aria-label="Chọn giao diện màu" data-i18n-aria="aria_theme_group">
+          <button type="button" class="theme-pill" data-settheme="light" title="Giao diện Sáng" data-i18n-title="title_theme_light">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
             <span class="hide-xs" data-i18n="theme_light">Sáng</span>
           </button>
-          <button type="button" class="theme-pill" data-settheme="dark" title="Giao diện Tối">
+          <button type="button" class="theme-pill" data-settheme="dark" title="Giao diện Tối" data-i18n-title="title_theme_dark">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span class="hide-xs" data-i18n="theme_dark">Tối</span>
           </button>
-          <button type="button" class="theme-pill" data-settheme="pink" title="Giao diện Hồng Sakura">
+          <button type="button" class="theme-pill" data-settheme="pink" title="Giao diện Hồng Sakura" data-i18n-title="title_theme_pink">
             <span>🌸</span>
             <span data-i18n="theme_pink">Hồng</span>
           </button>
         </div>
 
-        <button type="button" class="icon-btn active" id="fxToggleBtn" title="Bật/Tắt hiệu ứng dễ thương (cánh hoa, lấp lánh)" aria-label="Bật tắt hiệu ứng">
+        <button type="button" class="icon-btn active" id="fxToggleBtn" title="Bật/Tắt hiệu ứng dễ thương (cánh hoa, lấp lánh)" aria-label="Bật tắt hiệu ứng" data-i18n-title="title_fx_toggle" data-i18n-aria="aria_fx_toggle">
           ✨
         </button>
       </div>
@@ -1626,7 +1626,7 @@
   <main class="container">
     <div class="app-shell">
       <!-- ==================== LEFT SIDEBAR: VOCABULARY - LEARN WORDS DAILY ==================== -->
-      <aside class="vocab-sidebar" id="vocabSidebar" aria-label="Vocabulary - Learn words daily (Tiếng Nhật)">
+      <aside class="vocab-sidebar" id="vocabSidebar" aria-label="Vocabulary - Learn words daily (Tiếng Nhật)" data-i18n-aria="aria_vocab">
         <div class="vocab-header">
           <div>
             <h2 class="vocab-title">
@@ -1635,7 +1635,7 @@
             </h2>
             <p class="vocab-subtitle" id="vocabSubtitle">Learn words daily • 毎日の日本語単語</p>
           </div>
-          <button type="button" class="btn btn-xs vocab-collapse-btn" id="vocabCollapseBtn" title="Thu gọn / Mở rộng">Thu gọn</button>
+          <button type="button" class="btn btn-xs vocab-collapse-btn" id="vocabCollapseBtn" title="Thu gọn / Mở rộng" data-i18n-title="vocab_collapse_title">Thu gọn</button>
         </div>
 
         <div class="vocab-body" id="vocabBody">
@@ -1668,14 +1668,14 @@
             <div class="vocab-card-actions">
               <button type="button" class="btn btn-xs btn-primary" id="vocabSpeakBtn">🔊 Nghe</button>
               <button type="button" class="btn btn-xs btn-success-soft" id="vocabToggleLearnBtn">✓ Đã thuộc</button>
-              <button type="button" class="btn btn-xs" id="vocabPrevBtn" title="Từ trước">◀</button>
-              <button type="button" class="btn btn-xs" id="vocabNextBtn" title="Từ tiếp">▶</button>
-              <button type="button" class="btn btn-xs" id="vocabShuffleBtn" title="Ngẫu nhiên">🔀</button>
+              <button type="button" class="btn btn-xs" id="vocabPrevBtn" title="Từ trước" data-i18n-title="vocab_prev_title">◀</button>
+              <button type="button" class="btn btn-xs" id="vocabNextBtn" title="Từ tiếp" data-i18n-title="vocab_next_title">▶</button>
+              <button type="button" class="btn btn-xs" id="vocabShuffleBtn" title="Ngẫu nhiên" data-i18n-title="vocab_shuffle_title">🔀</button>
             </div>
           </div>
 
           <!-- Filter pills -->
-          <div class="vocab-filter-row" role="group" aria-label="Lọc từ vựng">
+          <div class="vocab-filter-row" role="group" aria-label="Lọc từ vựng" data-i18n-aria="aria_vocab_filter">
             <button type="button" class="vocab-filter-btn active" data-vfilter="daily">Hôm nay (5)</button>
             <button type="button" class="vocab-filter-btn" data-vfilter="all">Tất cả</button>
             <button type="button" class="vocab-filter-btn" data-vfilter="todo">Chưa thuộc</button>
@@ -1688,13 +1688,13 @@
           <!-- Add custom vocabulary toggle & form -->
           <button type="button" class="btn btn-xs btn-pink-soft" id="vocabToggleAddBtn" style="width:100%;">+ Thêm từ vựng mới</button>
           <form class="vocab-add-form" id="vocabAddForm">
-            <input type="text" class="input" id="vocabNewJp" placeholder="Từ tiếng Nhật (vd: 目標)" required />
-            <input type="text" class="input" id="vocabNewKana" placeholder="Phiên âm Hiragana (vd: もくひょう)" />
-            <input type="text" class="input" id="vocabNewRomaji" placeholder="Romaji (vd: mokuhyō)" />
-            <input type="text" class="input" id="vocabNewMeaning" placeholder="Nghĩa tiếng Việt (vd: Mục tiêu)" required />
-            <input type="text" class="input" id="vocabNewExJp" placeholder="Câu ví dụ JP (không bắt buộc)" />
-            <input type="text" class="input" id="vocabNewExKana" placeholder="Phiên âm ví dụ (không bắt buộc)" />
-            <input type="text" class="input" id="vocabNewExVi" placeholder="Nghĩa câu ví dụ (không bắt buộc)" />
+            <input type="text" class="input" id="vocabNewJp" placeholder="Từ tiếng Nhật (vd: 目標)" data-i18n-placeholder="vocab_ph_jp" required />
+            <input type="text" class="input" id="vocabNewKana" placeholder="Phiên âm Hiragana (vd: もくひょう)" data-i18n-placeholder="vocab_ph_kana" />
+            <input type="text" class="input" id="vocabNewRomaji" placeholder="Romaji (vd: mokuhyō)" data-i18n-placeholder="vocab_ph_romaji" />
+            <input type="text" class="input" id="vocabNewMeaning" placeholder="Nghĩa tiếng Việt (vd: Mục tiêu)" data-i18n-placeholder="vocab_ph_meaning" required />
+            <input type="text" class="input" id="vocabNewExJp" placeholder="Câu ví dụ JP (không bắt buộc)" data-i18n-placeholder="vocab_ph_exjp" />
+            <input type="text" class="input" id="vocabNewExKana" placeholder="Phiên âm ví dụ (không bắt buộc)" data-i18n-placeholder="vocab_ph_exkana" />
+            <input type="text" class="input" id="vocabNewExVi" placeholder="Nghĩa câu ví dụ (không bắt buộc)" data-i18n-placeholder="vocab_ph_exvi" />
             <div style="display:flex; gap:6px;">
               <select class="select" id="vocabNewLevel" style="width:86px; padding:5px 8px; font-size:12px;">
                 <option value="N5">N5</option>
@@ -1716,7 +1716,7 @@
     <section id="tab-today" class="tab-panel active">
       <!-- Yeosang Cheering Widget -->
       <div class="cheer-widget" id="cheerWidget">
-        <div class="cheer-thumb" id="cheerThumb" role="button" tabindex="0" title="Bấm vào ảnh để nghe Yeosang cổ vũ 🔊" aria-label="Nghe âm thanh cổ vũ"></div>
+        <div class="cheer-thumb" id="cheerThumb" role="button" tabindex="0" title="Bấm vào ảnh để nghe Yeosang cổ vũ 🔊" aria-label="Nghe âm thanh cổ vũ" data-i18n-title="cheer_thumb_title" data-i18n-aria="cheer_thumb_aria"></div>
         <div class="cheer-body">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span class="badge badge-primary" id="cheerRoleBadge">YEOSANG • 여상 Cổ Vũ</span>
@@ -1850,7 +1850,7 @@
             </div>
           </div>
 
-          <div class="circular-timer-wrap" id="circularTimerWrap" title="Bấm vào đồng hồ để Bắt đầu / Tạm dừng">
+          <div class="circular-timer-wrap" id="circularTimerWrap" title="Bấm vào đồng hồ để Bắt đầu / Tạm dừng" data-i18n-title="timer_wrap_title">
             <svg class="circular-timer-svg" viewBox="0 0 240 240" aria-hidden="true">
               <defs>
                 <linearGradient id="timerRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1980,7 +1980,7 @@
 
             <div style="margin-top:12px;">
               <label class="label" for="sessionTag" data-i18n="lbl_topic_tag">Chủ đề/Tag</label>
-              <input type="text" id="sessionTag" class="input" list="tagSuggestions" placeholder="Ví dụ: Học với anh Huy, Tự học, Ngoại ngữ..." value="Học với anh Huy" />
+              <input type="text" id="sessionTag" class="input" list="tagSuggestions" placeholder="Ví dụ: Học với anh Huy, Tự học, Ngoại ngữ..." data-i18n-placeholder="ph_session_tag" value="Học với anh Huy" />
               <datalist id="tagSuggestions">
                 <option value="Học với anh Huy"></option>
                 <option value="Tự học"></option>
@@ -2039,14 +2039,14 @@
         <div class="adjust-grid">
           <!-- Left: Add Manual Debt -->
           <div class="adjust-box">
-            <div style="font-weight:700; font-size:13.5px; margin-bottom:8px; color:var(--manual-debt);">+ Cộng nợ giờ học</div>
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:8px; color:var(--manual-debt);" data-i18n="adj_add_title">+ Cộng nợ giờ học</div>
             <div class="time-inputs" style="margin-bottom:8px;">
               <div>
-                <label class="label" for="adjDebtH">Giờ</label>
+                <label class="label" for="adjDebtH" data-i18n="lbl_hours">Giờ</label>
                 <input type="number" id="adjDebtH" class="input" min="0" max="24" value="0" style="padding:6px 10px;" />
               </div>
               <div>
-                <label class="label" for="adjDebtM">Phút</label>
+                <label class="label" for="adjDebtM" data-i18n="lbl_minutes">Phút</label>
                 <input type="number" id="adjDebtM" class="input" min="0" max="59" value="30" style="padding:6px 10px;" />
               </div>
             </div>
@@ -2056,20 +2056,20 @@
               <button type="button" class="btn btn-xs adj-quick-debt" data-add="60">+1g</button>
               <button type="button" class="btn btn-xs adj-quick-debt" data-add="120">+2g</button>
             </div>
-            <input type="text" id="adjDebtReason" class="input" placeholder="Lý do (vd: Bỏ buổi ôn tập, phạt lướt mạng...)" style="margin-bottom:8px; padding:7px 10px;" />
-            <button type="button" class="btn btn-danger-soft btn-sm" id="adjAddDebtBtn" style="width:100%;">+ Cộng nợ vào ngày này</button>
+            <input type="text" id="adjDebtReason" class="input" placeholder="Lý do (vd: Bỏ buổi ôn tập, phạt lướt mạng...)" data-i18n-placeholder="adj_ph_add_reason" style="margin-bottom:8px; padding:7px 10px;" />
+            <button type="button" class="btn btn-danger-soft btn-sm" id="adjAddDebtBtn" style="width:100%;" data-i18n="adj_add_btn">+ Cộng nợ vào ngày này</button>
           </div>
 
           <!-- Middle: Reduce / Deduct Debt -->
           <div class="adjust-box">
-            <div style="font-weight:700; font-size:13.5px; margin-bottom:8px; color:var(--success);">- Trừ nợ giờ học</div>
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:8px; color:var(--success);" data-i18n="adj_red_title">- Trừ nợ giờ học</div>
             <div class="time-inputs" style="margin-bottom:8px;">
               <div>
-                <label class="label" for="adjReduceH">Giờ</label>
+                <label class="label" for="adjReduceH" data-i18n="lbl_hours">Giờ</label>
                 <input type="number" id="adjReduceH" class="input" min="0" max="24" value="0" style="padding:6px 10px;" />
               </div>
               <div>
-                <label class="label" for="adjReduceM">Phút</label>
+                <label class="label" for="adjReduceM" data-i18n="lbl_minutes">Phút</label>
                 <input type="number" id="adjReduceM" class="input" min="0" max="59" value="30" style="padding:6px 10px;" />
               </div>
             </div>
@@ -2078,28 +2078,28 @@
               <button type="button" class="btn btn-xs adj-quick-reduce" data-add="30">+30p</button>
               <button type="button" class="btn btn-xs adj-quick-reduce" data-add="60">+1g</button>
               <button type="button" class="btn btn-xs adj-quick-reduce" data-add="120">+2g</button>
-              <button type="button" class="btn btn-xs btn-success-soft" id="adjFillAllDebtBtn" title="Tự điền toàn bộ số nợ của ngày đã chọn">Trừ hết nợ</button>
+              <button type="button" class="btn btn-xs btn-success-soft" id="adjFillAllDebtBtn" title="Tự điền toàn bộ số nợ của ngày đã chọn" data-i18n="adj_fill_all" data-i18n-title="adj_fill_all_title">Trừ hết nợ</button>
             </div>
-            <input type="text" id="adjReduceReason" class="input" placeholder="Lý do (vd: Giảm nợ, thưởng chăm chỉ, ốm...)" style="margin-bottom:8px; padding:7px 10px;" />
-            <button type="button" class="btn btn-success-soft btn-sm" id="adjReduceDebtBtn" style="width:100%;">- Trừ nợ vào ngày này</button>
+            <input type="text" id="adjReduceReason" class="input" placeholder="Lý do (vd: Giảm nợ, thưởng chăm chỉ, ốm...)" data-i18n-placeholder="adj_ph_red_reason" style="margin-bottom:8px; padding:7px 10px;" />
+            <button type="button" class="btn btn-success-soft btn-sm" id="adjReduceDebtBtn" style="width:100%;" data-i18n="adj_red_btn">- Trừ nợ vào ngày này</button>
           </div>
 
           <!-- Right: Interest Waiver -->
           <div class="adjust-box">
-            <div style="font-weight:700; font-size:13.5px; margin-bottom:8px; color:var(--primary);">🌸 Miễn lãi cho ngày này</div>
-            <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px;">
+            <div style="font-weight:700; font-size:13.5px; margin-bottom:8px; color:var(--primary);" data-i18n="adj_waive_title">🌸 Miễn lãi cho ngày này</div>
+            <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px;" data-i18n-html="adj_waive_desc">
               Khi bật miễn lãi, tiền lãi phát sinh mới trong ngày được chọn sẽ là <strong>0p</strong> (không tính lãi trên nợ cũ).
             </p>
-            <input type="text" id="adjWaiveReason" class="input" placeholder="Lý do miễn lãi (vd: Thi giữa kỳ, ốm, sinh nhật...)" style="margin-bottom:10px; padding:7px 10px;" />
+            <input type="text" id="adjWaiveReason" class="input" placeholder="Lý do miễn lãi (vd: Thi giữa kỳ, ốm, sinh nhật...)" data-i18n-placeholder="adj_ph_waive_reason" style="margin-bottom:10px; padding:7px 10px;" />
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn btn-primary btn-sm" id="adjSaveWaiveBtn" style="flex:1;">Áp dụng miễn lãi</button>
-              <button type="button" class="btn btn-sm" id="adjCancelWaiveBtn" style="display:none;">Hủy miễn lãi</button>
+              <button type="button" class="btn btn-sm" id="adjCancelWaiveBtn" style="display:none;" data-i18n="adj_cancel_waive">Hủy miễn lãi</button>
             </div>
           </div>
         </div>
 
         <div style="margin-top:14px;">
-          <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-bottom:6px;" data-i18n="adj_summary_heading">
             Các ngày đang có điều chỉnh (Cộng nợ / Trừ nợ / Miễn lãi — gồm cả lịch tương lai)
           </div>
           <div id="adjSummaryList" class="adjust-list"></div>
@@ -2111,28 +2111,28 @@
         <div class="cal-header">
           <div>
             <h2 class="card-title" id="calMonthTitle">Tháng ...</h2>
-            <p class="card-subtitle">Bấm vào bất kỳ ngày nào để xem phân tích Gốc / Nợ / Lãi hoặc sửa ghi chú cũ</p>
+            <p class="card-subtitle" data-i18n="cal_sub">Bấm vào bất kỳ ngày nào để xem phân tích Gốc / Nợ / Lãi hoặc sửa ghi chú cũ</p>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn btn-sm" id="calPrevBtn">&larr; Tháng trước</button>
-            <button type="button" class="btn btn-sm" id="calTodayBtn">Hôm nay</button>
-            <button type="button" class="btn btn-sm" id="calNextBtn">Tháng sau &rarr;</button>
+            <button type="button" class="btn btn-sm" id="calPrevBtn" data-i18n="cal_prev">← Tháng trước</button>
+            <button type="button" class="btn btn-sm" id="calTodayBtn" data-i18n="nav_today">Hôm nay</button>
+            <button type="button" class="btn btn-sm" id="calNextBtn" data-i18n="cal_next">Tháng sau →</button>
           </div>
         </div>
 
-        <div class="cal-weekdays">
+        <div class="cal-weekdays" id="calWeekdays">
           <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
         </div>
         <div class="cal-grid" id="calGrid"></div>
 
         <div class="prog-legend" style="margin-top:12px;">
-          <span><i class="legend-dot" style="background:var(--success-soft); border:1px solid var(--success);"></i>Đạt KPI</span>
-          <span><i class="legend-dot" style="background:var(--warning-soft); border:1px solid var(--warning);"></i>Học thiếu</span>
-          <span><i class="legend-dot" style="background:var(--danger-soft); border:1px solid var(--danger);"></i>Bỏ ngày / Nợ cao</span>
-          <span><i class="legend-dot" style="background:var(--rest-soft); border:1px solid var(--border-strong);"></i>Ngày nghỉ</span>
-          <span><span class="cal-chip waive">0% lãi</span> Miễn lãi</span>
-          <span><span class="cal-chip mdebt">+nợ</span> Cộng nợ</span>
-          <span><span class="cal-chip rdebt">-nợ</span> Trừ nợ</span>
+          <span><i class="legend-dot" style="background:var(--success-soft); border:1px solid var(--success);"></i><span data-i18n="cal_leg_pass">Đạt KPI</span></span>
+          <span><i class="legend-dot" style="background:var(--warning-soft); border:1px solid var(--warning);"></i><span data-i18n="cal_leg_partial">Học thiếu</span></span>
+          <span><i class="legend-dot" style="background:var(--danger-soft); border:1px solid var(--danger);"></i><span data-i18n="cal_leg_miss">Bỏ ngày / Nợ cao</span></span>
+          <span><i class="legend-dot" style="background:var(--rest-soft); border:1px solid var(--border-strong);"></i><span data-i18n="cal_leg_rest">Ngày nghỉ</span></span>
+          <span><span class="cal-chip waive" data-i18n="chip_waive">0% lãi</span> <span data-i18n="cal_leg_waive">Miễn lãi</span></span>
+          <span><span class="cal-chip mdebt" data-i18n="chip_mdebt">+nợ</span> <span data-i18n="cal_leg_mdebt">Cộng nợ</span></span>
+          <span><span class="cal-chip rdebt" data-i18n="chip_rdebt">-nợ</span> <span data-i18n="cal_leg_rdebt">Trừ nợ</span></span>
         </div>
       </div>
 
@@ -2140,19 +2140,19 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Bảng Sổ nợ &amp; Lưu trữ ghi chú</h2>
-            <p class="card-subtitle">Theo dõi chi tiết cộng dồn và tiền lãi từng ngày</p>
+            <h2 class="card-title" data-i18n="ledger_title">Bảng Sổ nợ &amp; Lưu trữ ghi chú</h2>
+            <p class="card-subtitle" data-i18n="ledger_sub">Theo dõi chi tiết cộng dồn và tiền lãi từng ngày</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="ledgerSearch" class="input" placeholder="Tìm ghi chú hoặc thẻ..." style="width:210px; padding:6px 10px;" />
+            <input type="text" id="ledgerSearch" class="input" placeholder="Tìm ghi chú hoặc thẻ..." data-i18n-placeholder="ledger_ph_search" style="width:210px; padding:6px 10px;" />
             <select id="ledgerFilter" class="select" style="width:auto; padding:6px 10px;">
-              <option value="all">Tất cả ngày</option>
-              <option value="debt">Có nợ cuối ngày</option>
-              <option value="pass">Đạt KPI</option>
-              <option value="rest">Ngày nghỉ</option>
-              <option value="waive">Miễn lãi</option>
-              <option value="manual">Có cộng nợ</option>
-              <option value="reduced">Có trừ nợ</option>
+              <option value="all" data-i18n="lf_all">Tất cả ngày</option>
+              <option value="debt" data-i18n="lf_debt">Có nợ cuối ngày</option>
+              <option value="pass" data-i18n="lf_pass">Đạt KPI</option>
+              <option value="rest" data-i18n="lf_rest">Ngày nghỉ</option>
+              <option value="waive" data-i18n="lf_waive">Miễn lãi</option>
+              <option value="manual" data-i18n="lf_manual">Có cộng nợ</option>
+              <option value="reduced" data-i18n="lf_reduced">Có trừ nợ</option>
             </select>
           </div>
         </div>
@@ -2184,7 +2184,7 @@
         <div>
           <h1 style="font-size:20px; font-weight:800; margin:0;" data-i18n="analytics_title">Thống kê &amp; Phân tích</h1>
         </div>
-        <div class="timer-mode-switch" role="group" aria-label="Chọn khoảng thời gian thống kê">
+        <div class="timer-mode-switch" role="group" aria-label="Chọn khoảng thời gian thống kê" data-i18n-aria="aria_analytics_range">
           <button type="button" class="timer-mode-btn" data-range="7">7 ngày</button>
           <button type="button" class="timer-mode-btn active" data-range="14">14 ngày</button>
           <button type="button" class="timer-mode-btn" data-range="30">30 ngày</button>
@@ -2218,8 +2218,8 @@
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
           <div>
-            <h2 class="card-title">So sánh Giờ thực học &amp; Tổng mục tiêu (Gốc + Nợ + Lãi)</h2>
-            <p class="card-subtitle">Cột xanh/vàng: Thực học • Đường chính: Tổng cần học</p>
+            <h2 class="card-title" data-i18n="chart_cmp_title">So sánh Giờ thực học &amp; Tổng mục tiêu (Gốc + Nợ + Lãi)</h2>
+            <p class="card-subtitle" data-i18n="chart_cmp_sub">Cột xanh/vàng: Thực học • Đường chính: Tổng cần học</p>
           </div>
         </div>
         <div class="chart-box" id="chartCompareWrap"></div>
@@ -2229,8 +2229,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Biểu đồ diễn biến Dư nợ cuối ngày</h2>
-              <p class="card-subtitle">Mục tiêu là kéo đường này về sát mức 0</p>
+              <h2 class="card-title" data-i18n="chart_debt_title">Biểu đồ diễn biến Dư nợ cuối ngày</h2>
+              <p class="card-subtitle" data-i18n="chart_debt_sub">Mục tiêu là kéo đường này về sát mức 0</p>
             </div>
           </div>
           <div class="chart-box" id="chartDebtWrap"></div>
@@ -2239,8 +2239,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Phân bổ thời gian theo Chủ đề / Thẻ</h2>
-              <p class="card-subtitle">Tổng hợp toàn bộ các phiên học đã lưu</p>
+              <h2 class="card-title" data-i18n="chart_tag_title">Phân bổ thời gian theo Chủ đề / Thẻ</h2>
+              <p class="card-subtitle" data-i18n="chart_tag_sub">Tổng hợp toàn bộ các phiên học đã lưu</p>
             </div>
           </div>
           <div id="tagDistributionBox"></div>
@@ -2252,15 +2252,15 @@
     <section id="tab-cheer" class="tab-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
-          <h1 style="font-size:20px; font-weight:800; margin:0;">Góc Yeosang 💖</h1>
-          <p style="font-size:13px; color:var(--text-muted); margin:2px 0 0;">20 khung thẻ ảnh Yeosang — bấm để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)</p>
+          <h1 style="font-size:20px; font-weight:800; margin:0;" data-i18n="gal_title">Góc Yeosang 💖</h1>
+          <p style="font-size:13px; color:var(--text-muted); margin:2px 0 0;" data-i18n="gal_sub">20 khung thẻ ảnh Yeosang — bấm để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="timer-mode-switch" role="group" aria-label="Chế độ fit khung ảnh">
-            <button type="button" class="timer-mode-btn active" id="fitModeCoverBtn" data-fitmode="cover">Vừa khung (Cover)</button>
-            <button type="button" class="timer-mode-btn" id="fitModeContainBtn" data-fitmode="contain">Toàn ảnh (Contain)</button>
+          <div class="timer-mode-switch" role="group" aria-label="Chế độ fit khung ảnh" data-i18n-aria="aria_fitmode">
+            <button type="button" class="timer-mode-btn active" id="fitModeCoverBtn" data-fitmode="cover" data-i18n="gal_fit_cover">Vừa khung (Cover)</button>
+            <button type="button" class="timer-mode-btn" id="fitModeContainBtn" data-fitmode="contain" data-i18n="gal_fit_contain">Toàn ảnh (Contain)</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="batchUploadBtn">Nạp nhanh ảnh từ máy (tối đa 20)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="batchUploadBtn" data-i18n="gal_batch_upload">Nạp nhanh ảnh từ máy (tối đa 20)</button>
           <input type="file" id="batchUploadInput" accept="image/*" multiple style="display:none;" />
           <input type="file" id="singleReplaceInput" accept="image/*" style="display:none;" />
           <span class="badge badge-primary" id="galleryHeartTotal">Đã gửi: 0 tim</span>
@@ -2275,20 +2275,20 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Tạo thẻ ảnh Yeosang từ ảnh thật của bạn ✨</h2>
-            <p class="card-subtitle">Khi bấm <strong>Lưu vào bộ sưu tập</strong>, web chỉ lưu <strong>ảnh sạch vừa khung</strong> (không dính kèm khung xem trước bên phải). Bấm <strong>Tải ảnh thẻ (PNG)</strong> để xuất ảnh có đầy đủ viền &amp; sticker.</p>
+            <h2 class="card-title" data-i18n="studio_title">Tạo thẻ ảnh Yeosang từ ảnh thật của bạn ✨</h2>
+            <p class="card-subtitle" data-i18n-html="studio_sub">Khi bấm <strong>Lưu vào bộ sưu tập</strong>, web chỉ lưu <strong>ảnh sạch vừa khung</strong> (không dính kèm khung xem trước bên phải). Bấm <strong>Tải ảnh thẻ (PNG)</strong> để xuất ảnh có đầy đủ viền &amp; sticker.</p>
           </div>
         </div>
 
         <div class="studio-grid">
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div>
-              <label class="label" for="customPhotoInput">1. Chọn ảnh Yeosang từ máy</label>
+              <label class="label" for="customPhotoInput" data-i18n="studio_step1">1. Chọn ảnh Yeosang từ máy</label>
               <input type="file" id="customPhotoInput" class="input" accept="image/*" style="padding:7px 10px;" />
             </div>
 
             <div>
-              <label class="label" for="customJpPreset">2. Chọn lời chúc tiếng Nhật (kèm phiên âm)</label>
+              <label class="label" for="customJpPreset" data-i18n="studio_step2">2. Chọn lời chúc tiếng Nhật (kèm phiên âm)</label>
               <select id="customJpPreset" class="select">
                 <option value="頑張ってね！">頑張ってね！ 【がんばってね！】 (Cố lên nhé!)</option>
                 <option value="ファイト！">ファイト！ 【ファイト！】 (Cố lên nào!)</option>
@@ -2302,51 +2302,51 @@
             </div>
 
             <div>
-              <label class="label" for="customJpText">Hoặc tự nhập lời chúc tiếng Nhật khác</label>
-              <input type="text" id="customJpText" class="input" value="頑張ってね！" placeholder="Ví dụ: 勉強ファイト！" />
+              <label class="label" for="customJpText" data-i18n="studio_custom_jp">Hoặc tự nhập lời chúc tiếng Nhật khác</label>
+              <input type="text" id="customJpText" class="input" value="頑張ってね！" placeholder="Ví dụ: 勉強ファイト！" data-i18n-placeholder="studio_ph_jp" />
             </div>
 
             <div>
-              <label class="label" for="customKanaText">Phiên âm tiếng Nhật (Hiragana)</label>
-              <input type="text" id="customKanaText" class="input" value="がんばってね！" placeholder="Ví dụ: べんきょう ファイト！" />
+              <label class="label" for="customKanaText" data-i18n="studio_kana_lbl">Phiên âm tiếng Nhật (Hiragana)</label>
+              <input type="text" id="customKanaText" class="input" value="がんばってね！" placeholder="Ví dụ: べんきょう ファイト！" data-i18n-placeholder="studio_ph_kana" />
             </div>
 
             <div class="time-inputs">
               <div>
-                <label class="label" for="customFrameColor">3. Màu viền thẻ ảnh</label>
+                <label class="label" for="customFrameColor" data-i18n="studio_step3">3. Màu viền thẻ ảnh</label>
                 <select id="customFrameColor" class="select">
-                  <option value="pink">Hồng Sakura 🌸</option>
-                  <option value="lavender">Tím Pastel 💜</option>
-                  <option value="cream">Kem Dâu 🍓</option>
+                  <option value="pink" data-i18n="frame_pink">Hồng Sakura 🌸</option>
+                  <option value="lavender" data-i18n="frame_lavender">Tím Pastel 💜</option>
+                  <option value="cream" data-i18n="frame_cream">Kem Dâu 🍓</option>
                 </select>
               </div>
               <div>
-                <label class="label" for="customSticker">4. Sticker trang trí góc</label>
+                <label class="label" for="customSticker" data-i18n="studio_step4">4. Sticker trang trí góc</label>
                 <select id="customSticker" class="select">
-                  <option value="🌸💖">Hoa anh đào &amp; Tim</option>
-                  <option value="✨⭐">Sao lấp lánh</option>
-                  <option value="🎀💕">Nơ &amp; Tim đôi</option>
-                  <option value="🍓🤍">Dâu tây &amp; Tim trắng</option>
+                  <option value="🌸💖" data-i18n="stk_sakura">Hoa anh đào &amp; Tim</option>
+                  <option value="✨⭐" data-i18n="stk_star">Sao lấp lánh</option>
+                  <option value="🎀💕" data-i18n="stk_ribbon">Nơ &amp; Tim đôi</option>
+                  <option value="🍓🤍" data-i18n="stk_berry">Dâu tây &amp; Tim trắng</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="label" for="customTargetSlot">5. Lưu vào vị trí</label>
+              <label class="label" for="customTargetSlot" data-i18n="studio_step5">5. Lưu vào vị trí</label>
               <select id="customTargetSlot" class="select">
                 <option value="new">Thêm thành thẻ mới ở đầu bộ sưu tập</option>
               </select>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-              <button type="button" class="btn btn-primary" id="saveCustomCardBtn">Lưu vào bộ sưu tập</button>
-              <button type="button" class="btn" id="downloadCustomCardBtn">Tải ảnh thẻ (PNG)</button>
+              <button type="button" class="btn btn-primary" id="saveCustomCardBtn" data-i18n="studio_save_btn">Lưu vào bộ sưu tập</button>
+              <button type="button" class="btn" id="downloadCustomCardBtn" data-i18n="studio_dl_btn">Tải ảnh thẻ (PNG)</button>
             </div>
           </div>
 
           <div class="studio-preview-box">
             <canvas id="customCardCanvas" width="420" height="560"></canvas>
-            <div style="font-size:11.5px; color:var(--text-muted);">Xem trước bản xuất PNG (lưu vào web sẽ dùng ảnh sạch không lồng khung)</div>
+            <div style="font-size:11.5px; color:var(--text-muted);" data-i18n="studio_preview_note">Xem trước bản xuất PNG (lưu vào web sẽ dùng ảnh sạch không lồng khung)</div>
           </div>
         </div>
       </div>
@@ -2379,16 +2379,16 @@
             <div class="settings-desc" data-i18n="set_theme_desc">Chọn Sáng, Tối hoặc Hồng Sakura ngọt ngào.</div>
           </div>
           <div class="settings-control">
-            <button type="button" class="btn btn-sm settings-theme-btn" data-settheme="light">Sáng</button>
-            <button type="button" class="btn btn-sm settings-theme-btn" data-settheme="dark">Tối</button>
-            <button type="button" class="btn btn-sm settings-theme-btn" data-settheme="pink">🌸 Hồng Sakura</button>
+            <button type="button" class="btn btn-sm settings-theme-btn" data-settheme="light" data-i18n="theme_light">Sáng</button>
+            <button type="button" class="btn btn-sm settings-theme-btn" data-settheme="dark" data-i18n="theme_dark">Tối</button>
+            <button type="button" class="btn btn-sm settings-theme-btn" data-settheme="pink" data-i18n="theme_pink_full">🌸 Hồng Sakura</button>
           </div>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Hiệu ứng dễ thương (hoa rơi, tim bay, pháo giấy KPI)</div>
-            <div class="settings-desc">Hiển thị cánh hoa/lấp lánh rơi nhẹ ở nền và hiệu ứng chúc mừng khi đạt 100% KPI.</div>
+            <div class="settings-title" data-i18n="set_fx_title">Hiệu ứng dễ thương (hoa rơi, tim bay, pháo giấy KPI)</div>
+            <div class="settings-desc" data-i18n="set_fx_desc">Hiển thị cánh hoa/lấp lánh rơi nhẹ ở nền và hiệu ứng chúc mừng khi đạt 100% KPI.</div>
           </div>
           <div class="settings-control">
             <label class="switch">
@@ -2402,16 +2402,16 @@
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Cấu hình công thức cộng dồn &amp; lãi</h2>
-            <p class="card-subtitle">Mọi thay đổi sẽ tự động tính lại toàn bộ sổ nợ từ ngày bắt đầu</p>
+            <h2 class="card-title" data-i18n="set_formula_title">Cấu hình công thức cộng dồn &amp; lãi</h2>
+            <p class="card-subtitle" data-i18n="set_formula_sub">Mọi thay đổi sẽ tự động tính lại toàn bộ sổ nợ từ ngày bắt đầu</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="saveSettingsBtn">Lưu cấu hình</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveSettingsBtn" data-i18n="set_save_btn">Lưu cấu hình</button>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Ngày bắt đầu tính KPI</div>
-            <div class="settings-desc">Hệ thống duyệt tuần tự từ ngày này đến hôm nay để cộng dồn nợ &amp; lãi.</div>
+            <div class="settings-title" data-i18n="set_start_title">Ngày bắt đầu tính KPI</div>
+            <div class="settings-desc" data-i18n="set_start_desc">Hệ thống duyệt tuần tự từ ngày này đến hôm nay để cộng dồn nợ &amp; lãi.</div>
           </div>
           <div class="settings-control">
             <input type="date" id="setStartDate" class="input" style="width:170px;" />
@@ -2420,53 +2420,53 @@
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Chỉ tiêu học mỗi ngày</div>
-            <div class="settings-desc">Mặc định là 2 giờ 00 phút (120 phút).</div>
+            <div class="settings-title" data-i18n="set_target_title">Chỉ tiêu học mỗi ngày</div>
+            <div class="settings-desc" data-i18n="set_target_desc">Mặc định là 2 giờ 00 phút (120 phút).</div>
           </div>
           <div class="settings-control">
-            <input type="number" id="setTargetHours" class="input" min="0" max="16" style="width:72px;" /> <span>giờ</span>
-            <input type="number" id="setTargetMinutes" class="input" min="0" max="59" style="width:72px;" /> <span>phút</span>
+            <input type="number" id="setTargetHours" class="input" min="0" max="16" style="width:72px;" /> <span data-i18n="unit_hour">giờ</span>
+            <input type="number" id="setTargetMinutes" class="input" min="0" max="59" style="width:72px;" /> <span data-i18n="unit_minute">phút</span>
           </div>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Lãi suất ngày (%)</div>
-            <div class="settings-desc">Từ 0% đến 100%. Lãi được làm tròn đến phút gần nhất.</div>
+            <div class="settings-title" data-i18n="set_rate_title">Lãi suất ngày (%)</div>
+            <div class="settings-desc" data-i18n="set_rate_desc">Từ 0% đến 100%. Lãi được làm tròn đến phút gần nhất.</div>
           </div>
           <div class="settings-control" style="flex-direction:column; align-items:flex-end;">
             <div style="display:flex; align-items:center; gap:6px;">
-              <input type="number" id="setDailyRate" class="input" min="0" max="100" step="1" style="width:84px;" /> <span>% / ngày</span>
+              <input type="number" id="setDailyRate" class="input" min="0" max="100" step="1" style="width:84px;" /> <span data-i18n="unit_pct_day">% / ngày</span>
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">
-              <button type="button" class="btn btn-xs rate-preset" data-rate="5">5% Nhẹ nhàng</button>
-              <button type="button" class="btn btn-xs rate-preset" data-rate="10">10% Tiêu chuẩn</button>
-              <button type="button" class="btn btn-xs rate-preset" data-rate="15">15% Nghiêm khắc</button>
-              <button type="button" class="btn btn-xs rate-preset" data-rate="20">20% Kỷ luật thép</button>
+              <button type="button" class="btn btn-xs rate-preset" data-rate="5" data-i18n="rate_5">5% Nhẹ nhàng</button>
+              <button type="button" class="btn btn-xs rate-preset" data-rate="10" data-i18n="rate_10">10% Tiêu chuẩn</button>
+              <button type="button" class="btn btn-xs rate-preset" data-rate="15" data-i18n="rate_15">15% Nghiêm khắc</button>
+              <button type="button" class="btn btn-xs rate-preset" data-rate="20" data-i18n="rate_20">20% Kỷ luật thép</button>
             </div>
           </div>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Chế độ tính lãi</div>
-            <div class="settings-desc">
+            <div class="settings-title" data-i18n="set_mode_title">Chế độ tính lãi</div>
+            <div class="settings-desc" data-i18n-html="set_mode_desc">
               <strong>Lãi kép:</strong> Lãi tính trên tổng nợ cuối ngày hôm trước.<br/>
               <strong>Lãi đơn:</strong> Chỉ tính lãi trên phần nợ gốc chưa trả; khi học ưu tiên trừ lãi trước → nợ gốc → chỉ tiêu hôm nay.
             </div>
           </div>
           <div class="settings-control">
             <select id="setInterestMode" class="select" style="width:200px;">
-              <option value="compound">Lãi kép (mặc định)</option>
-              <option value="simple">Lãi đơn</option>
+              <option value="compound" data-i18n="mode_compound_opt">Lãi kép (mặc định)</option>
+              <option value="simple" data-i18n="mode_simple">Lãi đơn</option>
             </select>
           </div>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Miễn lãi vào ngày nghỉ</div>
-            <div class="settings-desc">Khi đánh dấu một ngày là "Ngày nghỉ", chỉ tiêu = 0 và không phát sinh lãi mới.</div>
+            <div class="settings-title" data-i18n="set_freeze_title">Miễn lãi vào ngày nghỉ</div>
+            <div class="settings-desc" data-i18n="set_freeze_desc">Khi đánh dấu một ngày là "Ngày nghỉ", chỉ tiêu = 0 và không phát sinh lãi mới.</div>
           </div>
           <div class="settings-control">
             <label class="switch">
@@ -2478,8 +2478,8 @@
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Tích lũy giờ học dư (Quỹ dự phòng)</div>
-            <div class="settings-desc">Nếu bật, phần học vượt mục tiêu sẽ được cấn trừ vào chỉ tiêu ngày hôm sau (không tính lãi trên số dư dương).</div>
+            <div class="settings-title" data-i18n="set_surplus_title">Tích lũy giờ học dư (Quỹ dự phòng)</div>
+            <div class="settings-desc" data-i18n="set_surplus_desc">Nếu bật, phần học vượt mục tiêu sẽ được cấn trừ vào chỉ tiêu ngày hôm sau (không tính lãi trên số dư dương).</div>
           </div>
           <div class="settings-control">
             <label class="switch">
@@ -2493,31 +2493,31 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Quản lý &amp; Sao lưu dữ liệu</h2>
-            <p class="card-subtitle">Lưu dự phòng trên trình duyệt (localStorage) và đồng bộ thời gian thực qua Firebase Realtime Database</p>
+            <h2 class="card-title" data-i18n="set_data_title">Quản lý &amp; Sao lưu dữ liệu</h2>
+            <p class="card-subtitle" data-i18n="set_data_sub">Lưu dự phòng trên trình duyệt (localStorage) và đồng bộ thời gian thực qua Firebase Realtime Database</p>
           </div>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title">Sao lưu &amp; Khôi phục (JSON / CSV)</div>
-            <div class="settings-desc">Tải file sao lưu JSON hoặc xuất bảng sổ nợ ra file CSV mở bằng Excel.</div>
+            <div class="settings-title" data-i18n="set_backup_title">Sao lưu &amp; Khôi phục (JSON / CSV)</div>
+            <div class="settings-desc" data-i18n="set_backup_desc">Tải file sao lưu JSON hoặc xuất bảng sổ nợ ra file CSV mở bằng Excel.</div>
           </div>
           <div class="settings-control">
-            <button type="button" class="btn btn-sm" id="exportJsonBtn">Xuất JSON</button>
-            <button type="button" class="btn btn-sm" id="importJsonBtn">Nhập JSON</button>
+            <button type="button" class="btn btn-sm" id="exportJsonBtn" data-i18n="btn_export_json">Xuất JSON</button>
+            <button type="button" class="btn btn-sm" id="importJsonBtn" data-i18n="btn_import_json">Nhập JSON</button>
             <input type="file" id="importFileInput" accept=".json" style="display:none;" />
-            <button type="button" class="btn btn-sm" id="exportCsvBtn">Xuất CSV (Excel)</button>
+            <button type="button" class="btn btn-sm" id="exportCsvBtn" data-i18n="btn_export_csv">Xuất CSV (Excel)</button>
           </div>
         </div>
 
         <div class="settings-row">
           <div class="settings-info">
-            <div class="settings-title text-danger">Xóa toàn bộ &amp; Bắt đầu mới</div>
-            <div class="settings-desc">Xóa toàn bộ lịch sử phiên học, ghi chú (cả trên đám mây) và đặt ngày bắt đầu là hôm nay.</div>
+            <div class="settings-title text-danger" data-i18n="set_reset_title">Xóa toàn bộ &amp; Bắt đầu mới</div>
+            <div class="settings-desc" data-i18n="set_reset_desc">Xóa toàn bộ lịch sử phiên học, ghi chú (cả trên đám mây) và đặt ngày bắt đầu là hôm nay.</div>
           </div>
           <div class="settings-control">
-            <button type="button" class="btn btn-danger-soft btn-sm" id="resetAllBtn">Xóa toàn bộ dữ liệu</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="resetAllBtn" data-i18n="btn_reset_all">Xóa toàn bộ dữ liệu</button>
           </div>
         </div>
       </div>
@@ -2534,7 +2534,7 @@
           <h3 class="modal-title" id="dayModalTitle">Chi tiết ngày</h3>
           <div style="font-size:12px; color:var(--text-muted);" id="dayModalSub"></div>
         </div>
-        <button type="button" class="icon-btn" id="dayModalCloseBtn" aria-label="Đóng">
+        <button type="button" class="icon-btn" id="dayModalCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -2545,48 +2545,48 @@
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-surface-2); margin-bottom:10px; flex-wrap:wrap;">
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:13px; cursor:pointer;">
           <input type="checkbox" id="modalRestCheckbox" />
-          Đánh dấu là Ngày nghỉ (Đóng băng)
+          <span data-i18n="modal_rest_chk">Đánh dấu là Ngày nghỉ (Đóng băng)</span>
         </label>
-        <input type="text" id="modalRestReason" class="input" placeholder="Lý do nghỉ..." style="width:220px; padding:5px 9px; font-size:12.5px;" />
+        <input type="text" id="modalRestReason" class="input" placeholder="Lý do nghỉ..." data-i18n-placeholder="modal_ph_rest" style="width:220px; padding:5px 9px; font-size:12.5px;" />
       </div>
 
       <!-- Interest Waiver Control -->
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--primary-soft); margin-bottom:14px; flex-wrap:wrap;">
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:13px; color:var(--primary); cursor:pointer;">
           <input type="checkbox" id="modalWaiveCheckbox" />
-          Miễn lãi cho ngày này (không tính lãi mới)
+          <span data-i18n="modal_waive_chk">Miễn lãi cho ngày này (không tính lãi mới)</span>
         </label>
-        <input type="text" id="modalWaiveReason" class="input" placeholder="Lý do miễn lãi..." style="width:220px; padding:5px 9px; font-size:12.5px;" />
+        <input type="text" id="modalWaiveReason" class="input" placeholder="Lý do miễn lãi..." data-i18n-placeholder="modal_ph_waive" style="width:220px; padding:5px 9px; font-size:12.5px;" />
       </div>
 
       <!-- Manual Debt Logs in Modal -->
       <div id="modalDebtSection" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; background:var(--bg-surface-2); margin-bottom:14px;">
-        <h4 style="font-size:13px; font-weight:700; margin:0 0 8px; color:var(--text-main);">Điều chỉnh nợ giờ học riêng ngày này (Cộng / Trừ)</h4>
+        <h4 style="font-size:13px; font-weight:700; margin:0 0 8px; color:var(--text-main);" data-i18n="modal_debt_title">Điều chỉnh nợ giờ học riêng ngày này (Cộng / Trừ)</h4>
         <div id="modalDebtList" class="adjust-list" style="margin-top:0; margin-bottom:10px;"></div>
         <div style="display:grid; grid-template-columns:72px 72px 1fr; gap:8px; margin-bottom:8px;">
-          <input type="number" id="modalDebtH" class="input" min="0" max="24" value="0" placeholder="Giờ" style="padding:6px 8px;" />
-          <input type="number" id="modalDebtM" class="input" min="0" max="59" value="30" placeholder="Phút" style="padding:6px 8px;" />
-          <input type="text" id="modalDebtReason" class="input" placeholder="Lý do cộng / trừ nợ..." style="padding:6px 8px;" />
+          <input type="number" id="modalDebtH" class="input" min="0" max="24" value="0" placeholder="Giờ" data-i18n-placeholder="lbl_hours" style="padding:6px 8px;" />
+          <input type="number" id="modalDebtM" class="input" min="0" max="59" value="30" placeholder="Phút" data-i18n-placeholder="lbl_minutes" style="padding:6px 8px;" />
+          <input type="text" id="modalDebtReason" class="input" placeholder="Lý do cộng / trừ nợ..." data-i18n-placeholder="modal_ph_debt_reason" style="padding:6px 8px;" />
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn btn-success-soft btn-xs" id="modalReduceDebtBtn">- Trừ nợ</button>
-          <button type="button" class="btn btn-danger-soft btn-xs" id="modalAddDebtBtn">+ Cộng nợ</button>
+          <button type="button" class="btn btn-success-soft btn-xs" id="modalReduceDebtBtn" data-i18n="btn_reduce_debt">- Trừ nợ</button>
+          <button type="button" class="btn btn-danger-soft btn-xs" id="modalAddDebtBtn" data-i18n="btn_add_debt">+ Cộng nợ</button>
         </div>
       </div>
 
-      <h4 style="font-size:13px; font-weight:700; margin:0 0 8px;">Các phiên học trong ngày</h4>
+      <h4 style="font-size:13px; font-weight:700; margin:0 0 8px;" data-i18n="modal_sessions_title">Các phiên học trong ngày</h4>
       <div id="dayModalSessions" class="timeline" style="margin-bottom:14px;"></div>
 
       <div style="border-top:1px solid var(--border); padding-top:12px;">
-        <h4 style="font-size:13px; font-weight:700; margin:0 0 8px;">Thêm phiên học cho ngày này</h4>
+        <h4 style="font-size:13px; font-weight:700; margin:0 0 8px;" data-i18n="modal_add_sess_title">Thêm phiên học cho ngày này</h4>
         <div style="display:grid; grid-template-columns:80px 80px 1fr; gap:8px; margin-bottom:8px;">
-          <input type="number" id="modalAddH" class="input" min="0" max="24" value="0" placeholder="Giờ" />
-          <input type="number" id="modalAddM" class="input" min="0" max="59" value="30" placeholder="Phút" />
-          <input type="text" id="modalAddTag" class="input" list="tagSuggestions" value="Tự học" placeholder="Thẻ..." />
+          <input type="number" id="modalAddH" class="input" min="0" max="24" value="0" placeholder="Giờ" data-i18n-placeholder="lbl_hours" />
+          <input type="number" id="modalAddM" class="input" min="0" max="59" value="30" placeholder="Phút" data-i18n-placeholder="lbl_minutes" />
+          <input type="text" id="modalAddTag" class="input" list="tagSuggestions" value="Tự học" placeholder="Thẻ..." data-i18n-placeholder="modal_ph_tag" />
         </div>
-        <textarea id="modalAddNote" class="textarea" placeholder="Ghi chú buổi học..." style="min-height:60px;"></textarea>
+        <textarea id="modalAddNote" class="textarea" placeholder="Ghi chú buổi học..." data-i18n-placeholder="modal_ph_note" style="min-height:60px;"></textarea>
         <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="modalAddSessionBtn">+ Thêm phiên học</button>
+          <button type="button" class="btn btn-primary btn-sm" id="modalAddSessionBtn" data-i18n="modal_add_sess_btn">+ Thêm phiên học</button>
         </div>
       </div>
     </div>
@@ -2596,32 +2596,32 @@
   <div class="modal-backdrop" id="editSessionBackdrop">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3 class="modal-title">Chỉnh sửa phiên học</h3>
-        <button type="button" class="icon-btn" id="editSessionCloseBtn" aria-label="Đóng">
+        <h3 class="modal-title" data-i18n="edit_title">Chỉnh sửa phiên học</h3>
+        <button type="button" class="icon-btn" id="editSessionCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="time-inputs" style="margin-bottom:10px;">
         <div>
-          <label class="label" for="editH">Giờ</label>
+          <label class="label" for="editH" data-i18n="lbl_hours">Giờ</label>
           <input type="number" id="editH" class="input" min="0" max="24" />
         </div>
         <div>
-          <label class="label" for="editM">Phút</label>
+          <label class="label" for="editM" data-i18n="lbl_minutes">Phút</label>
           <input type="number" id="editM" class="input" min="0" max="59" />
         </div>
       </div>
       <div style="margin-bottom:10px;">
-        <label class="label" for="editTag">Chủ đề / Thẻ</label>
+        <label class="label" for="editTag" data-i18n="lbl_topic_tag">Chủ đề/Tag</label>
         <input type="text" id="editTag" class="input" list="tagSuggestions" />
       </div>
       <div>
-        <label class="label" for="editNote">Ghi chú</label>
+        <label class="label" for="editNote" data-i18n="edit_lbl_note">Ghi chú</label>
         <textarea id="editNote" class="textarea"></textarea>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn" id="editCancelBtn">Hủy</button>
-        <button type="button" class="btn btn-primary" id="editSaveBtn">Lưu thay đổi</button>
+        <button type="button" class="btn" id="editCancelBtn" data-i18n="btn_cancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="editSaveBtn" data-i18n="btn_save_changes">Lưu thay đổi</button>
       </div>
     </div>
   </div>
@@ -2630,45 +2630,45 @@
   <div class="modal-backdrop" id="frameEditorBackdrop">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3 class="modal-title" id="frameEditorTitle">Chỉnh khung ảnh</h3>
-        <button type="button" class="icon-btn" id="frameEditorCloseBtn" aria-label="Đóng">
+        <h3 class="modal-title" id="frameEditorTitle" data-i18n="fe_title">Chỉnh khung ảnh</h3>
+        <button type="button" class="icon-btn" id="frameEditorCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="frame-preview-wrap">
-        <img id="framePreviewImg" src="" alt="Xem trước căn chỉnh" />
+        <img id="framePreviewImg" src="" alt="Xem trước căn chỉnh" data-i18n-alt="fe_preview_alt" />
         <div class="photocard-jp-overlay" id="framePreviewJp"></div>
       </div>
       <div class="range-row">
-        <label for="framePosX">Vị trí ngang (X)</label>
+        <label for="framePosX" data-i18n="fe_pos_x">Vị trí ngang (X)</label>
         <input type="range" id="framePosX" min="0" max="100" step="1" />
         <span id="framePosXVal" class="num fw-bold">50%</span>
       </div>
       <div class="range-row">
-        <label for="framePosY">Vị trí dọc (Y)</label>
+        <label for="framePosY" data-i18n="fe_pos_y">Vị trí dọc (Y)</label>
         <input type="range" id="framePosY" min="0" max="100" step="1" />
         <span id="framePosYVal" class="num fw-bold">25%</span>
       </div>
       <div class="range-row">
-        <label for="frameScale">Phóng to (Zoom)</label>
+        <label for="frameScale" data-i18n="fe_scale">Phóng to (Zoom)</label>
         <input type="range" id="frameScale" min="1.0" max="1.6" step="0.02" />
         <span id="frameScaleVal" class="num fw-bold">1.00x</span>
       </div>
       <div style="margin-bottom:8px;">
-        <label class="label" for="frameEditJp">Lời chúc tiếng Nhật (trong khung ảnh)</label>
+        <label class="label" for="frameEditJp" data-i18n="fe_lbl_jp">Lời chúc tiếng Nhật (trong khung ảnh)</label>
         <input type="text" id="frameEditJp" class="input" />
       </div>
       <div style="margin-bottom:8px;">
-        <label class="label" for="frameEditKana">Phiên âm tiếng Nhật (Hiragana)</label>
+        <label class="label" for="frameEditKana" data-i18n="studio_kana_lbl">Phiên âm tiếng Nhật (Hiragana)</label>
         <input type="text" id="frameEditKana" class="input" />
       </div>
       <div style="margin-bottom:8px;">
-        <label class="label" for="frameEditVi">Nghĩa tiếng Việt</label>
+        <label class="label" for="frameEditVi" data-i18n="fe_lbl_vi">Nghĩa tiếng Việt</label>
         <input type="text" id="frameEditVi" class="input" />
       </div>
       <div class="modal-footer" style="justify-content:space-between;">
-        <button type="button" class="btn btn-sm" id="frameResetBtn">Đặt lại mặc định</button>
-        <button type="button" class="btn btn-primary btn-sm" id="frameSaveBtn">Lưu căn chỉnh</button>
+        <button type="button" class="btn btn-sm" id="frameResetBtn" data-i18n="fe_reset">Đặt lại mặc định</button>
+        <button type="button" class="btn btn-primary btn-sm" id="frameSaveBtn" data-i18n="fe_save">Lưu căn chỉnh</button>
       </div>
     </div>
   </div>
@@ -2678,7 +2678,7 @@
     <div class="modal modal-sm" style="text-align:center;">
       <div class="modal-header">
         <h3 class="modal-title" id="lightboxTitle">YEOSANG • 여상</h3>
-        <button type="button" class="icon-btn" id="lightboxCloseBtn" aria-label="Đóng">
+        <button type="button" class="icon-btn" id="lightboxCloseBtn" aria-label="Đóng" data-i18n-aria="aria_close">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -2688,8 +2688,8 @@
       <div style="font-size:13px; color:var(--text-main); margin:2px 0;" id="lightboxVi"></div>
       <div style="font-size:11.5px; color:var(--text-muted); font-style:italic;" id="lightboxRomaji"></div>
       <div class="modal-footer" style="justify-content:center;">
-        <button type="button" class="btn btn-pink-soft btn-sm" id="lightboxHeartBtn">Gửi tim 💖</button>
-        <button type="button" class="btn btn-primary btn-sm" id="lightboxDownloadBtn">Tải ảnh PNG</button>
+        <button type="button" class="btn btn-pink-soft btn-sm" id="lightboxHeartBtn" data-i18n="cheer_heart">Gửi tim 💖</button>
+        <button type="button" class="btn btn-primary btn-sm" id="lightboxDownloadBtn" data-i18n="lb_download">Tải ảnh PNG</button>
       </div>
     </div>
   </div>
@@ -2697,11 +2697,11 @@
   <!-- CONFIRM MODAL -->
   <div class="modal-backdrop" id="confirmBackdrop">
     <div class="modal modal-sm">
-      <div class="modal-header"><h3 class="modal-title" id="confirmTitle">Xác nhận</h3></div>
+      <div class="modal-header"><h3 class="modal-title" id="confirmTitle" data-i18n="confirm_title">Xác nhận</h3></div>
       <p id="confirmMessage" style="margin:0; font-size:13.5px; color:var(--text-main); line-height:1.5;"></p>
       <div class="modal-footer">
-        <button type="button" class="btn" id="confirmCancelBtn">Hủy</button>
-        <button type="button" class="btn btn-danger" id="confirmOkBtn">Xác nhận</button>
+        <button type="button" class="btn" id="confirmCancelBtn" data-i18n="btn_cancel">Hủy</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn" data-i18n="btn_confirm">Xác nhận</button>
       </div>
     </div>
   </div>
@@ -2875,7 +2875,173 @@
         sync_synced: 'Đã đồng bộ',
         sync_saving: 'Đang lưu...',
         sync_offline: 'Ngoại tuyến',
-        sync_error: 'Lỗi quyền Rules'
+        sync_error: 'Lỗi quyền Rules',
+        aria_nav: 'Điều hướng chính',
+        aria_lang_group: 'Chọn ngôn ngữ / 言語選択',
+        aria_sync: 'Trạng thái đồng bộ đám mây',
+        aria_theme_group: 'Chọn giao diện màu',
+        aria_fx_toggle: 'Bật tắt hiệu ứng',
+        aria_vocab: 'Vocabulary - Learn words daily (Tiếng Nhật)',
+        aria_vocab_filter: 'Lọc từ vựng',
+        aria_analytics_range: 'Chọn khoảng thời gian thống kê',
+        aria_fitmode: 'Chế độ fit khung ảnh',
+        aria_close: 'Đóng',
+        title_theme_light: 'Giao diện Sáng',
+        title_theme_dark: 'Giao diện Tối',
+        title_theme_pink: 'Giao diện Hồng Sakura',
+        title_fx_toggle: 'Bật/Tắt hiệu ứng dễ thương (cánh hoa, lấp lánh)',
+        vocab_collapse_title: 'Thu gọn / Mở rộng',
+        vocab_prev_title: 'Từ trước',
+        vocab_next_title: 'Từ tiếp',
+        vocab_shuffle_title: 'Ngẫu nhiên',
+        vocab_ph_jp: 'Từ tiếng Nhật (vd: 目標)',
+        vocab_ph_kana: 'Phiên âm Hiragana (vd: もくひょう)',
+        vocab_ph_romaji: 'Romaji (vd: mokuhyō)',
+        vocab_ph_meaning: 'Nghĩa tiếng Việt (vd: Mục tiêu)',
+        vocab_ph_exjp: 'Câu ví dụ JP (không bắt buộc)',
+        vocab_ph_exkana: 'Phiên âm ví dụ (không bắt buộc)',
+        vocab_ph_exvi: 'Nghĩa câu ví dụ (không bắt buộc)',
+        cheer_thumb_title: 'Bấm vào ảnh để nghe Yeosang cổ vũ 🔊',
+        cheer_thumb_aria: 'Nghe âm thanh cổ vũ',
+        timer_wrap_title: 'Bấm vào đồng hồ để Bắt đầu / Tạm dừng',
+        ph_session_tag: 'Ví dụ: Học với anh Huy, Tự học, Ngoại ngữ...',
+        adj_add_title: '+ Cộng nợ giờ học',
+        adj_red_title: '- Trừ nợ giờ học',
+        adj_waive_title: '🌸 Miễn lãi cho ngày này',
+        adj_waive_desc: 'Khi bật miễn lãi, tiền lãi phát sinh mới trong ngày được chọn sẽ là <strong>0p</strong> (không tính lãi trên nợ cũ).',
+        lbl_hours: 'Giờ',
+        lbl_minutes: 'Phút',
+        adj_ph_add_reason: 'Lý do (vd: Bỏ buổi ôn tập, phạt lướt mạng...)',
+        adj_ph_red_reason: 'Lý do (vd: Giảm nợ, thưởng chăm chỉ, ốm...)',
+        adj_ph_waive_reason: 'Lý do miễn lãi (vd: Thi giữa kỳ, ốm, sinh nhật...)',
+        adj_add_btn: '+ Cộng nợ vào ngày này',
+        adj_red_btn: '- Trừ nợ vào ngày này',
+        adj_fill_all: 'Trừ hết nợ',
+        adj_fill_all_title: 'Tự điền toàn bộ số nợ của ngày đã chọn',
+        adj_cancel_waive: 'Hủy miễn lãi',
+        adj_summary_heading: 'Các ngày đang có điều chỉnh (Cộng nợ / Trừ nợ / Miễn lãi — gồm cả lịch tương lai)',
+        cal_sub: 'Bấm vào bất kỳ ngày nào để xem phân tích Gốc / Nợ / Lãi hoặc sửa ghi chú cũ',
+        cal_prev: '← Tháng trước',
+        cal_next: 'Tháng sau →',
+        cal_leg_pass: 'Đạt KPI',
+        cal_leg_partial: 'Học thiếu',
+        cal_leg_miss: 'Bỏ ngày / Nợ cao',
+        cal_leg_rest: 'Ngày nghỉ',
+        cal_leg_waive: 'Miễn lãi',
+        cal_leg_mdebt: 'Cộng nợ',
+        cal_leg_rdebt: 'Trừ nợ',
+        chip_waive: '0% lãi',
+        chip_mdebt: '+nợ',
+        chip_rdebt: '-nợ',
+        ledger_title: 'Bảng Sổ nợ & Lưu trữ ghi chú',
+        ledger_sub: 'Theo dõi chi tiết cộng dồn và tiền lãi từng ngày',
+        ledger_ph_search: 'Tìm ghi chú hoặc thẻ...',
+        lf_all: 'Tất cả ngày',
+        lf_debt: 'Có nợ cuối ngày',
+        lf_pass: 'Đạt KPI',
+        lf_rest: 'Ngày nghỉ',
+        lf_waive: 'Miễn lãi',
+        lf_manual: 'Có cộng nợ',
+        lf_reduced: 'Có trừ nợ',
+        chart_cmp_title: 'So sánh Giờ thực học & Tổng mục tiêu (Gốc + Nợ + Lãi)',
+        chart_cmp_sub: 'Cột xanh/vàng: Thực học • Đường chính: Tổng cần học',
+        chart_debt_title: 'Biểu đồ diễn biến Dư nợ cuối ngày',
+        chart_debt_sub: 'Mục tiêu là kéo đường này về sát mức 0',
+        chart_tag_title: 'Phân bổ thời gian theo Chủ đề / Thẻ',
+        chart_tag_sub: 'Tổng hợp toàn bộ các phiên học đã lưu',
+        gal_title: 'Góc Yeosang 💖',
+        gal_sub: '20 khung thẻ ảnh Yeosang — bấm để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)',
+        gal_fit_cover: 'Vừa khung (Cover)',
+        gal_fit_contain: 'Toàn ảnh (Contain)',
+        gal_batch_upload: 'Nạp nhanh ảnh từ máy (tối đa 20)',
+        studio_title: 'Tạo thẻ ảnh Yeosang từ ảnh thật của bạn ✨',
+        studio_sub: 'Khi bấm <strong>Lưu vào bộ sưu tập</strong>, web chỉ lưu <strong>ảnh sạch vừa khung</strong> (không dính kèm khung xem trước bên phải). Bấm <strong>Tải ảnh thẻ (PNG)</strong> để xuất ảnh có đầy đủ viền &amp; sticker.',
+        studio_step1: '1. Chọn ảnh Yeosang từ máy',
+        studio_step2: '2. Chọn lời chúc tiếng Nhật (kèm phiên âm)',
+        studio_custom_jp: 'Hoặc tự nhập lời chúc tiếng Nhật khác',
+        studio_ph_jp: 'Ví dụ: 勉強ファイト！',
+        studio_kana_lbl: 'Phiên âm tiếng Nhật (Hiragana)',
+        studio_ph_kana: 'Ví dụ: べんきょう ファイト！',
+        studio_step3: '3. Màu viền thẻ ảnh',
+        studio_step4: '4. Sticker trang trí góc',
+        studio_step5: '5. Lưu vào vị trí',
+        frame_pink: 'Hồng Sakura 🌸',
+        frame_lavender: 'Tím Pastel 💜',
+        frame_cream: 'Kem Dâu 🍓',
+        stk_sakura: 'Hoa anh đào & Tim',
+        stk_star: 'Sao lấp lánh',
+        stk_ribbon: 'Nơ & Tim đôi',
+        stk_berry: 'Dâu tây & Tim trắng',
+        studio_save_btn: 'Lưu vào bộ sưu tập',
+        studio_dl_btn: 'Tải ảnh thẻ (PNG)',
+        studio_preview_note: 'Xem trước bản xuất PNG (lưu vào web sẽ dùng ảnh sạch không lồng khung)',
+        theme_pink_full: '🌸 Hồng Sakura',
+        set_fx_title: 'Hiệu ứng dễ thương (hoa rơi, tim bay, pháo giấy KPI)',
+        set_fx_desc: 'Hiển thị cánh hoa/lấp lánh rơi nhẹ ở nền và hiệu ứng chúc mừng khi đạt 100% KPI.',
+        set_formula_title: 'Cấu hình công thức cộng dồn & lãi',
+        set_formula_sub: 'Mọi thay đổi sẽ tự động tính lại toàn bộ sổ nợ từ ngày bắt đầu',
+        set_save_btn: 'Lưu cấu hình',
+        set_start_title: 'Ngày bắt đầu tính KPI',
+        set_start_desc: 'Hệ thống duyệt tuần tự từ ngày này đến hôm nay để cộng dồn nợ & lãi.',
+        set_target_title: 'Chỉ tiêu học mỗi ngày',
+        set_target_desc: 'Mặc định là 2 giờ 00 phút (120 phút).',
+        unit_hour: 'giờ',
+        unit_minute: 'phút',
+        set_rate_title: 'Lãi suất ngày (%)',
+        set_rate_desc: 'Từ 0% đến 100%. Lãi được làm tròn đến phút gần nhất.',
+        unit_pct_day: '% / ngày',
+        rate_5: '5% Nhẹ nhàng',
+        rate_10: '10% Tiêu chuẩn',
+        rate_15: '15% Nghiêm khắc',
+        rate_20: '20% Kỷ luật thép',
+        set_mode_title: 'Chế độ tính lãi',
+        set_mode_desc: '<strong>Lãi kép:</strong> Lãi tính trên tổng nợ cuối ngày hôm trước.<br/><strong>Lãi đơn:</strong> Chỉ tính lãi trên phần nợ gốc chưa trả; khi học ưu tiên trừ lãi trước → nợ gốc → chỉ tiêu hôm nay.',
+        mode_compound_opt: 'Lãi kép (mặc định)',
+        set_freeze_title: 'Miễn lãi vào ngày nghỉ',
+        set_freeze_desc: 'Khi đánh dấu một ngày là "Ngày nghỉ", chỉ tiêu = 0 và không phát sinh lãi mới.',
+        set_surplus_title: 'Tích lũy giờ học dư (Quỹ dự phòng)',
+        set_surplus_desc: 'Nếu bật, phần học vượt mục tiêu sẽ được cấn trừ vào chỉ tiêu ngày hôm sau (không tính lãi trên số dư dương).',
+        set_data_title: 'Quản lý & Sao lưu dữ liệu',
+        set_data_sub: 'Lưu dự phòng trên trình duyệt (localStorage) và đồng bộ thời gian thực qua Firebase Realtime Database',
+        set_backup_title: 'Sao lưu & Khôi phục (JSON / CSV)',
+        set_backup_desc: 'Tải file sao lưu JSON hoặc xuất bảng sổ nợ ra file CSV mở bằng Excel.',
+        btn_export_json: 'Xuất JSON',
+        btn_import_json: 'Nhập JSON',
+        btn_export_csv: 'Xuất CSV (Excel)',
+        set_reset_title: 'Xóa toàn bộ & Bắt đầu mới',
+        set_reset_desc: 'Xóa toàn bộ lịch sử phiên học, ghi chú (cả trên đám mây) và đặt ngày bắt đầu là hôm nay.',
+        btn_reset_all: 'Xóa toàn bộ dữ liệu',
+        modal_rest_chk: 'Đánh dấu là Ngày nghỉ (Đóng băng)',
+        modal_ph_rest: 'Lý do nghỉ...',
+        modal_waive_chk: 'Miễn lãi cho ngày này (không tính lãi mới)',
+        modal_ph_waive: 'Lý do miễn lãi...',
+        modal_debt_title: 'Điều chỉnh nợ giờ học riêng ngày này (Cộng / Trừ)',
+        modal_ph_debt_reason: 'Lý do cộng / trừ nợ...',
+        btn_reduce_debt: '- Trừ nợ',
+        btn_add_debt: '+ Cộng nợ',
+        modal_sessions_title: 'Các phiên học trong ngày',
+        modal_add_sess_title: 'Thêm phiên học cho ngày này',
+        modal_ph_tag: 'Thẻ...',
+        modal_ph_note: 'Ghi chú buổi học...',
+        modal_add_sess_btn: '+ Thêm phiên học',
+        edit_title: 'Chỉnh sửa phiên học',
+        edit_lbl_note: 'Ghi chú',
+        btn_cancel: 'Hủy',
+        btn_save_changes: 'Lưu thay đổi',
+        fe_title: 'Chỉnh khung ảnh',
+        fe_preview_alt: 'Xem trước căn chỉnh',
+        fe_pos_x: 'Vị trí ngang (X)',
+        fe_pos_y: 'Vị trí dọc (Y)',
+        fe_scale: 'Phóng to (Zoom)',
+        fe_lbl_jp: 'Lời chúc tiếng Nhật (trong khung ảnh)',
+        fe_lbl_vi: 'Nghĩa tiếng Việt',
+        fe_reset: 'Đặt lại mặc định',
+        fe_save: 'Lưu căn chỉnh',
+        lb_download: 'Tải ảnh PNG',
+        confirm_title: 'Xác nhận',
+        btn_confirm: 'Xác nhận',
+        btn_edit: 'Sửa',
+        btn_delete: 'Xóa'
       },
       ja: {
         brand_title: 'Ngọc Anhhhと日本語を学ぼう',
@@ -2969,7 +3135,173 @@
         sync_synced: '同期済み',
         sync_saving: '保存中...',
         sync_offline: 'オフライン',
-        sync_error: 'Rulesエラー'
+        sync_error: 'Rulesエラー',
+        aria_nav: 'メインナビゲーション',
+        aria_lang_group: '言語選択 / Chọn ngôn ngữ',
+        aria_sync: 'クラウド同期ステータス',
+        aria_theme_group: 'カラーテーマ選択',
+        aria_fx_toggle: '演出のオン/オフ',
+        aria_vocab: '毎日の日本語単語学習',
+        aria_vocab_filter: '単語フィルター',
+        aria_analytics_range: '統計期間の選択',
+        aria_fitmode: '画像フィットモード',
+        aria_close: '閉じる',
+        title_theme_light: 'ライトテーマ',
+        title_theme_dark: 'ダークテーマ',
+        title_theme_pink: 'ピンクさくらテーマ',
+        title_fx_toggle: '可愛い演出（花びら・キラキラ）のオン/オフ',
+        vocab_collapse_title: '折りたたみ / 展開',
+        vocab_prev_title: '前の単語',
+        vocab_next_title: '次の単語',
+        vocab_shuffle_title: 'ランダム',
+        vocab_ph_jp: '日本語の単語（例：目標）',
+        vocab_ph_kana: 'ひらがな読み（例：もくひょう）',
+        vocab_ph_romaji: 'ローマ字（例：mokuhyō）',
+        vocab_ph_meaning: '意味（例：もくてき・ゴール）',
+        vocab_ph_exjp: '例文（任意）',
+        vocab_ph_exkana: '例文の読み（任意）',
+        vocab_ph_exvi: '例文の訳（任意）',
+        cheer_thumb_title: '写真をタップしてヨサンの応援を聞く 🔊',
+        cheer_thumb_aria: '応援音声を再生',
+        timer_wrap_title: '時計をタップして開始 / 一時停止',
+        ph_session_tag: '例：Anh Huyと勉強、自習、文法...',
+        adj_add_title: '+ 学習負債を追加',
+        adj_red_title: '- 学習負債を減免',
+        adj_waive_title: '🌸 この日の利子を免除',
+        adj_waive_desc: '利子免除をオンにすると、選択した日に新しく発生する利子は <strong>0分</strong> になります（既存の負債への利子なし）。',
+        lbl_hours: '時間',
+        lbl_minutes: '分',
+        adj_ph_add_reason: '理由（例：復習をサボった、SNS見すぎ...）',
+        adj_ph_red_reason: '理由（例：減免、頑張り賞、体調不良...）',
+        adj_ph_waive_reason: '免除理由（例：テスト期間、体調不良、誕生日...）',
+        adj_add_btn: '+ この日に負債を追加',
+        adj_red_btn: '- この日の負債を減免',
+        adj_fill_all: '全額入力',
+        adj_fill_all_title: '選択した日の負債をすべて自動入力',
+        adj_cancel_waive: '利子免除を解除',
+        adj_summary_heading: '調整済みの日付一覧（追加・減免・利子免除・今後の予定も含む）',
+        cal_sub: '任意の日付をクリックして目標・負債・利子の内訳やメモを確認・編集',
+        cal_prev: '← 先月',
+        cal_next: '来月 →',
+        cal_leg_pass: 'KPI達成',
+        cal_leg_partial: '不足あり',
+        cal_leg_miss: '未達・負債高',
+        cal_leg_rest: '休日',
+        cal_leg_waive: '利子免除',
+        cal_leg_mdebt: '負債追加',
+        cal_leg_rdebt: '負債減免',
+        chip_waive: '利子0%',
+        chip_mdebt: '+負債',
+        chip_rdebt: '-減免',
+        ledger_title: '負債帳簿 & メモ履歴',
+        ledger_sub: '日ごとの繰越・利子・学習記録の詳細一覧',
+        ledger_ph_search: 'メモやタグを検索...',
+        lf_all: 'すべての日',
+        lf_debt: '負債あり',
+        lf_pass: 'KPI達成',
+        lf_rest: '休日',
+        lf_waive: '利子免除',
+        lf_manual: '負債追加あり',
+        lf_reduced: '負債減免あり',
+        chart_cmp_title: '実学習時間と総目標（目標＋負債＋利子）の比較',
+        chart_cmp_sub: '緑/黄バー：実学習 • 線：総必要時間',
+        chart_debt_title: '日別・期末負債の推移グラフ',
+        chart_debt_sub: 'この線を 0 に近づけることが目標です',
+        chart_tag_title: 'トピック / タグ別の学習時間内訳',
+        chart_tag_sub: '保存済みのすべての学習セッションを集計',
+        gal_title: 'ヨサンコーナー 💖',
+        gal_sub: 'ヨサンのフォトカード20枠 — クリックで拡大、枠調整や画像ドラッグ＆ドロップでオフライン保存（IndexedDB）',
+        gal_fit_cover: '枠に合わせる (Cover)',
+        gal_fit_contain: '全体表示 (Contain)',
+        gal_batch_upload: '端末から一括読込（最大20枚）',
+        studio_title: 'マイ写真でヨサンフォトカード作成 ✨',
+        studio_sub: '<strong>コレクションに保存</strong>を押すと、<strong>枠に合う綺麗な写真のみ</strong>が保存されます（右プレビュー枠は含みません）。<strong>PNGダウンロード</strong>で枠・ステッカー付き画像を出力できます。',
+        studio_step1: '1. 端末からヨサンの写真を選択',
+        studio_step2: '2. 応援メッセージ（ふりがな付き）を選択',
+        studio_custom_jp: 'または任意の日本語メッセージを入力',
+        studio_ph_jp: '例：勉強ファイト！',
+        studio_kana_lbl: 'ふりがな（ひらがな）',
+        studio_ph_kana: '例：べんきょう ファイト！',
+        studio_step3: '3. カード枠の色',
+        studio_step4: '4. 角のステッカー装飾',
+        studio_step5: '5. 保存先スロット',
+        frame_pink: 'ピンクさくら 🌸',
+        frame_lavender: 'パステルラベンダー 💜',
+        frame_cream: 'いちごクリーム 🍓',
+        stk_sakura: '桜＆ハート',
+        stk_star: 'キラキラ星',
+        stk_ribbon: 'リボン＆ダブルハート',
+        stk_berry: 'いちご＆白ハート',
+        studio_save_btn: 'コレクションに保存',
+        studio_dl_btn: 'カード画像を保存 (PNG)',
+        studio_preview_note: 'PNG出力プレビュー（Web保存時は枠なしのクリーン画像を使用）',
+        theme_pink_full: '🌸 ピンクさくら',
+        set_fx_title: '可愛い演出（花びら・ハート・KPI紙吹雪）',
+        set_fx_desc: '背景の花びら/キラキラや、KPI 100%達成時のお祝い演出を表示します。',
+        set_formula_title: '繰越・利子計算ルールの設定',
+        set_formula_sub: '変更は開始日から今日までの帳簿全体に自動再計算されます',
+        set_save_btn: '設定を保存',
+        set_start_title: 'KPI開始日',
+        set_start_desc: 'この日から今日まで順番に負債・利子を累計します。',
+        set_target_title: '1日の学習目標',
+        set_target_desc: 'デフォルトは 2時間00分（120分）です。',
+        unit_hour: '時間',
+        unit_minute: '分',
+        set_rate_title: '日利（%）',
+        set_rate_desc: '0%〜100%。利子は最も近い分に四捨五入されます。',
+        unit_pct_day: '% / 日',
+        rate_5: '5% やさしめ',
+        rate_10: '10% 標準',
+        rate_15: '15% 厳しめ',
+        rate_20: '20% 鬼モード',
+        set_mode_title: '利子計算方式',
+        set_mode_desc: '<strong>複利：</strong>前日の期末負債全体に対して利子を計算。<br/><strong>単利：</strong>未返済の元本のみに利子を計算。学習分は「利子→元本→今日の目標」の順で充当します。',
+        mode_compound_opt: '複利（デフォルト）',
+        set_freeze_title: '休日は利子を凍結する',
+        set_freeze_desc: '「休日」に設定した日は目標 = 0 になり、新規利子が発生しません。',
+        set_surplus_title: '超過学習時間を繰り越す（貯金枠）',
+        set_surplus_desc: 'オンにすると、目標を超えた学習時間を翌日の目標から差し引けます（貯金には利子なし）。',
+        set_data_title: 'データ管理・バックアップ',
+        set_data_sub: 'ブラウザ保存（localStorage）と Firebase Realtime Database でのリアルタイム同期',
+        set_backup_title: 'バックアップ & 復元（JSON / CSV）',
+        set_backup_desc: 'JSONバックアップの保存や、Excel対応CSVファイルでの帳簿エクスポートができます。',
+        btn_export_json: 'JSON書出',
+        btn_import_json: 'JSON読込',
+        btn_export_csv: 'CSV書出 (Excel)',
+        set_reset_title: '全データ削除 & リセット',
+        set_reset_desc: '学習履歴・メモ（クラウド側含む）をすべて削除し、開始日を今日に戻します。',
+        btn_reset_all: 'すべてのデータを削除',
+        modal_rest_chk: '休日として設定（目標・利子を凍結）',
+        modal_ph_rest: '休日の理由...',
+        modal_waive_chk: 'この日の利子を免除（新規利子なし）',
+        modal_ph_waive: '免除理由...',
+        modal_debt_title: 'この日の負債を個別に調整（追加 / 減免）',
+        modal_ph_debt_reason: '追加・減免の理由...',
+        btn_reduce_debt: '- 負債減免',
+        btn_add_debt: '+ 負債追加',
+        modal_sessions_title: 'この日の学習セッション',
+        modal_add_sess_title: 'この日に学習セッションを追加',
+        modal_ph_tag: 'タグ...',
+        modal_ph_note: '学習メモ...',
+        modal_add_sess_btn: '+ セッションを追加',
+        edit_title: '学習セッションを編集',
+        edit_lbl_note: 'メモ',
+        btn_cancel: 'キャンセル',
+        btn_save_changes: '変更を保存',
+        fe_title: '画像フレームを調整',
+        fe_preview_alt: '調整プレビュー',
+        fe_pos_x: '横位置 (X)',
+        fe_pos_y: '縦位置 (Y)',
+        fe_scale: '拡大 (Zoom)',
+        fe_lbl_jp: '応援メッセージ（画像内）',
+        fe_lbl_vi: '意味・サブテキスト',
+        fe_reset: '初期値に戻す',
+        fe_save: '調整を保存',
+        lb_download: 'PNG保存',
+        confirm_title: '確認',
+        btn_confirm: '実行する',
+        btn_edit: '編集',
+        btn_delete: '削除'
       }
     };
 
@@ -2992,6 +3324,37 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.dataset.i18n);
       });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        el.title = t(el.dataset.i18nTitle);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', t(el.dataset.i18nAria));
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        el.alt = t(el.dataset.i18nAlt);
+      });
+      const wdEl = document.getElementById('calWeekdays');
+      if (wdEl) {
+        const wds = currentLang === 'ja' ? ['月', '火', '水', '木', '金', '土', '日'] : ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+        wdEl.innerHTML = wds.map(w => `<div>${w}</div>`).join('');
+      }
+      document.querySelectorAll('[data-pomo="25-5"]').forEach(b => {
+        b.textContent = currentLang === 'ja' ? '25/5分' : '25/5 phút';
+      });
+      document.querySelectorAll('.quick-add, .adj-quick-debt, .adj-quick-reduce').forEach(b => {
+        const mins = Number(b.dataset.add);
+        if (currentLang === 'ja') {
+          b.textContent = mins >= 60 ? `+${mins / 60}時間` : `+${mins}分`;
+        } else {
+          b.textContent = mins >= 60 ? `+${mins / 60}g` : `+${mins}p`;
+        }
+      });
       const noteEl = document.getElementById('sessionNote');
       if (noteEl) {
         noteEl.placeholder = currentLang === 'ja'
@@ -3013,20 +3376,16 @@
           b.textContent = d === 365 ? '1 năm' : `${d} ngày`;
         }
       });
-      // Cập nhật nhãn trạng thái đồng bộ theo ngôn ngữ hiện tại
+      // Cập nhật cả nhãn và tooltip/chi tiết trạng thái đồng bộ theo ngôn ngữ hiện tại
       if (lastSyncState) {
-        const mapJa = {
-          'Đang kết nối': '接続中', 'Đã đồng bộ': '同期済み', 'Đang lưu...': '保存中...',
-          'Ngoại tuyến': 'オフライン', 'Chưa lưu cloud': '未同期', 'Lỗi quyền Rules': 'Rulesエラー'
-        };
-        const label = currentLang === 'ja' ? (mapJa[lastSyncState.label] || lastSyncState.label) : lastSyncState.label;
-        const lblEl = document.getElementById('syncStatusLabel');
-        if (lblEl) lblEl.textContent = label;
+        setSyncStatusUI(lastSyncState.status, lastSyncState.label, lastSyncState.detail);
       }
       if (rerender) {
         updateTimerUI();
         renderAll();
         renderVocabPanel();
+        renderCheerGallery();
+        renderCustomCardCanvas();
       }
     }
 
@@ -3093,7 +3452,7 @@
       try {
         localStorage.setItem(CUSTOM_CARDS_KEY, JSON.stringify(arr));
       } catch (e) {
-        showToast('Bộ nhớ trình duyệt đầy, không thể lưu thêm ảnh', 'warning');
+        showToast(currentLang === 'ja' ? 'ブラウザの保存容量がいっぱいで画像を追加できません' : 'Bộ nhớ trình duyệt đầy, không thể lưu thêm ảnh', 'warning');
       }
     }
 
@@ -3114,27 +3473,40 @@
     let activeLightboxCard = null;
     let uploadedCustomImg = null;
 
+    const SYNC_DETAIL_JA = {
+      'Đang kết nối tới Firebase Realtime Database (SohoctapYeosang)...': 'Firebase Realtime Database (SohoctapYeosang) に接続中...',
+      'Đang đồng bộ thay đổi lên Firebase...': '変更内容を Firebase に同期中...',
+      'Đã đồng bộ thời gian thực với Firebase Realtime Database (SohoctapYeosang).': 'Firebase Realtime Database (SohoctapYeosang) とリアルタイム同期完了。',
+      'Đang đồng bộ thời gian thực với Firebase Realtime Database (SohoctapYeosang).': 'Firebase Realtime Database (SohoctapYeosang) とリアルタイム同期中。',
+      'Firebase đang chặn ghi dữ liệu. Hãy mở Realtime Database → Rules và đặt .read: true, .write: true.': 'Firebase の書き込みが拒否されました。Realtime Database → Rules で .read / .write を true に設定してください。',
+      'Firebase đang chặn đọc dữ liệu. Hãy mở Realtime Database → Rules và đặt .read: true, .write: true.': 'Firebase の読み取りが拒否されました。Realtime Database → Rules で .read / .write を true に設定してください。',
+      'Không thể kết nối Firebase lúc này — dữ liệu tạm lưu trên trình duyệt.': '現在 Firebase に接続できません。データはブラウザに一時保存されています。',
+      'Chưa kết nối được Firebase — đang dùng dữ liệu lưu cục bộ trên máy.': 'Firebase に未接続のため、端末内のローカルデータを使用しています。'
+    };
+
     function setSyncStatusUI(status, label, detail) {
       lastSyncState = { status, label, detail };
-      const btn = document.getElementById('syncStatusBtn');
-      const lbl = document.getElementById('syncStatusLabel');
-      if (btn) {
-        btn.className = `sync-pill ${status}`;
-        btn.title = detail || label;
-      }
       const mapJa = {
         'Đang kết nối': '接続中', 'Đã đồng bộ': '同期済み', 'Đang lưu...': '保存中...',
         'Ngoại tuyến': 'オフライン', 'Chưa lưu cloud': '未同期', 'Lỗi quyền Rules': 'Rulesエラー'
       };
-      if (lbl) lbl.textContent = currentLang === 'ja' ? (mapJa[label] || label) : label;
-      syncStatusDetail = detail || label;
+      const dispLabel = currentLang === 'ja' ? (mapJa[label] || label) : label;
+      const dispDetail = currentLang === 'ja' ? (SYNC_DETAIL_JA[detail] || detail || dispLabel) : (detail || dispLabel);
+      const btn = document.getElementById('syncStatusBtn');
+      const lbl = document.getElementById('syncStatusLabel');
+      if (btn) {
+        btn.className = `sync-pill ${status}`;
+        btn.title = dispDetail;
+      }
+      if (lbl) lbl.textContent = dispLabel;
+      syncStatusDetail = dispDetail;
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showToast('Không thể lưu dữ liệu vào trình duyệt', 'danger');
+        showToast(currentLang === 'ja' ? 'ブラウザにデータを保存できませんでした' : 'Không thể lưu dữ liệu vào trình duyệt', 'danger');
       }
       if (!isApplyingRemote && typeof window.cloudPushState === 'function') {
         window.cloudPushState(state);
@@ -3192,7 +3564,7 @@
     function maybeShiftStartDate(dateStr) {
       if (dateStr < state.settings.startDate) {
         state.settings.startDate = dateStr;
-        showToast(`Đã tự động lùi ngày bắt đầu sổ nợ về ${formatDisplayDate(dateStr)} để tính đúng ngày này!`, 'warning');
+        showToast(currentLang === 'ja' ? `この日を正しく計算するため、開始日を ${formatDisplayDate(dateStr)} に自動変更しました！` : `Đã tự động lùi ngày bắt đầu sổ nợ về ${formatDisplayDate(dateStr)} để tính đúng ngày này!`, 'warning');
       }
     }
 
@@ -3226,7 +3598,7 @@
         const debtReducedToday = dayObj.debtReduceLogs.reduce((sum, x) => sum + (Number(x.minutes) || 0), 0);
         const dailyTarget = isRest ? 0 : baseTarget;
         const interestFree = !!dayObj.waiveInterest || (isRest && s.freezeInterestOnRestDay);
-        const interestFreeReason = dayObj.waiveInterest ? (dayObj.waiveReason || 'Miễn lãi thủ công') : (isRest && s.freezeInterestOnRestDay ? 'Ngày nghỉ' : '');
+        const interestFreeReason = dayObj.waiveInterest ? (dayObj.waiveReason || (currentLang === 'ja' ? '手動免除' : 'Miễn lãi thủ công')) : (isRest && s.freezeInterestOnRestDay ? (currentLang === 'ja' ? '休日' : 'Ngày nghỉ') : '');
 
         let carryInDebt = 0;
         let carryInSurplus = 0;
@@ -3859,8 +4231,8 @@
                 <div class="vocab-item-meaning">${escHtml(w.meaning)}</div>
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-                <button type="button" class="vocab-item-check ${done ? 'checked' : ''}" data-vcheck="${escHtml(w.id)}" title="${done ? 'Bỏ đánh dấu' : 'Đánh dấu đã thuộc'}">${done ? '✓' : ''}</button>
-                ${w.isCustom ? `<button type="button" class="btn btn-xs btn-danger-soft" data-vdel="${escHtml(w.id)}" style="padding:1px 5px; font-size:9.5px;" title="Xóa từ tự thêm">×</button>` : ''}
+                <button type="button" class="vocab-item-check ${done ? 'checked' : ''}" data-vcheck="${escHtml(w.id)}" title="${done ? (currentLang === 'ja' ? '未学習に戻す' : 'Bỏ đánh dấu') : (currentLang === 'ja' ? '覚えたとしてマーク' : 'Đánh dấu đã thuộc')}">${done ? '✓' : ''}</button>
+                ${w.isCustom ? `<button type="button" class="btn btn-xs btn-danger-soft" data-vdel="${escHtml(w.id)}" style="padding:1px 5px; font-size:9.5px;" title="${currentLang === 'ja' ? '追加した単語を削除' : 'Xóa từ tự thêm'}">×</button>` : ''}
               </div>
             </div>`;
         }).join('');
@@ -4182,10 +4554,10 @@
       bounceCheerThumbAndBadges();
 
       if (heartComboCount > 0 && heartComboCount % 10 === 0) {
-        showToast(`Combo ${heartComboCount} tim liên tiếp! Yeosang tự hào về cậu lắm 💖`, 'pink');
+        showToast(currentLang === 'ja' ? `${heartComboCount}連続ハートコンボ！ヨサンがすごく誇りに思ってるよ 💖` : `Combo ${heartComboCount} tim liên tiếp! Yeosang tự hào về cậu lắm 💖`, 'pink');
         if (state.settings.cuteEffects !== false) launchConfetti();
       } else if (state.cheerHearts % 10 === 0) {
-        showToast(`Đã gửi đủ ${state.cheerHearts} tim cho Yeosang! 努力が実るよ 💖`, 'pink');
+        showToast(currentLang === 'ja' ? `ヨサンに合計 ${state.cheerHearts} ハートを送りました！努力が実るよ 💖` : `Đã gửi đủ ${state.cheerHearts} tim cho Yeosang! 努力が実るよ 💖`, 'pink');
       }
     }
 
@@ -4313,14 +4685,14 @@
     });
 
     document.getElementById('syncStatusBtn').addEventListener('click', () => {
-      showToast(syncStatusDetail || 'Đang đồng bộ Firebase Realtime Database', 'pink');
+      showToast(syncStatusDetail || (currentLang === 'ja' ? 'Firebase Realtime Database に同期中' : 'Đang đồng bộ Firebase Realtime Database'), 'pink');
     });
 
     document.getElementById('fxToggleBtn').addEventListener('click', () => {
       state.settings.cuteEffects = !(state.settings.cuteEffects !== false);
       saveState();
       renderAmbientEffects();
-      showToast(state.settings.cuteEffects ? 'Đã bật hiệu ứng dễ thương ✨' : 'Đã tắt hiệu ứng nền');
+      showToast(state.settings.cuteEffects ? (currentLang === 'ja' ? '可愛い演出をオンにしました ✨' : 'Đã bật hiệu ứng dễ thương ✨') : (currentLang === 'ja' ? '背景演出をオフにしました' : 'Đã tắt hiệu ứng nền'));
     });
 
     function switchTab(target) {
@@ -4363,7 +4735,7 @@
         <div class="photocard-fallback" style="${compact ? 'padding:6px; font-size:9px;' : ''}">
           <div style="font-size:${compact ? '18px' : '28px'}; line-height:1;">🌸</div>
           <div style="font-weight:800; font-size:${compact ? '9px' : '13px'};">${compact ? 'Yeosang' : escHtml(card.fileName || card.title)}</div>
-          ${compact ? '' : `<div style="font-size:11px; opacity:0.8;">Bấm "Thay ảnh" hoặc kéo thả ảnh từ máy vào khung này</div>`}
+          ${compact ? '' : `<div style="font-size:11px; opacity:0.8;">${currentLang === 'ja' ? '「写真変更」をクリックするか、画像をドラッグ＆ドロップしてください' : 'Bấm "Thay ảnh" hoặc kéo thả ảnh từ máy vào khung này'}</div>`}
         </div>`;
     }
 
@@ -4375,7 +4747,7 @@
       if (card.resolvedSrc) {
         thumbEl.classList.remove('is-fallback');
         const imgStyle = `object-position:${card.posX}% ${card.posY}%; transform:scale(${card.scale});`;
-        thumbEl.innerHTML = `<img src="${escHtml(card.resolvedSrc)}" alt="${escHtml(card.title)}" style="${imgStyle}" />${buildPhotocardFallbackHtml(card, true)}<button type="button" class="cheer-zoom-btn" id="cheerZoomBtn" title="Phóng to xem ảnh" aria-label="Phóng to ảnh">⤢</button>`;
+        thumbEl.innerHTML = `<img src="${escHtml(card.resolvedSrc)}" alt="${escHtml(card.title)}" style="${imgStyle}" />${buildPhotocardFallbackHtml(card, true)}<button type="button" class="cheer-zoom-btn" id="cheerZoomBtn" title="${currentLang === 'ja' ? '拡大表示' : 'Phóng to xem ảnh'}" aria-label="${currentLang === 'ja' ? '画像を拡大' : 'Phóng to ảnh'}">⤢</button>`;
         const img = thumbEl.querySelector('img');
         if (img) img.addEventListener('error', () => thumbEl.classList.add('is-fallback'));
         const zBtn = thumbEl.querySelector('#cheerZoomBtn');
@@ -4485,7 +4857,7 @@
       // Celebrate once when crossing 100% KPI
       if (lastTodayPct !== null && lastTodayPct < 100 && pct >= 100 && row.studiedMin > 0) {
         launchConfetti();
-        showToast('🎉 お疲れ様！Bạn đã hoàn thành 100% KPI hôm nay rồi!', 'pink');
+        showToast(currentLang === 'ja' ? '🎉 お疲れ様！今日のKPIを100%達成しました！' : '🎉 お疲れ様！Bạn đã hoàn thành 100% KPI hôm nay rồi!', 'pink');
       }
       lastTodayPct = pct;
 
@@ -4556,19 +4928,33 @@
         projBox.className = 'projection-box ok';
         const tomorrowRaw = tomorrowBase + row.endBalance + tomorrowManual;
         const tomorrowTotal = Math.max(0, tomorrowRaw - tomorrowReduced);
-        const bonusNote = row.endBalance < 0 ? ` Đã trừ quỹ học dư ${fmtMin(Math.abs(row.endBalance))}.` : '';
-        const manualTomorrowNote = tomorrowManual > 0 ? ` (gồm +${fmtMin(tomorrowManual)} nợ đặt lịch trước)` : '';
-        const reduceTomorrowNote = tomorrowReduced > 0 ? ` (đã trừ -${fmtMin(tomorrowReduced)} nợ đặt lịch trước)` : '';
-        projText.innerHTML = `<strong>Tuyệt vời!</strong> Hôm nay bạn không để lại nợ.${bonusNote} Ngày mai chỉ cần học <strong>${fmtMin(tomorrowTotal)}</strong>${manualTomorrowNote}${reduceTomorrowNote} và không chịu lãi.`;
+        if (currentLang === 'ja') {
+          const bonusNote = row.endBalance < 0 ? ` 貯金時間 ${fmtMin(Math.abs(row.endBalance))} を差し引き済み。` : '';
+          const manualTomorrowNote = tomorrowManual > 0 ? `（予定追加負債 +${fmtMin(tomorrowManual)} 含む）` : '';
+          const reduceTomorrowNote = tomorrowReduced > 0 ? `（予定減免 -${fmtMin(tomorrowReduced)} 適用済み）` : '';
+          projText.innerHTML = `<strong>素晴らしい！</strong> 今日は負債ゼロです。${bonusNote} 明日は <strong>${fmtMin(tomorrowTotal)}</strong>${manualTomorrowNote}${reduceTomorrowNote} の学習だけでOK、利子もありません。`;
+        } else {
+          const bonusNote = row.endBalance < 0 ? ` Đã trừ quỹ học dư ${fmtMin(Math.abs(row.endBalance))}.` : '';
+          const manualTomorrowNote = tomorrowManual > 0 ? ` (gồm +${fmtMin(tomorrowManual)} nợ đặt lịch trước)` : '';
+          const reduceTomorrowNote = tomorrowReduced > 0 ? ` (đã trừ -${fmtMin(tomorrowReduced)} nợ đặt lịch trước)` : '';
+          projText.innerHTML = `<strong>Tuyệt vời!</strong> Hôm nay bạn không để lại nợ.${bonusNote} Ngày mai chỉ cần học <strong>${fmtMin(tomorrowTotal)}</strong>${manualTomorrowNote}${reduceTomorrowNote} và không chịu lãi.`;
+        }
       } else {
         const interestBase = state.settings.interestMode === 'compound' ? row.endBalance : row.endPrincipal;
         const tomorrowInt = tomorrowFree ? 0 : Math.round(interestBase * rate);
         const tomorrowTotal = Math.max(0, tomorrowBase + row.endBalance + tomorrowInt + tomorrowManual - tomorrowReduced);
         projBox.className = row.endBalance > state.settings.dailyTargetMin ? 'projection-box danger' : 'projection-box warn';
-        const waiveTomorrowTag = tomorrowFree ? ' <em>(Ngày mai được miễn lãi)</em>' : '';
-        const manualTomorrowNote = tomorrowManual > 0 ? ` + Nợ đặt trước ${fmtMin(tomorrowManual)}` : '';
-        const reduceTomorrowNote = tomorrowReduced > 0 ? ` - Trừ nợ ${fmtMin(tomorrowReduced)}` : '';
-        projText.innerHTML = `Nếu dừng lại bây giờ, bạn còn nợ <strong>${fmtMin(row.endBalance)}</strong> → Ngày mai sẽ gánh thêm <strong>${fmtMin(tomorrowInt)}</strong> tiền lãi${waiveTomorrowTag}. Tổng cần học ngày mai = <strong>${fmtMin(tomorrowTotal)}</strong> (Gốc ${fmtMin(tomorrowBase)} + Nợ ${fmtMin(row.endBalance)} + Lãi ${fmtMin(tomorrowInt)}${manualTomorrowNote}${reduceTomorrowNote}).`;
+        if (currentLang === 'ja') {
+          const waiveTomorrowTag = tomorrowFree ? ' <em>（明日は利子免除）</em>' : '';
+          const manualTomorrowNote = tomorrowManual > 0 ? ` ＋ 予定追加 ${fmtMin(tomorrowManual)}` : '';
+          const reduceTomorrowNote = tomorrowReduced > 0 ? ` － 予定減免 ${fmtMin(tomorrowReduced)}` : '';
+          projText.innerHTML = `今止めると負債が <strong>${fmtMin(row.endBalance)}</strong> 残ります → 明日は利子 <strong>${fmtMin(tomorrowInt)}</strong>${waiveTomorrowTag} が加算されます。明日の総目標 = <strong>${fmtMin(tomorrowTotal)}</strong>（目標 ${fmtMin(tomorrowBase)} ＋ 負債 ${fmtMin(row.endBalance)} ＋ 利子 ${fmtMin(tomorrowInt)}${manualTomorrowNote}${reduceTomorrowNote}）。`;
+        } else {
+          const waiveTomorrowTag = tomorrowFree ? ' <em>(Ngày mai được miễn lãi)</em>' : '';
+          const manualTomorrowNote = tomorrowManual > 0 ? ` + Nợ đặt trước ${fmtMin(tomorrowManual)}` : '';
+          const reduceTomorrowNote = tomorrowReduced > 0 ? ` - Trừ nợ ${fmtMin(tomorrowReduced)}` : '';
+          projText.innerHTML = `Nếu dừng lại bây giờ, bạn còn nợ <strong>${fmtMin(row.endBalance)}</strong> → Ngày mai sẽ gánh thêm <strong>${fmtMin(tomorrowInt)}</strong> tiền lãi${waiveTomorrowTag}. Tổng cần học ngày mai = <strong>${fmtMin(tomorrowTotal)}</strong> (Gốc ${fmtMin(tomorrowBase)} + Nợ ${fmtMin(row.endBalance)} + Lãi ${fmtMin(tomorrowInt)}${manualTomorrowNote}${reduceTomorrowNote}).`;
+        }
       }
 
       // Today session timeline
@@ -4584,7 +4970,7 @@
     }
 
     function renderSessionItemHtml(dateStr, s) {
-      const timeStr = s.createdAt ? new Date(s.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+      const timeStr = s.createdAt ? new Date(s.createdAt).toLocaleTimeString(currentLang === 'ja' ? 'ja-JP' : 'vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
       return `
         <div class="session-item">
           <div style="flex:1; min-width:0;">
@@ -4593,11 +4979,11 @@
               ${s.tag ? `<span class="badge badge-primary">${escHtml(s.tag)}</span>` : ''}
               <span class="session-time">${timeStr}</span>
             </div>
-            <div class="session-note">${s.note ? escHtml(s.note) : '<span class="text-muted"><em>(Không có ghi chú)</em></span>'}</div>
+            <div class="session-note">${s.note ? escHtml(s.note) : `<span class="text-muted"><em>${currentLang === 'ja' ? '（メモなし）' : '(Không có ghi chú)'}</em></span>`}</div>
           </div>
           <div class="session-actions">
-            <button type="button" class="btn btn-xs" data-act="edit" data-date="${dateStr}" data-id="${s.id}">Sửa</button>
-            <button type="button" class="btn btn-xs btn-danger-soft" data-act="del" data-date="${dateStr}" data-id="${s.id}">Xóa</button>
+            <button type="button" class="btn btn-xs" data-act="edit" data-date="${dateStr}" data-id="${s.id}">${t('btn_edit')}</button>
+            <button type="button" class="btn btn-xs btn-danger-soft" data-act="del" data-date="${dateStr}" data-id="${s.id}">${t('btn_delete')}</button>
           </div>
         </div>`;
     }
@@ -4609,13 +4995,13 @@
       container.querySelectorAll('button[data-act="del"]').forEach(btn => {
         btn.addEventListener('click', () => {
           const { date, id } = btn.dataset;
-          openConfirm('Xóa phiên học', 'Bạn có chắc chắn muốn xóa phiên học này? Sổ nợ và tiền lãi sẽ tự động tính lại.', () => {
+          openConfirm(currentLang === 'ja' ? 'セッションを削除' : 'Xóa phiên học', currentLang === 'ja' ? 'この学習セッションを削除しますか？負債と利子は自動再計算されます。' : 'Bạn có chắc chắn muốn xóa phiên học này? Sổ nợ và tiền lãi sẽ tự động tính lại.', () => {
             const dObj = ensureDay(date);
             dObj.sessions = dObj.sessions.filter(x => x.id !== id);
             saveState();
             renderAll();
             if (activeModalDate === date) openDayModal(date);
-            showToast('Đã xóa phiên học', 'warning');
+            showToast(currentLang === 'ja' ? 'セッションを削除しました' : 'Đã xóa phiên học', 'warning');
           });
         });
       });
@@ -4628,17 +5014,17 @@
       dObj.isRestDay = !dObj.isRestDay;
       saveState();
       renderAll();
-      showToast(dObj.isRestDay ? 'Đã đánh dấu hôm nay là Ngày nghỉ' : 'Đã mở lại KPI bình thường cho hôm nay');
+      showToast(dObj.isRestDay ? (currentLang === 'ja' ? '今日を休日に設定しました' : 'Đã đánh dấu hôm nay là Ngày nghỉ') : (currentLang === 'ja' ? '今日の通常KPIを再開しました' : 'Đã mở lại KPI bình thường cho hôm nay'));
     });
     document.getElementById('toggleWaiveTodayBtn').addEventListener('click', () => {
       const todayStr = getLocalDateStr();
       const dObj = ensureDay(todayStr);
       dObj.waiveInterest = !dObj.waiveInterest;
-      if (dObj.waiveInterest && !dObj.waiveReason) dObj.waiveReason = 'Miễn lãi hôm nay';
+      if (dObj.waiveInterest && !dObj.waiveReason) dObj.waiveReason = currentLang === 'ja' ? '本日の利子免除' : 'Miễn lãi hôm nay';
       saveState();
       renderAll();
       if (dObj.waiveInterest) spawnBurst(document.getElementById('toggleWaiveTodayBtn'), ['🌸', '✨', '💖'], 8);
-      showToast(dObj.waiveInterest ? 'Đã bật miễn lãi hôm nay (0p lãi mới)!' : 'Đã hủy miễn lãi hôm nay');
+      showToast(dObj.waiveInterest ? (currentLang === 'ja' ? '本日の利子免除をオンにしました（新規利子0分）！' : 'Đã bật miễn lãi hôm nay (0p lãi mới)!') : (currentLang === 'ja' ? '本日の利子免除を解除しました' : 'Đã hủy miễn lãi hôm nay'));
     });
     document.getElementById('quickAddDebtTodayBtn').addEventListener('click', () => {
       const todayStr = getLocalDateStr();
@@ -4659,7 +5045,7 @@
       dObj.restReason = document.getElementById('todayRestReasonInput').value.trim();
       saveState();
       renderAll();
-      showToast('Đã lưu lý do nghỉ');
+      showToast(currentLang === 'ja' ? '休日の理由を保存しました' : 'Đã lưu lý do nghỉ');
     });
 
     // Quick add & Manual session form
@@ -4678,7 +5064,7 @@
       const h = Math.max(0, Number(document.getElementById('sessionHours').value) || 0);
       const m = Math.max(0, Number(document.getElementById('sessionMinutes').value) || 0);
       const dur = h * 60 + m;
-      if (dur <= 0) { showToast('Vui lòng nhập thời gian học lớn hơn 0 phút', 'warning'); return; }
+      if (dur <= 0) { showToast(currentLang === 'ja' ? '0分より大きい学習時間を入力してください' : 'Vui lòng nhập thời gian học lớn hơn 0 phút', 'warning'); return; }
       const dObj = ensureDay(getLocalDateStr());
       dObj.sessions.push({
         id: uid('s_'),
@@ -4691,7 +5077,7 @@
       saveState();
       renderAll();
       spawnBurst(e.submitter || document.getElementById('addSessionForm'), ['✨', '🌸', '💖'], 8);
-      showToast(`Đã lưu ${fmtMin(dur)} vào hôm nay!`);
+      showToast(currentLang === 'ja' ? `今日に ${fmtMin(dur)} を記録しました！` : `Đã lưu ${fmtMin(dur)} vào hôm nay!`);
     });
 
     /* =====================================================================
@@ -4836,7 +5222,7 @@
               stopTimer();
               launchConfetti();
               playSparkleChime(2);
-              showToast(`🎉 Đã hoàn thành đếm ngược ${countdownTotalSec / 3600} giờ!`, 'pink');
+              showToast(currentLang === 'ja' ? `🎉 ${countdownTotalSec / 3600}時間のカウントダウンを完了しました！` : `🎉 Đã hoàn thành đếm ngược ${countdownTotalSec / 3600} giờ!`, 'pink');
               return;
             }
           }
@@ -4845,8 +5231,8 @@
           pomoLeftSec--;
           if (pomoPhase === 'focus') pomoElapsedFocusSec++;
           if (pomoLeftSec <= 0) {
-            if (pomoPhase === 'focus') { pomoPhase = 'break'; pomoLeftSec = pomoBreakMin * 60; showToast(`Hoàn thành phiên tập trung! Nghỉ ${pomoBreakMin} phút nhé.`, 'success'); }
-            else { pomoPhase = 'focus'; pomoLeftSec = pomoFocusMin * 60; showToast(`Hết giờ nghỉ! Bắt đầu phiên tập trung ${pomoFocusMin} phút.`, 'warning'); }
+            if (pomoPhase === 'focus') { pomoPhase = 'break'; pomoLeftSec = pomoBreakMin * 60; showToast(currentLang === 'ja' ? `集中タイム終了！${pomoBreakMin}分休憩しましょう。` : `Hoàn thành phiên tập trung! Nghỉ ${pomoBreakMin} phút nhé.`, 'success'); }
+            else { pomoPhase = 'focus'; pomoLeftSec = pomoFocusMin * 60; showToast(currentLang === 'ja' ? `休憩終了！${pomoFocusMin}分の集中タイムを始めましょう。` : `Hết giờ nghỉ! Bắt đầu phiên tập trung ${pomoFocusMin} phút.`, 'warning'); }
           }
         }
         updateTimerUI();
@@ -4866,15 +5252,19 @@
     document.getElementById('timerSaveBtn').addEventListener('click', () => {
       const elapsedSec = timerMode === 'countdown' ? countdownElapsedSec : (timerMode === 'stopwatch' ? stopwatchSec : pomoElapsedFocusSec);
       const mins = Math.round(elapsedSec / 60);
-      if (mins < 1) { showToast('Cần tối thiểu 1 phút học để lưu phiên', 'warning'); return; }
+      if (mins < 1) { showToast(currentLang === 'ja' ? '保存するには最低1分間の学習が必要です' : 'Cần tối thiểu 1 phút học để lưu phiên', 'warning'); return; }
       stopTimer();
       const dObj = ensureDay(getLocalDateStr());
       const defaultTag = timerMode === 'countdown'
-        ? `Đếm ngược ${countdownTotalSec / 3600}h`
-        : (timerMode === 'pomodoro' ? 'Pomodoro' : 'Tự học');
-      const noteText = timerMode === 'countdown'
-        ? `Học qua đồng hồ đếm ngược ${countdownTotalSec / 3600} giờ (${formatClock(elapsedSec)})`
-        : (timerMode === 'pomodoro' ? `Học qua Pomodoro (${pomoFocusMin}/${pomoBreakMin} phút)` : `Học qua đồng hồ bấm giờ (${formatClock(elapsedSec)})`);
+        ? (currentLang === 'ja' ? `カウント ${countdownTotalSec / 3600}h` : `Đếm ngược ${countdownTotalSec / 3600}h`)
+        : (timerMode === 'pomodoro' ? 'Pomodoro' : (currentLang === 'ja' ? '自習' : 'Tự học'));
+      const noteText = currentLang === 'ja'
+        ? (timerMode === 'countdown'
+            ? `カウントダウン ${countdownTotalSec / 3600}時間タイマー (${formatClock(elapsedSec)})`
+            : (timerMode === 'pomodoro' ? `Pomodoro (${pomoFocusMin}/${pomoBreakMin}分)` : `ストップウォッチ (${formatClock(elapsedSec)})`))
+        : (timerMode === 'countdown'
+            ? `Học qua đồng hồ đếm ngược ${countdownTotalSec / 3600} giờ (${formatClock(elapsedSec)})`
+            : (timerMode === 'pomodoro' ? `Học qua Pomodoro (${pomoFocusMin}/${pomoBreakMin} phút)` : `Học qua đồng hồ bấm giờ (${formatClock(elapsedSec)})`));
       dObj.sessions.push({
         id: uid('s_'), durationMin: mins,
         tag: document.getElementById('sessionTag').value.trim() || defaultTag,
@@ -4885,7 +5275,7 @@
       else if (timerMode === 'stopwatch') stopwatchSec = 0;
       else { pomoPhase = 'focus'; pomoLeftSec = pomoFocusMin * 60; pomoElapsedFocusSec = 0; }
       saveState(); renderAll(); updateTimerUI();
-      showToast(`Đã lưu ${fmtMin(mins)} từ đồng hồ vào hôm nay!`);
+      showToast(currentLang === 'ja' ? `タイマーから ${fmtMin(mins)} を今日に記録しました！` : `Đã lưu ${fmtMin(mins)} từ đồng hồ vào hôm nay!`);
     });
     document.querySelectorAll('.timer-mode-btn[data-tmode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -4929,31 +5319,34 @@
       const badge = document.getElementById('adjDateStatusBadge');
       const totalM = dObj.manualDebtLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
       const totalR = dObj.debtReduceLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
+      const isJa = currentLang === 'ja';
       if (dObj.waiveInterest && (totalM > 0 || totalR > 0)) {
-        const parts = ['Miễn lãi'];
+        const parts = [isJa ? '利子免除' : 'Miễn lãi'];
         if (totalM > 0) parts.push(`+${fmtMin(totalM)}`);
         if (totalR > 0) parts.push(`-${fmtMin(totalR)}`);
         badge.textContent = parts.join(' • ');
         badge.className = 'badge badge-manual';
       } else if (dObj.waiveInterest) {
-        badge.textContent = 'Đang miễn lãi';
+        badge.textContent = isJa ? '利子免除中' : 'Đang miễn lãi';
         badge.className = 'badge badge-primary';
       } else if (totalM > 0 && totalR > 0) {
         badge.textContent = `+${fmtMin(totalM)} / -${fmtMin(totalR)}`;
         badge.className = 'badge badge-manual';
       } else if (totalM > 0) {
-        badge.textContent = `Cộng nợ +${fmtMin(totalM)}`;
+        badge.textContent = isJa ? `負債追加 +${fmtMin(totalM)}` : `Cộng nợ +${fmtMin(totalM)}`;
         badge.className = 'badge badge-manual';
       } else if (totalR > 0) {
-        badge.textContent = `Trừ nợ -${fmtMin(totalR)}`;
+        badge.textContent = isJa ? `負債減免 -${fmtMin(totalR)}` : `Trừ nợ -${fmtMin(totalR)}`;
         badge.className = 'badge badge-success';
       } else {
-        badge.textContent = 'Bình thường';
+        badge.textContent = isJa ? '通常' : 'Bình thường';
         badge.className = 'badge badge-rest';
       }
 
       document.getElementById('adjWaiveReason').value = dObj.waiveReason || '';
-      document.getElementById('adjSaveWaiveBtn').textContent = dObj.waiveInterest ? 'Cập nhật miễn lãi' : 'Áp dụng miễn lãi';
+      document.getElementById('adjSaveWaiveBtn').textContent = dObj.waiveInterest
+        ? (isJa ? '利子免除を更新' : 'Cập nhật miễn lãi')
+        : (isJa ? '利子免除を適用' : 'Áp dụng miễn lãi');
       document.getElementById('adjCancelWaiveBtn').style.display = dObj.waiveInterest ? 'inline-flex' : 'none';
 
       // Summary list across all days (including future)
@@ -4964,17 +5357,17 @@
       }).sort((a, b) => b.localeCompare(a));
 
       if (!datesWithAdj.length) {
-        listEl.innerHTML = `<div class="text-muted" style="font-size:12.5px; padding:6px 0;">Chưa có ngày nào được cộng nợ, trừ nợ hoặc miễn lãi.</div>`;
+        listEl.innerHTML = `<div class="text-muted" style="font-size:12.5px; padding:6px 0;">${isJa ? '負債追加・減免・利子免除が設定された日はまだありません。' : 'Chưa có ngày nào được cộng nợ, trừ nợ hoặc miễn lãi.'}</div>`;
       } else {
         const todayStr = getLocalDateStr();
         listEl.innerHTML = datesWithAdj.map(dStr => {
           const dd = normalizeDay(state.days[dStr]);
           const sumM = dd.manualDebtLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
           const sumR = dd.debtReduceLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
-          const tagFuture = dStr > todayStr ? `<span class="badge badge-warning" style="font-size:10px;">Lịch tương lai</span>` : '';
-          const tagWaive = dd.waiveInterest ? `<span class="badge badge-primary">Miễn lãi: ${escHtml(dd.waiveReason || 'Không ghi lý do')}</span>` : '';
-          const tagDebt = sumM > 0 ? `<span class="badge badge-manual">+${fmtMin(sumM)} nợ</span>` : '';
-          const tagReduce = sumR > 0 ? `<span class="badge badge-success">-${fmtMin(sumR)} trừ nợ</span>` : '';
+          const tagFuture = dStr > todayStr ? `<span class="badge badge-warning" style="font-size:10px;">${isJa ? '予定' : 'Lịch tương lai'}</span>` : '';
+          const tagWaive = dd.waiveInterest ? `<span class="badge badge-primary">${isJa ? '利子免除' : 'Miễn lãi'}: ${escHtml(dd.waiveReason || (isJa ? '理由なし' : 'Không ghi lý do'))}</span>` : '';
+          const tagDebt = sumM > 0 ? `<span class="badge badge-manual">+${fmtMin(sumM)} ${isJa ? '負債' : 'nợ'}</span>` : '';
+          const tagReduce = sumR > 0 ? `<span class="badge badge-success">-${fmtMin(sumR)} ${isJa ? '減免' : 'trừ nợ'}</span>` : '';
           const reasons = [
             ...dd.manualDebtLogs.map(x => `+${fmtMin(x.minutes)}${x.reason ? ' (' + escHtml(x.reason) + ')' : ''}`),
             ...dd.debtReduceLogs.map(x => `-${fmtMin(x.minutes)}${x.reason ? ' (' + escHtml(x.reason) + ')' : ''}`)
@@ -4986,7 +5379,7 @@
                 ${tagFuture} ${tagWaive} ${tagDebt} ${tagReduce}
                 ${reasons ? `<span class="text-muted">${reasons}</span>` : ''}
               </div>
-              <button type="button" class="btn btn-xs" data-open-adj-date="${dStr}">Xem / Sửa</button>
+              <button type="button" class="btn btn-xs" data-open-adj-date="${dStr}">${isJa ? '表示 / 編集' : 'Xem / Sửa'}</button>
             </div>`;
         }).join('');
         listEl.querySelectorAll('[data-open-adj-date]').forEach(btn => {
@@ -5008,14 +5401,14 @@
       if (!dateStr) return;
       const mins = Math.max(0, Number(document.getElementById('adjDebtH').value) || 0) * 60
         + Math.max(0, Number(document.getElementById('adjDebtM').value) || 0);
-      if (mins <= 0) { showToast('Số phút nợ cộng thêm phải lớn hơn 0', 'warning'); return; }
+      if (mins <= 0) { showToast(currentLang === 'ja' ? '追加する負債時間は1分以上にしてください' : 'Số phút nợ cộng thêm phải lớn hơn 0', 'warning'); return; }
       const reason = document.getElementById('adjDebtReason').value.trim();
       maybeShiftStartDate(dateStr);
       const dObj = ensureDay(dateStr);
       dObj.manualDebtLogs.push({ id: uid('md_'), minutes: mins, reason, createdAt: new Date().toISOString() });
       document.getElementById('adjDebtReason').value = '';
       saveState(); renderAll();
-      showToast(`Đã cộng +${fmtMin(mins)} nợ vào ngày ${formatDisplayDate(dateStr)}`, 'warning');
+      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} に負債 +${fmtMin(mins)} を追加しました` : `Đã cộng +${fmtMin(mins)} nợ vào ngày ${formatDisplayDate(dateStr)}`, 'warning');
     });
     document.querySelectorAll('.adj-quick-reduce').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -5029,17 +5422,17 @@
       if (!dateStr) return;
       const row = ledgerMap[dateStr];
       const maxDebt = row ? Math.max(0, row.endBalance > 0 ? row.endBalance : row.totalRequired) : 0;
-      if (maxDebt <= 0) { showToast('Ngày này không có nợ để trừ hết!', 'warning'); return; }
+      if (maxDebt <= 0) { showToast(currentLang === 'ja' ? 'この日には減免できる負債がありません！' : 'Ngày này không có nợ để trừ hết!', 'warning'); return; }
       document.getElementById('adjReduceH').value = Math.floor(maxDebt / 60);
       document.getElementById('adjReduceM').value = maxDebt % 60;
-      showToast(`Đã điền ${fmtMin(maxDebt)} để trừ hết nợ ngày ${formatDisplayDate(dateStr)}`);
+      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} の負債全額 ${fmtMin(maxDebt)} を入力しました` : `Đã điền ${fmtMin(maxDebt)} để trừ hết nợ ngày ${formatDisplayDate(dateStr)}`);
     });
     document.getElementById('adjReduceDebtBtn').addEventListener('click', () => {
       const dateStr = document.getElementById('adjDateInput').value;
       if (!dateStr) return;
       const mins = Math.max(0, Number(document.getElementById('adjReduceH').value) || 0) * 60
         + Math.max(0, Number(document.getElementById('adjReduceM').value) || 0);
-      if (mins <= 0) { showToast('Số phút trừ nợ phải lớn hơn 0', 'warning'); return; }
+      if (mins <= 0) { showToast(currentLang === 'ja' ? '減免する時間は1分以上にしてください' : 'Số phút trừ nợ phải lớn hơn 0', 'warning'); return; }
       const reason = document.getElementById('adjReduceReason').value.trim();
       maybeShiftStartDate(dateStr);
       const dObj = ensureDay(dateStr);
@@ -5047,7 +5440,7 @@
       document.getElementById('adjReduceReason').value = '';
       saveState(); renderAll();
       spawnBurst(document.getElementById('adjReduceDebtBtn'), ['✨', '💚', '🌸'], 7);
-      showToast(`Đã trừ -${fmtMin(mins)} nợ vào ngày ${formatDisplayDate(dateStr)}`);
+      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} の負債を -${fmtMin(mins)} 減免しました` : `Đã trừ -${fmtMin(mins)} nợ vào ngày ${formatDisplayDate(dateStr)}`);
     });
     document.getElementById('adjSaveWaiveBtn').addEventListener('click', () => {
       const dateStr = document.getElementById('adjDateInput').value;
@@ -5055,10 +5448,10 @@
       maybeShiftStartDate(dateStr);
       const dObj = ensureDay(dateStr);
       dObj.waiveInterest = true;
-      dObj.waiveReason = document.getElementById('adjWaiveReason').value.trim() || 'Miễn lãi';
+      dObj.waiveReason = document.getElementById('adjWaiveReason').value.trim() || (currentLang === 'ja' ? '利子免除' : 'Miễn lãi');
       saveState(); renderAll();
       spawnBurst(document.getElementById('adjSaveWaiveBtn'), ['🌸', '✨', '💖'], 8);
-      showToast(`Đã áp dụng miễn lãi cho ngày ${formatDisplayDate(dateStr)}!`);
+      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} に利子免除を適用しました！` : `Đã áp dụng miễn lãi cho ngày ${formatDisplayDate(dateStr)}!`);
     });
     document.getElementById('adjCancelWaiveBtn').addEventListener('click', () => {
       const dateStr = document.getElementById('adjDateInput').value;
@@ -5067,12 +5460,12 @@
       dObj.waiveInterest = false;
       dObj.waiveReason = '';
       saveState(); renderAll();
-      showToast(`Đã hủy miễn lãi ngày ${formatDisplayDate(dateStr)}`, 'warning');
+      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} の利子免除を解除しました` : `Đã hủy miễn lãi ngày ${formatDisplayDate(dateStr)}`, 'warning');
     });
 
     function renderCalendar() {
       const y = currentCalDate.getFullYear(), m = currentCalDate.getMonth();
-      document.getElementById('calMonthTitle').textContent = `Tháng ${m + 1}, ${y}`;
+      document.getElementById('calMonthTitle').textContent = currentLang === 'ja' ? `${y}年${m + 1}月` : `Tháng ${m + 1}, ${y}`;
       const firstDay = new Date(y, m, 1);
       const startWeekday = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
@@ -5089,7 +5482,8 @@
         const mSum = rawDay.manualDebtLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
         const rSum = rawDay.debtReduceLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
 
-        const chips = `${rawDay.waiveInterest ? '<span class="cal-chip waive">0% lãi</span>' : ''}${mSum > 0 ? `<span class="cal-chip mdebt">+${mSum}p</span>` : ''}${rSum > 0 ? `<span class="cal-chip rdebt">-${rSum}p</span>` : ''}`;
+        const uMin = currentLang === 'ja' ? '分' : 'p';
+        const chips = `${rawDay.waiveInterest ? `<span class="cal-chip waive">${t('chip_waive')}</span>` : ''}${mSum > 0 ? `<span class="cal-chip mdebt">+${mSum}${uMin}</span>` : ''}${rSum > 0 ? `<span class="cal-chip rdebt">-${rSum}${uMin}</span>` : ''}`;
 
         let cls = 'cal-cell', content = '';
         if (isToday) cls += ' today';
@@ -5101,19 +5495,19 @@
         } else {
           if (row.isRestDay) {
             cls += ' status-rest';
-            content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-muted">Nghỉ</div>`;
+            content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-muted">${currentLang === 'ja' ? '休' : 'Nghỉ'}</div>`;
           } else if (row.isPass) {
             cls += ' status-pass';
             content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-success">${fmtMin(row.studiedMin)}</div>`;
           } else if (row.studiedMin > 0) {
             cls += ' status-partial';
-            content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-warning">${fmtMin(row.studiedMin)}</div>${row.endBalance > 0 ? `<div class="cal-day-debt">Nợ ${fmtMin(row.endBalance)}</div>` : ''}`;
+            content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-warning">${fmtMin(row.studiedMin)}</div>${row.endBalance > 0 ? `<div class="cal-day-debt">${currentLang === 'ja' ? '負債 ' : 'Nợ '}${fmtMin(row.endBalance)}</div>` : ''}`;
           } else {
             cls += ' status-miss';
-            content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-danger">0p</div>${row.endBalance > 0 ? `<div class="cal-day-debt">Nợ ${fmtMin(row.endBalance)}</div>` : ''}`;
+            content = `<div class="cal-chips">${chips}</div><div class="cal-day-stat text-danger">${currentLang === 'ja' ? '0分' : '0p'}</div>${row.endBalance > 0 ? `<div class="cal-day-debt">${currentLang === 'ja' ? '負債 ' : 'Nợ '}${fmtMin(row.endBalance)}</div>` : ''}`;
           }
         }
-        html += `<button type="button" class="${cls}" data-date="${dStr}"><div class="cal-day-num"><span>${d}</span>${isToday ? '<span style="font-size:9px;color:var(--primary);">Hnay</span>' : ''}</div><div>${content}</div></button>`;
+        html += `<button type="button" class="${cls}" data-date="${dStr}"><div class="cal-day-num"><span>${d}</span>${isToday ? `<span style="font-size:9px;color:var(--primary);">${currentLang === 'ja' ? '今日' : 'Hnay'}</span>` : ''}</div><div>${content}</div></button>`;
       }
       grid.innerHTML = html;
       grid.querySelectorAll('button.cal-cell').forEach(cell => cell.addEventListener('click', () => openDayModal(cell.dataset.date)));
@@ -5147,37 +5541,39 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="empty-state">Không tìm thấy dòng dữ liệu phù hợp.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-state">${currentLang === 'ja' ? '条件に一致するデータがありません。' : 'Không tìm thấy dòng dữ liệu phù hợp.'}</td></tr>`;
         return;
       }
 
+      const isJaL = currentLang === 'ja';
+      const zeroMinLbl = isJaL ? '0分' : '0p';
       tbody.innerHTML = filtered.map(r => {
         const endHtml = r.endBalance > 0
-          ? `<span class="text-danger fw-bold">Nợ ${fmtMin(r.endBalance)}</span>`
-          : (r.endBalance < 0 ? `<span class="text-success fw-bold">Dư +${fmtMin(Math.abs(r.endBalance))}</span>` : `<span class="text-success fw-bold">0p (Sạch)</span>`);
+          ? `<span class="text-danger fw-bold">${isJaL ? '負債 ' : 'Nợ '}${fmtMin(r.endBalance)}</span>`
+          : (r.endBalance < 0 ? `<span class="text-success fw-bold">${isJaL ? '貯金 +' : 'Dư +'}${fmtMin(Math.abs(r.endBalance))}</span>` : `<span class="text-success fw-bold">${isJaL ? '0分（完済）' : '0p (Sạch)'}</span>`);
         const intHtml = r.interestToday > 0
           ? `<span class="text-danger">+${fmtMin(r.interestToday)}</span>`
-          : (r.waiveInterest ? `<span class="badge badge-primary" style="font-size:10px;">Miễn lãi</span>` : '0p');
-        const targetHtml = r.isRestDay ? `<span class="badge badge-rest">Nghỉ</span>` : fmtMin(r.dailyTarget);
-        const manualHtml = r.manualDebtToday > 0 ? `<div style="margin-bottom:3px;"><span class="badge badge-manual" style="font-size:10.5px;">+${fmtMin(r.manualDebtToday)} nợ thủ công</span></div>` : '';
-        const reduceHtml = r.debtReducedToday > 0 ? `<div style="margin-bottom:3px;"><span class="badge badge-success" style="font-size:10.5px;">-${fmtMin(r.debtReducedToday)} trừ nợ</span></div>` : '';
-        const waiveNote = r.waiveInterest && r.waiveReason ? `<div style="font-size:11.5px; color:var(--primary);"><em>Miễn lãi: ${escHtml(r.waiveReason)}</em></div>` : '';
-        const manualNotes = r.manualDebtLogs.map(x => `<div style="font-size:11.5px; color:var(--manual-debt);">+ ${fmtMin(x.minutes)}: ${escHtml(x.reason || 'Không ghi lý do')}</div>`).join('');
-        const reduceNotes = r.debtReduceLogs.map(x => `<div style="font-size:11.5px; color:var(--success);">- ${fmtMin(x.minutes)}: ${escHtml(x.reason || 'Giảm nợ')}</div>`).join('');
-        const notesHtml = r.sessions.map(s => `<div style="margin-bottom:3px;"><span class="badge badge-primary" style="font-size:10.5px; padding:1px 6px;">${escHtml(s.tag)}</span> ${escHtml(s.note || '(Không ghi chú)')}</div>`).join('');
-        const restNote = r.isRestDay && r.restReason ? `<div class="text-muted"><em>Nghỉ: ${escHtml(r.restReason)}</em></div>` : '';
+          : (r.waiveInterest ? `<span class="badge badge-primary" style="font-size:10px;">${isJaL ? '利子免除' : 'Miễn lãi'}</span>` : zeroMinLbl);
+        const targetHtml = r.isRestDay ? `<span class="badge badge-rest">${isJaL ? '休日' : 'Nghỉ'}</span>` : fmtMin(r.dailyTarget);
+        const manualHtml = r.manualDebtToday > 0 ? `<div style="margin-bottom:3px;"><span class="badge badge-manual" style="font-size:10.5px;">+${fmtMin(r.manualDebtToday)} ${isJaL ? '手動負債' : 'nợ thủ công'}</span></div>` : '';
+        const reduceHtml = r.debtReducedToday > 0 ? `<div style="margin-bottom:3px;"><span class="badge badge-success" style="font-size:10.5px;">-${fmtMin(r.debtReducedToday)} ${isJaL ? '負債減免' : 'trừ nợ'}</span></div>` : '';
+        const waiveNote = r.waiveInterest && r.waiveReason ? `<div style="font-size:11.5px; color:var(--primary);"><em>${isJaL ? '利子免除' : 'Miễn lãi'}: ${escHtml(r.waiveReason)}</em></div>` : '';
+        const manualNotes = r.manualDebtLogs.map(x => `<div style="font-size:11.5px; color:var(--manual-debt);">+ ${fmtMin(x.minutes)}: ${escHtml(x.reason || (isJaL ? '理由なし' : 'Không ghi lý do'))}</div>`).join('');
+        const reduceNotes = r.debtReduceLogs.map(x => `<div style="font-size:11.5px; color:var(--success);">- ${fmtMin(x.minutes)}: ${escHtml(x.reason || (isJaL ? '減免' : 'Giảm nợ'))}</div>`).join('');
+        const notesHtml = r.sessions.map(s => `<div style="margin-bottom:3px;"><span class="badge badge-primary" style="font-size:10.5px; padding:1px 6px;">${escHtml(s.tag)}</span> ${escHtml(s.note || (isJaL ? '（メモなし）' : '(Không ghi chú)'))}</div>`).join('');
+        const restNote = r.isRestDay && r.restReason ? `<div class="text-muted"><em>${isJaL ? '休日' : 'Nghỉ'}: ${escHtml(r.restReason)}</em></div>` : '';
         const combined = manualHtml + reduceHtml + waiveNote + manualNotes + reduceNotes + notesHtml + restNote;
         return `
           <tr>
             <td class="num"><strong>${formatDisplayDate(r.date)}</strong><div style="font-size:11px; color:var(--text-muted);">${formatVietnameseWeekday(r.date)}</div></td>
             <td class="num">${targetHtml}</td>
-            <td class="num">${r.carryInDebt > 0 ? fmtMin(r.carryInDebt) : (r.carryInSurplus > 0 ? `Dư ${fmtMin(r.carryInSurplus)}` : '0p')}</td>
+            <td class="num">${r.carryInDebt > 0 ? fmtMin(r.carryInDebt) : (r.carryInSurplus > 0 ? `${isJaL ? '貯金 ' : 'Dư '}${fmtMin(r.carryInSurplus)}` : zeroMinLbl)}</td>
             <td class="num">${intHtml}</td>
             <td class="num fw-bold">${fmtMin(r.totalRequired)}</td>
             <td class="num text-success fw-bold">${fmtMin(r.studiedMin)}</td>
             <td class="num">${endHtml}</td>
             <td style="min-width:210px; font-size:12.5px;">${combined || '<span class="text-muted">—</span>'}</td>
-            <td><button type="button" class="btn btn-xs" data-open-day="${r.date}">Chi tiết</button></td>
+            <td><button type="button" class="btn btn-xs" data-open-day="${r.date}">${isJaL ? '詳細' : 'Chi tiết'}</button></td>
           </tr>`;
       }).join('');
       tbody.querySelectorAll('button[data-open-day]').forEach(btn => btn.addEventListener('click', () => openDayModal(btn.dataset.openDay)));
@@ -5193,17 +5589,18 @@
       const row = ledgerMap[dateStr];
       const rawDay = normalizeDay(state.days[dateStr]);
 
-      document.getElementById('dayModalTitle').textContent = `Chi tiết ngày ${formatDisplayDate(dateStr)}`;
-      document.getElementById('dayModalSub').textContent = `${formatVietnameseWeekday(dateStr)}${row ? '' : (dateStr > getLocalDateStr() ? ' • Ngày tương lai (đặt lịch trước)' : ' • Trước ngày bắt đầu KPI')}`;
+      const isJaM = currentLang === 'ja';
+      document.getElementById('dayModalTitle').textContent = isJaM ? `${formatDisplayDate(dateStr)} の詳細` : `Chi tiết ngày ${formatDisplayDate(dateStr)}`;
+      document.getElementById('dayModalSub').textContent = `${formatVietnameseWeekday(dateStr)}${row ? '' : (dateStr > getLocalDateStr() ? (isJaM ? ' • 今後の予定日（事前予約）' : ' • Ngày tương lai (đặt lịch trước)') : (isJaM ? ' • KPI開始日より前' : ' • Trước ngày bắt đầu KPI'))}`;
 
       const sumEl = document.getElementById('dayModalSummary');
       if (row) {
         sumEl.innerHTML = `
-          <div style="padding:8px 10px; border-radius:8px; background:var(--bg-surface-2); border:1px solid var(--border);"><div style="font-size:11px; color:var(--text-muted);">Gốc / Nợ cũ / +Cộng / -Trừ / Lãi</div><div style="font-weight:700; font-size:12px;">${fmtMin(row.dailyTarget)} / ${fmtMin(row.carryInDebt)} / +${fmtMin(row.manualDebtToday)} / -${fmtMin(row.effectiveDebtReduced)} / ${fmtMin(row.interestToday)}</div></div>
-          <div style="padding:8px 10px; border-radius:8px; background:var(--primary-soft); border:1px solid var(--border);"><div style="font-size:11px; color:var(--text-muted);">Tổng cần / Đã học</div><div style="font-weight:800; font-size:13px; color:var(--primary);">${fmtMin(row.totalRequired)} / ${fmtMin(row.studiedMin)}</div></div>
-          <div style="padding:8px 10px; border-radius:8px; background:${row.endBalance > 0 ? 'var(--danger-soft)' : 'var(--success-soft)'}; border:1px solid var(--border);"><div style="font-size:11px; color:var(--text-muted);">Cuối ngày</div><div style="font-weight:800; font-size:13px; color:${row.endBalance > 0 ? 'var(--danger)' : 'var(--success)'};">${row.endBalance > 0 ? 'Nợ ' + fmtMin(row.endBalance) : (row.endBalance < 0 ? 'Dư +' + fmtMin(Math.abs(row.endBalance)) : '0p Sạch')}</div></div>`;
+          <div style="padding:8px 10px; border-radius:8px; background:var(--bg-surface-2); border:1px solid var(--border);"><div style="font-size:11px; color:var(--text-muted);">${isJaM ? '目標 / 繰越 / +追加 / -減免 / 利子' : 'Gốc / Nợ cũ / +Cộng / -Trừ / Lãi'}</div><div style="font-weight:700; font-size:12px;">${fmtMin(row.dailyTarget)} / ${fmtMin(row.carryInDebt)} / +${fmtMin(row.manualDebtToday)} / -${fmtMin(row.effectiveDebtReduced)} / ${fmtMin(row.interestToday)}</div></div>
+          <div style="padding:8px 10px; border-radius:8px; background:var(--primary-soft); border:1px solid var(--border);"><div style="font-size:11px; color:var(--text-muted);">${isJaM ? '総必要 / 実学習' : 'Tổng cần / Đã học'}</div><div style="font-weight:800; font-size:13px; color:var(--primary);">${fmtMin(row.totalRequired)} / ${fmtMin(row.studiedMin)}</div></div>
+          <div style="padding:8px 10px; border-radius:8px; background:${row.endBalance > 0 ? 'var(--danger-soft)' : 'var(--success-soft)'}; border:1px solid var(--border);"><div style="font-size:11px; color:var(--text-muted);">${isJaM ? '期末残高' : 'Cuối ngày'}</div><div style="font-weight:800; font-size:13px; color:${row.endBalance > 0 ? 'var(--danger)' : 'var(--success)'};">${row.endBalance > 0 ? (isJaM ? '負債 ' : 'Nợ ') + fmtMin(row.endBalance) : (row.endBalance < 0 ? (isJaM ? '貯金 +' : 'Dư +') + fmtMin(Math.abs(row.endBalance)) : (isJaM ? '0分（完済）' : '0p Sạch'))}</div></div>`;
       } else {
-        sumEl.innerHTML = `<div style="grid-column:span 3; font-size:12.5px; color:var(--text-muted);">Bạn vẫn có thể đặt lịch trước Miễn lãi, Cộng nợ hoặc Trừ nợ cho ngày này.</div>`;
+        sumEl.innerHTML = `<div style="grid-column:span 3; font-size:12.5px; color:var(--text-muted);">${isJaM ? 'この日に対して利子免除・負債追加・負債減免を事前設定できます。' : 'Bạn vẫn có thể đặt lịch trước Miễn lãi, Cộng nợ hoặc Trừ nợ cho ngày này.'}</div>`;
       }
 
       document.getElementById('modalRestCheckbox').checked = rawDay.isRestDay;
@@ -5218,14 +5615,14 @@
         ...rawDay.debtReduceLogs.map(x => ({ ...x, kind: 'reduce' }))
       ].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
       if (!combinedLogs.length) {
-        mdList.innerHTML = `<div class="text-muted" style="font-size:12px;">Chưa có khoản cộng hoặc trừ nợ riêng trong ngày này.</div>`;
+        mdList.innerHTML = `<div class="text-muted" style="font-size:12px;">${isJaM ? 'この日の個別負債調整はありません。' : 'Chưa có khoản cộng hoặc trừ nợ riêng trong ngày này.'}</div>`;
       } else {
         mdList.innerHTML = combinedLogs.map(x => {
           const isAdd = x.kind === 'add';
           return `
             <div class="adjust-row">
-              <div><span class="badge ${isAdd ? 'badge-manual' : 'badge-success'}">${isAdd ? '+' : '-'}${fmtMin(x.minutes)}</span> <span>${escHtml(x.reason || (isAdd ? 'Cộng nợ' : 'Trừ nợ'))}</span></div>
-              <button type="button" class="btn btn-xs btn-danger-soft" data-del-log="${x.id}" data-log-kind="${x.kind}">Xóa</button>
+              <div><span class="badge ${isAdd ? 'badge-manual' : 'badge-success'}">${isAdd ? '+' : '-'}${fmtMin(x.minutes)}</span> <span>${escHtml(x.reason || (isAdd ? (isJaM ? '負債追加' : 'Cộng nợ') : (isJaM ? '負債減免' : 'Trừ nợ')))}</span></div>
+              <button type="button" class="btn btn-xs btn-danger-soft" data-del-log="${x.id}" data-log-kind="${x.kind}">${t('btn_delete')}</button>
             </div>`;
         }).join('');
         mdList.querySelectorAll('[data-del-log]').forEach(btn => {
@@ -5233,10 +5630,10 @@
             const dObj = ensureDay(dateStr);
             if (btn.dataset.logKind === 'add') {
               dObj.manualDebtLogs = dObj.manualDebtLogs.filter(x => x.id !== btn.dataset.delLog);
-              showToast('Đã xóa khoản nợ cộng thêm', 'warning');
+              showToast(currentLang === 'ja' ? '追加負債を削除しました' : 'Đã xóa khoản nợ cộng thêm', 'warning');
             } else {
               dObj.debtReduceLogs = dObj.debtReduceLogs.filter(x => x.id !== btn.dataset.delLog);
-              showToast('Đã xóa khoản trừ nợ', 'warning');
+              showToast(currentLang === 'ja' ? '減免記録を削除しました' : 'Đã xóa khoản trừ nợ', 'warning');
             }
             saveState(); renderAll(); openDayModal(dateStr);
           });
@@ -5244,7 +5641,7 @@
       }
 
       const sessEl = document.getElementById('dayModalSessions');
-      if (!rawDay.sessions.length) sessEl.innerHTML = `<div class="empty-state" style="padding:12px;">Không có phiên học nào trong ngày này.</div>`;
+      if (!rawDay.sessions.length) sessEl.innerHTML = `<div class="empty-state" style="padding:12px;">${isJaM ? 'この日の学習セッションはありません。' : 'Không có phiên học nào trong ngày này.'}</div>`;
       else { sessEl.innerHTML = rawDay.sessions.map(s => renderSessionItemHtml(dateStr, s)).join(''); bindSessionItemActions(sessEl); }
 
       document.getElementById('dayModalBackdrop').classList.add('open');
@@ -5266,9 +5663,9 @@
       if (!activeModalDate) return;
       maybeShiftStartDate(activeModalDate);
       const dObj = ensureDay(activeModalDate); dObj.waiveInterest = e.target.checked;
-      if (dObj.waiveInterest && !dObj.waiveReason) dObj.waiveReason = document.getElementById('modalWaiveReason').value.trim() || 'Miễn lãi';
+      if (dObj.waiveInterest && !dObj.waiveReason) dObj.waiveReason = document.getElementById('modalWaiveReason').value.trim() || (currentLang === 'ja' ? '利子免除' : 'Miễn lãi');
       saveState(); renderAll(); openDayModal(activeModalDate);
-      showToast(dObj.waiveInterest ? 'Đã bật miễn lãi cho ngày này!' : 'Đã hủy miễn lãi');
+      showToast(dObj.waiveInterest ? (currentLang === 'ja' ? 'この日の利子免除をオンにしました！' : 'Đã bật miễn lãi cho ngày này!') : (currentLang === 'ja' ? '利子免除を解除しました' : 'Đã hủy miễn lãi'));
     });
     document.getElementById('modalWaiveReason').addEventListener('change', (e) => {
       if (!activeModalDate) return;
@@ -5279,31 +5676,31 @@
       if (!activeModalDate) return;
       const mins = (Math.max(0, Number(document.getElementById('modalDebtH').value) || 0)) * 60
         + (Math.max(0, Number(document.getElementById('modalDebtM').value) || 0));
-      if (mins <= 0) { showToast('Số phút nợ phải lớn hơn 0', 'warning'); return; }
+      if (mins <= 0) { showToast(currentLang === 'ja' ? '負債時間は1分以上にしてください' : 'Số phút nợ phải lớn hơn 0', 'warning'); return; }
       maybeShiftStartDate(activeModalDate);
       const dObj = ensureDay(activeModalDate);
       dObj.manualDebtLogs.push({ id: uid('md_'), minutes: mins, reason: document.getElementById('modalDebtReason').value.trim(), createdAt: new Date().toISOString() });
       document.getElementById('modalDebtReason').value = '';
       saveState(); renderAll(); openDayModal(activeModalDate);
-      showToast(`Đã cộng +${fmtMin(mins)} nợ`, 'warning');
+      showToast(currentLang === 'ja' ? `負債 +${fmtMin(mins)} を追加しました` : `Đã cộng +${fmtMin(mins)} nợ`, 'warning');
     });
     document.getElementById('modalReduceDebtBtn').addEventListener('click', () => {
       if (!activeModalDate) return;
       const mins = (Math.max(0, Number(document.getElementById('modalDebtH').value) || 0)) * 60
         + (Math.max(0, Number(document.getElementById('modalDebtM').value) || 0));
-      if (mins <= 0) { showToast('Số phút trừ nợ phải lớn hơn 0', 'warning'); return; }
+      if (mins <= 0) { showToast(currentLang === 'ja' ? '減免する時間は1分以上にしてください' : 'Số phút trừ nợ phải lớn hơn 0', 'warning'); return; }
       maybeShiftStartDate(activeModalDate);
       const dObj = ensureDay(activeModalDate);
       dObj.debtReduceLogs.push({ id: uid('dr_'), minutes: mins, reason: document.getElementById('modalDebtReason').value.trim(), createdAt: new Date().toISOString() });
       document.getElementById('modalDebtReason').value = '';
       saveState(); renderAll(); openDayModal(activeModalDate);
-      showToast(`Đã trừ -${fmtMin(mins)} nợ`);
+      showToast(currentLang === 'ja' ? `負債を -${fmtMin(mins)} 減免しました` : `Đã trừ -${fmtMin(mins)} nợ`);
     });
     document.getElementById('modalAddSessionBtn').addEventListener('click', () => {
       if (!activeModalDate) return;
       const dur = (Math.max(0, Number(document.getElementById('modalAddH').value) || 0)) * 60
         + (Math.max(0, Number(document.getElementById('modalAddM').value) || 0));
-      if (dur <= 0) { showToast('Thời lượng phải lớn hơn 0 phút', 'warning'); return; }
+      if (dur <= 0) { showToast(currentLang === 'ja' ? '時間は1分以上にしてください' : 'Thời lượng phải lớn hơn 0 phút', 'warning'); return; }
       maybeShiftStartDate(activeModalDate);
       const dObj = ensureDay(activeModalDate);
       dObj.sessions.push({
@@ -5314,7 +5711,7 @@
       });
       document.getElementById('modalAddNote').value = '';
       saveState(); renderAll(); openDayModal(activeModalDate);
-      showToast(`Đã thêm ${fmtMin(dur)} vào ngày ${formatDisplayDate(activeModalDate)}`);
+      showToast(currentLang === 'ja' ? `${formatDisplayDate(activeModalDate)} に ${fmtMin(dur)} を追加しました` : `Đã thêm ${fmtMin(dur)} vào ngày ${formatDisplayDate(activeModalDate)}`);
     });
 
     function openEditSessionModal(dateStr, sessionId) {
@@ -5340,7 +5737,7 @@
       const { dateStr, sessionId } = editingSessionRef;
       const dur = (Math.max(0, Number(document.getElementById('editH').value) || 0)) * 60
         + (Math.max(0, Number(document.getElementById('editM').value) || 0));
-      if (dur <= 0) { showToast('Thời lượng phải lớn hơn 0 phút', 'warning'); return; }
+      if (dur <= 0) { showToast(currentLang === 'ja' ? '時間は1分以上にしてください' : 'Thời lượng phải lớn hơn 0 phút', 'warning'); return; }
       const sess = (state.days[dateStr]?.sessions || []).find(s => s.id === sessionId);
       if (sess) {
         sess.durationMin = dur;
@@ -5349,7 +5746,7 @@
         saveState();
         renderAll();
         if (activeModalDate === dateStr) openDayModal(dateStr);
-        showToast('Đã cập nhật phiên học!');
+        showToast(currentLang === 'ja' ? '学習セッションを更新しました！' : 'Đã cập nhật phiên học!');
       }
       closeEditSessionModal();
     });
@@ -5367,12 +5764,19 @@
       const latestDebt = ledger.length ? Math.max(0, ledger[ledger.length - 1].endBalance) : 0;
 
       document.getElementById('statTotalHours').textContent = fmtMin(totalStudied);
-      document.getElementById('statAvgHours').textContent = `Trung bình ${fmtMin(slice.length ? totalStudied / slice.length : 0)} / ngày`;
+      const isJaA = currentLang === 'ja';
+      document.getElementById('statAvgHours').textContent = isJaA
+        ? `1日平均 ${fmtMin(slice.length ? totalStudied / slice.length : 0)}`
+        : `Trung bình ${fmtMin(slice.length ? totalStudied / slice.length : 0)} / ngày`;
       document.getElementById('statTotalInterest').textContent = fmtMin(totalInterest);
       document.getElementById('statPassRate').textContent = `${activeDays.length ? Math.round((passDays / activeDays.length) * 100) : 0}%`;
-      document.getElementById('statPassDays').textContent = `${passDays} / ${activeDays.length} ngày (không tính nghỉ)`;
-      document.getElementById('statBestStreak').textContent = `${bestStreak} ngày`;
-      document.getElementById('statCurrentDebt').textContent = `Dư nợ hiện tại: ${fmtMin(latestDebt)}`;
+      document.getElementById('statPassDays').textContent = isJaA
+        ? `${passDays} / ${activeDays.length}日（休日除く）`
+        : `${passDays} / ${activeDays.length} ngày (không tính nghỉ)`;
+      document.getElementById('statBestStreak').textContent = `${bestStreak} ${t('unit_day')}`;
+      document.getElementById('statCurrentDebt').textContent = isJaA
+        ? `現在の負債: ${fmtMin(latestDebt)}`
+        : `Dư nợ hiện tại: ${fmtMin(latestDebt)}`;
 
       drawCompareChart(slice);
       drawDebtLineChart(slice);
@@ -5390,7 +5794,7 @@
 
     function drawCompareChart(data) {
       const wrap = document.getElementById('chartCompareWrap');
-      if (!data.length) { wrap.innerHTML = '<div class="empty-state">Chưa có dữ liệu.</div>'; return; }
+      if (!data.length) { wrap.innerHTML = `<div class="empty-state">${currentLang === 'ja' ? 'データがありません。' : 'Chưa có dữ liệu.'}</div>`; return; }
       const W = 760, H = 250, padL = 52, padR = 16, padT = 18, padB = 34;
       const innerW = W - padL - padR, innerH = H - padT - padB;
       const maxVal = Math.max(120, ...data.map(d => Math.max(d.studiedMin, d.totalRequired)));
@@ -5420,7 +5824,9 @@
       wrap.querySelectorAll('.hover-zone').forEach(z => {
         z.addEventListener('mousemove', e => {
           const d = data[Number(z.dataset.idx)];
-          showTooltip(e, `<strong>${formatDisplayDate(d.date)}</strong><br/>Thực học: ${fmtMin(d.studiedMin)}<br/>Tổng cần: ${fmtMin(d.totalRequired)}<br/>Cộng nợ: +${fmtMin(d.manualDebtToday)}<br/>Trừ nợ: -${fmtMin(d.effectiveDebtReduced)}<br/>Lãi ngày: ${fmtMin(d.interestToday)}${d.waiveInterest ? ' (Miễn lãi)' : ''}`);
+          showTooltip(e, currentLang === 'ja'
+            ? `<strong>${formatDisplayDate(d.date)}</strong><br/>実学習: ${fmtMin(d.studiedMin)}<br/>総必要: ${fmtMin(d.totalRequired)}<br/>負債追加: +${fmtMin(d.manualDebtToday)}<br/>負債減免: -${fmtMin(d.effectiveDebtReduced)}<br/>日利: ${fmtMin(d.interestToday)}${d.waiveInterest ? '（免除）' : ''}`
+            : `<strong>${formatDisplayDate(d.date)}</strong><br/>Thực học: ${fmtMin(d.studiedMin)}<br/>Tổng cần: ${fmtMin(d.totalRequired)}<br/>Cộng nợ: +${fmtMin(d.manualDebtToday)}<br/>Trừ nợ: -${fmtMin(d.effectiveDebtReduced)}<br/>Lãi ngày: ${fmtMin(d.interestToday)}${d.waiveInterest ? ' (Miễn lãi)' : ''}`);
         });
         z.addEventListener('mouseleave', hideTooltip);
       });
@@ -5428,7 +5834,7 @@
 
     function drawDebtLineChart(data) {
       const wrap = document.getElementById('chartDebtWrap');
-      if (!data.length) { wrap.innerHTML = '<div class="empty-state">Chưa có dữ liệu.</div>'; return; }
+      if (!data.length) { wrap.innerHTML = `<div class="empty-state">${currentLang === 'ja' ? 'データがありません。' : 'Chưa có dữ liệu.'}</div>`; return; }
       const W = 520, H = 230, padL = 48, padR = 14, padT = 18, padB = 34;
       const innerW = W - padL - padR, innerH = H - padT - padB;
       const maxVal = Math.max(60, ...data.map(d => Math.max(0, d.endBalance)));
@@ -5452,7 +5858,9 @@
       wrap.querySelectorAll('.hover-d').forEach(z => {
         z.addEventListener('mousemove', e => {
           const d = data[Number(z.dataset.idx)];
-          showTooltip(e, `<strong>${formatDisplayDate(d.date)}</strong><br/>Dư nợ cuối ngày: ${fmtMin(Math.max(0, d.endBalance))}`);
+          showTooltip(e, currentLang === 'ja'
+            ? `<strong>${formatDisplayDate(d.date)}</strong><br/>期末負債: ${fmtMin(Math.max(0, d.endBalance))}`
+            : `<strong>${formatDisplayDate(d.date)}</strong><br/>Dư nợ cuối ngày: ${fmtMin(Math.max(0, d.endBalance))}`);
         });
         z.addEventListener('mouseleave', hideTooltip);
       });
@@ -5461,9 +5869,9 @@
     function renderTagDistribution() {
       const box = document.getElementById('tagDistributionBox');
       const map = {};
-      Object.values(state.days).forEach(d => (d.sessions || []).forEach(s => { const k = s.tag || 'Khác'; map[k] = (map[k] || 0) + (Number(s.durationMin) || 0); }));
+      Object.values(state.days).forEach(d => (d.sessions || []).forEach(s => { const k = s.tag || (currentLang === 'ja' ? 'その他' : 'Khác'); map[k] = (map[k] || 0) + (Number(s.durationMin) || 0); }));
       const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
-      if (!entries.length) { box.innerHTML = '<div class="empty-state">Chưa có phiên học nào để thống kê theo thẻ.</div>'; return; }
+      if (!entries.length) { box.innerHTML = `<div class="empty-state">${currentLang === 'ja' ? '集計できる学習セッションがまだありません。' : 'Chưa có phiên học nào để thống kê theo thẻ.'}</div>`; return; }
       const total = entries.reduce((s, x) => s + x[1], 0);
       box.innerHTML = entries.map(([tag, min]) => `<div class="tag-bar-row"><div style="font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escHtml(tag)}</div><div class="tag-bar-track"><div class="tag-bar-fill" style="width:${(min / total) * 100}%"></div></div><div class="num text-muted" style="text-align:right;">${fmtMin(min)} (${Math.round((min / total) * 100)}%)</div></div>`).join('');
     }
@@ -5496,9 +5904,9 @@
       const sel = document.getElementById('customTargetSlot');
       if (!sel) return;
       const cur = sel.value || 'new';
-      let html = `<option value="new">Thêm thành thẻ mới ở đầu bộ sưu tập</option>`;
+      let html = `<option value="new">${currentLang === 'ja' ? 'コレクション先頭に新規カードとして追加' : 'Thêm thành thẻ mới ở đầu bộ sưu tập'}</option>`;
       BUILTIN_CARDS.forEach((c, idx) => {
-        html += `<option value="${c.id}">Ghi đè vào Khung #${String(idx + 1).padStart(2, '0')} (${escHtml(c.label)})</option>`;
+        html += `<option value="${c.id}">${currentLang === 'ja' ? `枠 #${String(idx + 1).padStart(2, '0')} を上書き (${escHtml(c.label)})` : `Ghi đè vào Khung #${String(idx + 1).padStart(2, '0')} (${escHtml(c.label)})`}</option>`;
       });
       sel.innerHTML = html;
       sel.value = [...sel.options].some(o => o.value === cur) ? cur : 'new';
@@ -5537,11 +5945,11 @@
             </div>
             <div class="photocard-tools">
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-xs" data-replace-id="${escHtml(card.id)}" title="Chọn ảnh từ máy để thay thế (lưu offline)">Thay ảnh</button>
-                <button type="button" class="btn btn-xs" data-frame-id="${escHtml(card.id)}" title="Căn chỉnh vị trí X/Y, zoom và lời chúc">Chỉnh khung</button>
-                <button type="button" class="btn btn-xs btn-pink-soft" data-heart-card="${escHtml(card.id)}" title="Gửi tim">💖</button>
+                <button type="button" class="btn btn-xs" data-replace-id="${escHtml(card.id)}" title="${currentLang === 'ja' ? '端末から写真を選んで変更（オフライン保存）' : 'Chọn ảnh từ máy để thay thế (lưu offline)'}">${currentLang === 'ja' ? '写真変更' : 'Thay ảnh'}</button>
+                <button type="button" class="btn btn-xs" data-frame-id="${escHtml(card.id)}" title="${currentLang === 'ja' ? '位置X/Y・ズーム・応援文を調整' : 'Căn chỉnh vị trí X/Y, zoom và lời chúc'}">${currentLang === 'ja' ? '枠調整' : 'Chỉnh khung'}</button>
+                <button type="button" class="btn btn-xs btn-pink-soft" data-heart-card="${escHtml(card.id)}" title="${currentLang === 'ja' ? 'ハートを送る' : 'Gửi tim'}">💖</button>
               </div>
-              ${card.isCustom ? `<button type="button" class="btn btn-xs btn-danger-soft" data-del-card="${escHtml(card.id)}">Xóa</button>` : ''}
+              ${card.isCustom ? `<button type="button" class="btn btn-xs btn-danger-soft" data-del-card="${escHtml(card.id)}">${t('btn_delete')}</button>` : ''}
             </div>
           </div>
         </div>`;
@@ -5592,14 +6000,14 @@
         btn.addEventListener('click', e => {
           e.stopPropagation();
           const id = btn.dataset.delCard;
-          openConfirm('Xóa thẻ ảnh', 'Bạn muốn xóa thẻ ảnh tự tạo này khỏi bộ sưu tập?', async () => {
+          openConfirm(currentLang === 'ja' ? 'カードを削除' : 'Xóa thẻ ảnh', currentLang === 'ja' ? 'この自作カードをコレクションから削除しますか？' : 'Bạn muốn xóa thẻ ảnh tự tạo này khỏi bộ sưu tập?', async () => {
             customCards = customCards.filter(x => x.id !== id);
             saveCustomCards(customCards);
             delete idbImageMap[id];
             await idbDeleteImage(id);
             renderCheerGallery();
             renderCheerWidget();
-            showToast('Đã xóa thẻ ảnh', 'warning');
+            showToast(currentLang === 'ja' ? 'カードを削除しました' : 'Đã xóa thẻ ảnh', 'warning');
           });
         });
       });
@@ -5615,9 +6023,9 @@
         idbImageMap[cardId] = compressed;
         renderCheerGallery();
         renderCheerWidget();
-        showToast('Đã lưu ảnh vào khung (lưu offline bền vững trên máy)!');
+        showToast(currentLang === 'ja' ? '枠に画像を保存しました（端末にオフライン保存）！' : 'Đã lưu ảnh vào khung (lưu offline bền vững trên máy)!');
       } catch (err) {
-        showToast('Không thể đọc hoặc lưu ảnh này', 'danger');
+        showToast(currentLang === 'ja' ? 'この画像を読み込み・保存できませんでした' : 'Không thể đọc hoặc lưu ảnh này', 'danger');
       }
     }
 
@@ -5648,7 +6056,7 @@
         loaded++;
       }
       e.target.value = '';
-      showToast(`Đã nạp nhanh ${loaded} ảnh Yeosang vào bộ sưu tập!`, 'pink');
+      showToast(currentLang === 'ja' ? `ヨサンの画像を ${loaded} 枚読み込みました！` : `Đã nạp nhanh ${loaded} ảnh Yeosang vào bộ sưu tập!`, 'pink');
     });
 
     // Frame Editor Modal
@@ -5672,7 +6080,7 @@
       if (!base) return;
       const eff = getEffectiveCard(base);
       editingFrameCardId = cardId;
-      document.getElementById('frameEditorTitle').textContent = `Chỉnh khung: ${eff.title}`;
+      document.getElementById('frameEditorTitle').textContent = currentLang === 'ja' ? `枠調整: ${eff.title}` : `Chỉnh khung: ${eff.title}`;
       document.getElementById('framePreviewImg').src = eff.resolvedSrc || '';
       document.getElementById('framePosX').value = eff.posX;
       document.getElementById('framePosY').value = eff.posY;
@@ -5718,7 +6126,7 @@
       editingFrameCardId = null;
       renderCheerGallery();
       renderCheerWidget();
-      showToast('Đã lưu căn chỉnh khung ảnh!');
+      showToast(currentLang === 'ja' ? '画像フレームの調整を保存しました！' : 'Đã lưu căn chỉnh khung ảnh!');
     });
 
     function openLightbox(card) {
@@ -5728,7 +6136,7 @@
       if (card.resolvedSrc) {
         art.innerHTML = `<img src="${escHtml(card.resolvedSrc)}" alt="${escHtml(card.title)}" style="width:100%; height:auto; display:block;" />`;
       } else {
-        art.innerHTML = `<div style="padding:48px 20px; background:linear-gradient(135deg,#FCE7F3,#EDE9FE); color:#831843; font-weight:700;">Chưa nạp ảnh cho khung này</div>`;
+        art.innerHTML = `<div style="padding:48px 20px; background:linear-gradient(135deg,#FCE7F3,#EDE9FE); color:#831843; font-weight:700;">${currentLang === 'ja' ? 'この枠にはまだ画像がありません' : 'Chưa nạp ảnh cho khung này'}</div>`;
       }
       document.getElementById('lightboxJp').textContent = card.jp;
       const lbKana = document.getElementById('lightboxKana');
@@ -5747,7 +6155,7 @@
     });
     document.getElementById('lightboxDownloadBtn').addEventListener('click', () => {
       if (!activeLightboxCard) return;
-      if (!activeLightboxCard.resolvedSrc) { showToast('Khung này chưa có ảnh để tải', 'warning'); return; }
+      if (!activeLightboxCard.resolvedSrc) { showToast(currentLang === 'ja' ? 'この枠には保存できる画像がありません' : 'Khung này chưa có ảnh để tải', 'warning'); return; }
       const img = new Image();
       img.onload = () => {
         const c = document.createElement('canvas');
@@ -5780,7 +6188,7 @@
         a.download = `${activeLightboxCard.id || 'yeosang-card'}.png`;
         a.click();
       };
-      img.onerror = () => showToast('Trình duyệt chặn xuất PNG trực tiếp từ đường dẫn file cục bộ (mở qua Live Server hoặc ảnh vừa tải lên)', 'warning');
+      img.onerror = () => showToast(currentLang === 'ja' ? 'ローカルファイルからのPNG出力がブラウザに制限されています（Live Server経由かアップロード画像をお試しください）' : 'Trình duyệt chặn xuất PNG trực tiếp từ đường dẫn file cục bộ (mở qua Live Server hoặc ảnh vừa tải lên)', 'warning');
       img.src = activeLightboxCard.resolvedSrc;
     });
 
@@ -5833,9 +6241,9 @@
         ctx.fillStyle = pal.bg1; ctx.fillRect(px, py, pw, ph);
         ctx.fillStyle = pal.text; ctx.textAlign = 'center';
         ctx.font = 'bold 18px "Be Vietnam Pro",sans-serif';
-        ctx.fillText('Chọn ảnh Yeosang từ máy', W / 2, py + ph / 2 - 10);
+        ctx.fillText(currentLang === 'ja' ? 'ヨサンの写真を選択' : 'Chọn ảnh Yeosang từ máy', W / 2, py + ph / 2 - 10);
         ctx.font = '14px "Be Vietnam Pro",sans-serif';
-        ctx.fillText('(Bấm "Chọn tệp" ở bước 1)', W / 2, py + ph / 2 + 18);
+        ctx.fillText(currentLang === 'ja' ? '（ステップ1でファイルを選択）' : '(Bấm "Chọn tệp" ở bước 1)', W / 2, py + ph / 2 + 18);
       }
       ctx.restore();
       ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
@@ -5854,7 +6262,7 @@
         ctx.fillText(`【${kanaText}】`, W / 2, 509);
       }
       ctx.fillStyle = '#9D4E73'; ctx.font = '600 11px "Be Vietnam Pro",sans-serif';
-      ctx.fillText('Cùng học chăm mỗi ngày nhé • 🌸', W / 2, 525);
+      ctx.fillText(currentLang === 'ja' ? '毎日いっしょに頑張ろうね • 🌸' : 'Cùng học chăm mỗi ngày nhé • 🌸', W / 2, 525);
     }
 
     document.getElementById('customPhotoInput').addEventListener('change', (e) => {
@@ -5880,7 +6288,7 @@
     });
 
     document.getElementById('saveCustomCardBtn').addEventListener('click', async () => {
-      if (!uploadedCustomImg) { showToast('Hãy chọn một ảnh từ máy ở bước 1 trước nhé!', 'warning'); return; }
+      if (!uploadedCustomImg) { showToast(currentLang === 'ja' ? '先にステップ1で端末から写真を選んでください！' : 'Hãy chọn một ảnh từ máy ở bước 1 trước nhé!', 'warning'); return; }
       const jpText = document.getElementById('customJpText').value.trim() || '頑張ってね！';
       const kanaText = document.getElementById('customKanaText').value.trim() || getJpReading(jpText);
       const targetSlot = document.getElementById('customTargetSlot').value || 'new';
@@ -5898,7 +6306,7 @@
             scale: 1.0,
             jp: jpText,
             kana: kanaText,
-            vi: 'Thẻ ảnh bạn tự tạo',
+            vi: currentLang === 'ja' ? 'マイ作成フォトカード' : 'Thẻ ảnh bạn tự tạo',
             frameColor,
             sticker
           };
@@ -5906,9 +6314,9 @@
           renderCheerGallery();
           renderCheerWidget();
           spawnBurst(document.getElementById('saveCustomCardBtn'), ['🌸', '💖', '✨'], 10);
-          showToast('Đã lưu ảnh sạch vừa khung vào ô đã chọn!');
+          showToast(currentLang === 'ja' ? 'クリーン画像を選択スロットに保存しました！' : 'Đã lưu ảnh sạch vừa khung vào ô đã chọn!');
         } catch (err) {
-          showToast('Không thể lưu ảnh vào IndexedDB', 'danger');
+          showToast(currentLang === 'ja' ? 'IndexedDB に画像を保存できませんでした' : 'Không thể lưu ảnh vào IndexedDB', 'danger');
         }
         return;
       }
@@ -5920,11 +6328,11 @@
         customCards.unshift({
           id: newId,
           isCustom: true,
-          title: 'Yeosang • Thẻ tự tạo',
-          label: 'Ảnh tự tạo',
+          title: currentLang === 'ja' ? 'Yeosang • 自作カード' : 'Yeosang • Thẻ tự tạo',
+          label: currentLang === 'ja' ? '自作画像' : 'Ảnh tự tạo',
           jp: jpText,
           kana: kanaText,
-          vi: 'Thẻ ảnh bạn tự tạo',
+          vi: currentLang === 'ja' ? 'マイ作成フォトカード' : 'Thẻ ảnh bạn tự tạo',
           romaji: '',
           posX: 50,
           posY: 25,
@@ -5934,13 +6342,13 @@
         });
         saveCustomCards(customCards);
       } catch (err) {
-        showToast('Không thể lưu ảnh vào bộ nhớ trình duyệt', 'danger');
+        showToast(currentLang === 'ja' ? 'ブラウザメモリに画像を保存できませんでした' : 'Không thể lưu ảnh vào bộ nhớ trình duyệt', 'danger');
         return;
       }
       renderCheerGallery();
       renderCheerWidget();
       spawnBurst(document.getElementById('saveCustomCardBtn'), ['🌸', '💖', '✨'], 10);
-      showToast('Đã lưu thẻ ảnh Yeosang sạch đẹp vào bộ sưu tập!');
+      showToast(currentLang === 'ja' ? 'ヨサンのフォトカードをコレクションに保存しました！' : 'Đã lưu thẻ ảnh Yeosang sạch đẹp vào bộ sưu tập!');
     });
 
     document.getElementById('downloadCustomCardBtn').addEventListener('click', () => {
@@ -5950,7 +6358,7 @@
       a.href = canvas.toDataURL('image/png');
       a.download = `yeosang-photocard-${Date.now()}.png`;
       a.click();
-      showToast('Đã tải ảnh thẻ Yeosang (PNG)!');
+      showToast(currentLang === 'ja' ? 'ヨサンのフォトカード (PNG) を保存しました！' : 'Đã tải ảnh thẻ Yeosang (PNG)!');
     });
 
     /* =====================================================================
@@ -5993,14 +6401,14 @@
         cuteEffects: document.getElementById('setCuteEffects').checked
       };
       saveState(); renderAll(); renderAmbientEffects();
-      showToast('Đã lưu cấu hình và tính lại toàn bộ sổ nợ!');
+      showToast(currentLang === 'ja' ? '設定を保存し、帳簿を再計算しました！' : 'Đã lưu cấu hình và tính lại toàn bộ sổ nợ!');
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `hoc-tieng-nhat-cung-ngoc-anhhh-${getLocalDateStr()}.json`; a.click(); URL.revokeObjectURL(a.href);
-      showToast('Đã tải file sao lưu JSON');
+      showToast(currentLang === 'ja' ? 'JSONバックアップを保存しました' : 'Đã tải file sao lưu JSON');
     });
     document.getElementById('importJsonBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
     document.getElementById('importFileInput').addEventListener('change', (e) => {
@@ -6021,32 +6429,35 @@
             customVocab: toSafeArray(parsed.customVocab)
           };
           saveState(); renderAll(); renderVocabPanel(); renderAmbientEffects();
-          showToast('Khôi phục dữ liệu thành công!');
-        } catch (err) { showToast('File JSON không hợp lệ', 'danger'); }
+          showToast(currentLang === 'ja' ? 'データを復元しました！' : 'Khôi phục dữ liệu thành công!');
+        } catch (err) { showToast(currentLang === 'ja' ? '無効なJSONファイルです' : 'File JSON không hợp lệ', 'danger'); }
         e.target.value = '';
       };
       reader.readAsText(file);
     });
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const headers = ['Ngay', 'ChiTieu(phut)', 'NoCu(phut)', 'NoCongThem(phut)', 'TruNo(phut)', 'MienLai', 'LaiNgay(phut)', 'TongCan(phut)', 'DaHoc(phut)', 'NoHoacDuCuoiNgay(phut)', 'GhiChu'];
+      const isJaCsv = currentLang === 'ja';
+      const headers = isJaCsv
+        ? ['日付', '目標(分)', '繰越負債(分)', '追加負債(分)', '減免(分)', '利子免除', '日利(分)', '総必要(分)', '実学習(分)', '期末残高(分)', 'メモ']
+        : ['Ngay', 'ChiTieu(phut)', 'NoCu(phut)', 'NoCongThem(phut)', 'TruNo(phut)', 'MienLai', 'LaiNgay(phut)', 'TongCan(phut)', 'DaHoc(phut)', 'NoHoacDuCuoiNgay(phut)', 'GhiChu'];
       const rows = ledger.map(r => {
         const notes = [
-          r.waiveInterest ? `MienLai: ${r.waiveReason}` : '',
-          ...r.manualDebtLogs.map(x => `CongNo +${x.minutes}p: ${x.reason}`),
-          ...r.debtReduceLogs.map(x => `TruNo -${x.minutes}p: ${x.reason}`),
-          ...r.sessions.map(s => `[${s.tag}] ${s.durationMin}p: ${s.note}`)
+          r.waiveInterest ? `${isJaCsv ? '利子免除' : 'MienLai'}: ${r.waiveReason}` : '',
+          ...r.manualDebtLogs.map(x => `${isJaCsv ? '負債追加' : 'CongNo'} +${x.minutes}${isJaCsv ? '分' : 'p'}: ${x.reason}`),
+          ...r.debtReduceLogs.map(x => `${isJaCsv ? '負債減免' : 'TruNo'} -${x.minutes}${isJaCsv ? '分' : 'p'}: ${x.reason}`),
+          ...r.sessions.map(s => `[${s.tag}] ${s.durationMin}${isJaCsv ? '分' : 'p'}: ${s.note}`)
         ].filter(Boolean).join(' | ');
-        return [r.date, r.dailyTarget, r.carryInDebt, r.manualDebtToday, r.effectiveDebtReduced, r.waiveInterest ? 'Co' : 'Khong', r.interestToday, r.totalRequired, r.studiedMin, r.endBalance, `"${notes.replace(/"/g, '""')}"`].join(',');
+        return [r.date, r.dailyTarget, r.carryInDebt, r.manualDebtToday, r.effectiveDebtReduced, r.waiveInterest ? (isJaCsv ? 'あり' : 'Co') : (isJaCsv ? 'なし' : 'Khong'), r.interestToday, r.totalRequired, r.studiedMin, r.endBalance, `"${notes.replace(/"/g, '""')}"`].join(',');
       });
       const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `hoc-tieng-nhat-cung-ngoc-anhhh-${getLocalDateStr()}.csv`; a.click(); URL.revokeObjectURL(a.href);
-      showToast('Đã xuất file CSV (hỗ trợ tiếng Việt trên Excel)');
+      showToast(isJaCsv ? 'CSVファイル（Excel対応・UTF-8）を出力しました' : 'Đã xuất file CSV (hỗ trợ tiếng Việt trên Excel)');
     });
     document.getElementById('resetAllBtn').addEventListener('click', () => {
-      openConfirm('Xóa toàn bộ dữ liệu', 'Hành động này sẽ xóa toàn bộ lịch sử phiên học, điều chỉnh nợ và ghi chú để bắt đầu lại từ hôm nay. Bạn chắc chắn muốn tiếp tục?', () => {
+      openConfirm(currentLang === 'ja' ? 'すべてのデータを削除' : 'Xóa toàn bộ dữ liệu', currentLang === 'ja' ? '学習履歴・負債調整・メモがすべて削除され、今日からリセットされます。続行しますか？' : 'Hành động này sẽ xóa toàn bộ lịch sử phiên học, điều chỉnh nợ và ghi chú để bắt đầu lại từ hôm nay. Bạn chắc chắn muốn tiếp tục?', () => {
         state = defaultState(); lastTodayPct = null; saveState(); renderAll(); renderVocabPanel(); renderAmbientEffects();
-        showToast('Đã đặt lại dữ liệu về mặc định', 'warning');
+        showToast(currentLang === 'ja' ? 'データを初期状態にリセットしました' : 'Đã đặt lại dữ liệu về mặc định', 'warning');
       });
     });
 
