@@ -1519,6 +1519,230 @@
     }
 
     /* =====================================================================
+       TODAY LIVE CLOCK, DAILY REWARD BADGE, TARGET HISTORY & CELEBRATION
+       ===================================================================== */
+    .today-clock-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .today-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+    .today-clock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: liveDotBlink 1s ease-in-out infinite;
+    }
+    .today-countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .today-countdown-pill.is-urgent {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--danger-soft);
+      color: var(--danger);
+      animation: urgentPulse 1.4s ease-in-out infinite;
+    }
+    .today-countdown-pill.is-done {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    @keyframes urgentPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .today-reward-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      border: 1px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .today-reward-pill.is-earned {
+      border-style: solid;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .target-history-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .target-history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .target-history-chip.is-current {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Full-screen Daily Goal Celebration Overlay */
+    .goal-cel-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at center, rgba(236, 72, 153, 0.32), rgba(15, 23, 42, 0.72));
+      backdrop-filter: blur(5px);
+    }
+    .goal-cel-backdrop.open { display: flex; animation: fadeIn 0.22s ease; }
+    .goal-cel-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 2.5px solid var(--primary);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(236, 72, 153, 0.35), var(--shadow-lg);
+      animation: goalCardPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+    @keyframes goalCardPop {
+      0% { transform: scale(0.55) translateY(30px); opacity: 0; }
+      70% { transform: scale(1.04) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .goal-cel-trophy {
+      font-size: 36px;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: goalFloatCrown 1.6s ease-in-out infinite;
+    }
+    @keyframes goalFloatCrown {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .goal-cel-avatar {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 0 6px var(--primary-soft);
+      background: linear-gradient(135deg, #FCE7F3, #EDE9FE);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .goal-cel-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .goal-cel-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+    .goal-cel-heart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      margin: 4px 0 12px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #EC4899 0%, #F43F5E 100%);
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.38);
+      animation: goalPulseHeart 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes goalPulseHeart {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+    .goal-cel-jp {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-family: 'M PLUS Rounded 1c', 'Be Vietnam Pro', sans-serif;
+      line-height: 1.4;
+    }
+    .goal-cel-kana {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+    .goal-cel-vi {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .goal-cel-meta {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .goal-cel-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .fx-over-modal { z-index: 280 !important; }
+
+    /* =====================================================================
        RESPONSIVE
        ===================================================================== */
     @media (max-width: 1120px) {
@@ -1743,6 +1967,20 @@
         <div>
           <h1 style="font-size:20px; font-weight:800; margin:0; letter-spacing:-0.02em;" id="todayHeading">Hôm nay</h1>
           <p style="font-size:13px; color:var(--text-muted); margin:2px 0 0;" id="todaySubHeading"></p>
+          <div class="today-clock-strip" id="todayLiveClockBar" aria-live="off">
+            <span class="today-clock-pill" id="todayNowClockPill" title="Giờ hiện tại">
+              <span class="today-clock-dot" aria-hidden="true"></span>
+              <span>🕒</span>
+              <span id="todayNowClockText">--:--:--</span>
+            </span>
+            <span class="today-countdown-pill" id="todayDayCountdownPill" title="Thời gian còn lại của ngày hôm nay">
+              <span>⏳</span>
+              <span id="todayDayCountdownText">Còn --:--:-- hết ngày</span>
+            </span>
+            <span class="today-reward-pill" id="dailyRewardStatusBadge" title="Hoàn thành chỉ tiêu học mỗi ngày để nhận thưởng 20 tim">
+              🎁 Đạt chỉ tiêu: +20 tim
+            </span>
+          </div>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="toggleWaiveTodayBtn">Miễn lãi hôm nay</button>
@@ -2397,13 +2635,32 @@
             </label>
           </div>
         </div>
+
+        <div class="settings-row">
+          <div class="settings-info">
+            <div class="settings-title" data-i18n="set_voice_title">Giọng đọc cổ vũ &amp; chúc mừng (Nam trầm)</div>
+            <div class="settings-desc" data-i18n="set_voice_desc">Tự động ưu tiên giọng nam trầm tiếng Nhật (Keita, Ichiro, Otoya...). Nếu máy không có giọng nam riêng, độ cao sẽ tự động hạ trầm.</div>
+          </div>
+          <div class="settings-control" style="flex-direction:column; align-items:flex-end; gap:8px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              <select id="setVoiceSelect" class="select" style="width:230px; max-width:100%; padding:6px 10px; font-size:12.5px;"></select>
+              <button type="button" class="btn btn-xs btn-pink-soft" id="testVoiceBtn" data-i18n="voice_test_btn">🔊 Nghe thử</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; font-size:12px; color:var(--text-muted);">
+              <span data-i18n="voice_pitch_lbl">Độ trầm:</span>
+              <input type="range" id="setVoicePitch" min="0.40" max="1.10" step="0.02" style="width:120px; accent-color:var(--primary);" />
+              <span id="setVoicePitchVal" class="num fw-bold" style="min-width:86px; text-align:right;">Tự động</span>
+              <button type="button" class="btn btn-xs" id="resetVoicePitchBtn" title="Đặt lại độ trầm tự động" aria-label="Đặt lại độ trầm tự động">↺</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
           <div>
             <h2 class="card-title" data-i18n="set_formula_title">Cấu hình công thức cộng dồn &amp; lãi</h2>
-            <p class="card-subtitle" data-i18n="set_formula_sub">Mọi thay đổi sẽ tự động tính lại toàn bộ sổ nợ từ ngày bắt đầu</p>
+            <p class="card-subtitle" data-i18n="set_formula_sub">Công thức lãi tự động tính lại; riêng Chỉ tiêu ngày khi sửa chỉ áp dụng từ hôm nay trở đi</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="saveSettingsBtn" data-i18n="set_save_btn">Lưu cấu hình</button>
         </div>
@@ -2421,7 +2678,8 @@
         <div class="settings-row">
           <div class="settings-info">
             <div class="settings-title" data-i18n="set_target_title">Chỉ tiêu học mỗi ngày</div>
-            <div class="settings-desc" data-i18n="set_target_desc">Mặc định là 2 giờ 00 phút (120 phút).</div>
+            <div class="settings-desc" data-i18n="set_target_desc">Mặc định 2g 00p (120p). Khi thay đổi, chỉ áp dụng cho ngày hôm nay và các ngày sau đó (giữ nguyên quá khứ).</div>
+            <div id="targetHistoryList" class="target-history-box"></div>
           </div>
           <div class="settings-control">
             <input type="number" id="setTargetHours" class="input" min="0" max="16" style="width:72px;" /> <span data-i18n="unit_hour">giờ</span>
@@ -2706,6 +2964,24 @@
     </div>
   </div>
 
+  <!-- DAILY GOAL +20 HEARTS CELEBRATION OVERLAY -->
+  <div class="goal-cel-backdrop" id="goalCelebrationOverlay" role="dialog" aria-modal="true" aria-labelledby="goalCelTitle">
+    <div class="goal-cel-card">
+      <div class="goal-cel-trophy" aria-hidden="true">🏆✨🎉</div>
+      <div class="goal-cel-avatar" id="goalCelAvatar"></div>
+      <h2 class="goal-cel-title" id="goalCelTitle" data-i18n="cel_title">Chúc mừng hoàn thành chỉ tiêu!</h2>
+      <div class="goal-cel-heart-pill">+20 💖</div>
+      <div class="goal-cel-jp" id="goalCelJp"></div>
+      <div class="goal-cel-kana" id="goalCelKana"></div>
+      <div class="goal-cel-vi" id="goalCelVi"></div>
+      <div class="goal-cel-meta" id="goalCelMeta"></div>
+      <div class="goal-cel-actions">
+        <button type="button" class="btn btn-pink-soft btn-sm" id="goalCelReplayBtn" data-i18n="cel_btn_replay">🔊 Nghe lại lời chúc</button>
+        <button type="button" class="btn btn-primary btn-sm" id="goalCelCloseBtn" data-i18n="cel_btn_ok">Tuyệt vời! 💖</button>
+      </div>
+    </div>
+  </div>
+
   <div class="chart-tooltip" id="chartTooltip"></div>
   <div class="toast-container" id="toastContainer"></div>
 
@@ -2979,12 +3255,12 @@
         set_fx_title: 'Hiệu ứng dễ thương (hoa rơi, tim bay, pháo giấy KPI)',
         set_fx_desc: 'Hiển thị cánh hoa/lấp lánh rơi nhẹ ở nền và hiệu ứng chúc mừng khi đạt 100% KPI.',
         set_formula_title: 'Cấu hình công thức cộng dồn & lãi',
-        set_formula_sub: 'Mọi thay đổi sẽ tự động tính lại toàn bộ sổ nợ từ ngày bắt đầu',
+        set_formula_sub: 'Công thức lãi tự động tính lại; riêng Chỉ tiêu ngày khi sửa chỉ áp dụng từ hôm nay trở đi',
         set_save_btn: 'Lưu cấu hình',
         set_start_title: 'Ngày bắt đầu tính KPI',
         set_start_desc: 'Hệ thống duyệt tuần tự từ ngày này đến hôm nay để cộng dồn nợ & lãi.',
         set_target_title: 'Chỉ tiêu học mỗi ngày',
-        set_target_desc: 'Mặc định là 2 giờ 00 phút (120 phút).',
+        set_target_desc: 'Mặc định 2g 00p (120p). Khi thay đổi, chỉ áp dụng cho ngày hôm nay và các ngày sau đó (giữ nguyên quá khứ).',
         unit_hour: 'giờ',
         unit_minute: 'phút',
         set_rate_title: 'Lãi suất ngày (%)',
@@ -3041,7 +3317,14 @@
         confirm_title: 'Xác nhận',
         btn_confirm: 'Xác nhận',
         btn_edit: 'Sửa',
-        btn_delete: 'Xóa'
+        btn_delete: 'Xóa',
+        set_voice_title: 'Giọng đọc cổ vũ & chúc mừng (Nam trầm)',
+        set_voice_desc: 'Tự động ưu tiên giọng nam trầm tiếng Nhật (Keita, Ichiro, Otoya...). Nếu máy không có giọng nam riêng, độ cao sẽ tự động hạ trầm.',
+        voice_test_btn: '🔊 Nghe thử',
+        voice_pitch_lbl: 'Độ trầm:',
+        cel_title: 'Chúc mừng hoàn thành chỉ tiêu!',
+        cel_btn_replay: '🔊 Nghe lại lời chúc',
+        cel_btn_ok: 'Tuyệt vời! 💖'
       },
       ja: {
         brand_title: 'Ngọc Anhhhと日本語を学ぼう',
@@ -3239,12 +3522,12 @@
         set_fx_title: '可愛い演出（花びら・ハート・KPI紙吹雪）',
         set_fx_desc: '背景の花びら/キラキラや、KPI 100%達成時のお祝い演出を表示します。',
         set_formula_title: '繰越・利子計算ルールの設定',
-        set_formula_sub: '変更は開始日から今日までの帳簿全体に自動再計算されます',
+        set_formula_sub: '利子ルールは全体再計算されます。1日の目標変更は今日以降にのみ適用されます',
         set_save_btn: '設定を保存',
         set_start_title: 'KPI開始日',
         set_start_desc: 'この日から今日まで順番に負債・利子を累計します。',
         set_target_title: '1日の学習目標',
-        set_target_desc: 'デフォルトは 2時間00分（120分）です。',
+        set_target_desc: 'デフォルトは2時間00分（120分）。変更すると今日以降にのみ適用され、過去の日には影響しません。',
         unit_hour: '時間',
         unit_minute: '分',
         set_rate_title: '日利（%）',
@@ -3301,7 +3584,14 @@
         confirm_title: '確認',
         btn_confirm: '実行する',
         btn_edit: '編集',
-        btn_delete: '削除'
+        btn_delete: '削除',
+        set_voice_title: '応援・お祝いボイス（低音男性ボイス）',
+        set_voice_desc: '日本語の低音男性ボイス（Keita・Ichiro・Otoyaなど）を自動選択します。端末に男性ボイスが無い場合はピッチを下げて再生します。',
+        voice_test_btn: '🔊 試聴',
+        voice_pitch_lbl: '低さ:',
+        cel_title: '今日の目標達成おめでとう！',
+        cel_btn_replay: '🔊 もう一度聴く',
+        cel_btn_ok: 'やったー！ 💖'
       }
     };
 
@@ -3386,7 +3676,51 @@
         renderVocabPanel();
         renderCheerGallery();
         renderCustomCardCanvas();
+        updateTodayLiveClock();
+        renderTodayRewardStatus();
+        populateVoiceSelectUI();
       }
+    }
+
+    const DAILY_GOAL_BONUS_HEARTS = 20;
+
+    function normalizeTargetHistory(raw) {
+      const out = {};
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        Object.keys(raw).forEach(k => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+            const v = Number(raw[k]);
+            if (Number.isFinite(v) && v >= 0) out[k] = Math.round(v);
+          }
+        });
+      }
+      return out;
+    }
+
+    function normalizeRewardedDates(raw) {
+      const out = {};
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        Object.keys(raw).forEach(k => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && raw[k]) out[k] = true;
+        });
+      }
+      return out;
+    }
+
+    function getDailyTargetForDate(dateStr) {
+      const hist = state.settings && state.settings.dailyTargetHistory;
+      const fallback = Math.max(0, Number(state.settings && state.settings.dailyTargetMin) || 0);
+      if (!hist || typeof hist !== 'object') return fallback;
+      const keys = Object.keys(hist).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+      if (!keys.length) return fallback;
+      let effective = null;
+      for (let i = 0; i < keys.length; i++) {
+        if (keys[i] <= dateStr) effective = Number(hist[keys[i]]);
+        else break;
+      }
+      // Nếu dateStr sớm hơn mọi mốc lịch sử (do lùi ngày bắt đầu), giữ mốc sớm nhất thay vì lấy chỉ tiêu mới
+      if (effective === null) effective = Number(hist[keys[0]]);
+      return Number.isFinite(effective) && effective >= 0 ? effective : fallback;
     }
 
     function defaultState() {
@@ -3395,6 +3729,7 @@
         settings: {
           startDate: today,
           dailyTargetMin: 120,
+          dailyTargetHistory: { [today]: 120 },
           dailyRatePct: 10,
           interestMode: 'compound',
           freezeInterestOnRestDay: true,
@@ -3403,6 +3738,7 @@
         },
         days: {},
         cheerHearts: 0,
+        dailyRewardedDates: {},
         vocabLearned: {},
         customVocab: []
       };
@@ -3427,12 +3763,15 @@
         const parsed = JSON.parse(raw);
         const days = {};
         Object.keys(parsed.days || {}).forEach(k => { days[k] = normalizeDay(parsed.days[k]); });
+        const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
+        mergedSettings.dailyTargetHistory = normalizeTargetHistory(parsed.settings && parsed.settings.dailyTargetHistory);
         return {
           ...defaultState(),
           ...parsed,
-          settings: { ...defaultState().settings, ...(parsed.settings || {}) },
+          settings: mergedSettings,
           days,
           cheerHearts: Number(parsed.cheerHearts) || 0,
+          dailyRewardedDates: normalizeRewardedDates(parsed.dailyRewardedDates),
           vocabLearned: (parsed.vocabLearned && typeof parsed.vocabLearned === 'object') ? parsed.vocabLearned : {},
           customVocab: toSafeArray(parsed.customVocab)
         };
@@ -3526,11 +3865,14 @@
       });
 
       isApplyingRemote = true;
+      const mergedSettings = { ...base.settings, ...(remote.settings || {}) };
+      mergedSettings.dailyTargetHistory = normalizeTargetHistory(remote.settings && remote.settings.dailyTargetHistory);
       state = {
         ...base,
-        settings: { ...base.settings, ...(remote.settings || {}) },
+        settings: mergedSettings,
         days,
         cheerHearts: Number(remote.cheerHearts) || 0,
+        dailyRewardedDates: normalizeRewardedDates(remote.dailyRewardedDates),
         vocabLearned: (remote.vocabLearned && typeof remote.vocabLearned === 'object') ? remote.vocabLearned : {},
         customVocab: toSafeArray(remote.customVocab)
       };
@@ -3578,7 +3920,6 @@
       if (start > todayStr) start = todayStr;
 
       const rate = Math.max(0, Math.min(100, Number(s.dailyRatePct) || 0)) / 100;
-      const baseTarget = Math.max(0, Number(s.dailyTargetMin) || 0);
 
       ledger = [];
       ledgerMap = {};
@@ -3596,6 +3937,7 @@
         const studiedMin = dayObj.sessions.reduce((sum, x) => sum + (Number(x.durationMin) || 0), 0);
         const manualDebtToday = dayObj.manualDebtLogs.reduce((sum, x) => sum + (Number(x.minutes) || 0), 0);
         const debtReducedToday = dayObj.debtReduceLogs.reduce((sum, x) => sum + (Number(x.minutes) || 0), 0);
+        const baseTarget = getDailyTargetForDate(cursor);
         const dailyTarget = isRest ? 0 : baseTarget;
         const interestFree = !!dayObj.waiveInterest || (isRest && s.freezeInterestOnRestDay);
         const interestFreeReason = dayObj.waiveInterest ? (dayObj.waiveReason || (currentLang === 'ja' ? '手動免除' : 'Miễn lãi thủ công')) : (isRest && s.freezeInterestOnRestDay ? (currentLang === 'ja' ? '休日' : 'Ngày nghỉ') : '');
@@ -4364,24 +4706,212 @@
       return cheerAudioCtx;
     }
 
+    const VOICE_PREFS_KEY = 'sonohoctap_voice_prefs_v1';
+    let voicePrefs = { voiceURI: '', pitch: null, rate: 0.88 };
+    try {
+      const rawVp = JSON.parse(localStorage.getItem(VOICE_PREFS_KEY) || 'null');
+      if (rawVp && typeof rawVp === 'object') {
+        voicePrefs = {
+          voiceURI: String(rawVp.voiceURI || ''),
+          pitch: (rawVp.pitch === null || rawVp.pitch === undefined || rawVp.pitch === '') ? null : Number(rawVp.pitch),
+          rate: Number.isFinite(Number(rawVp.rate)) ? Number(rawVp.rate) : 0.88
+        };
+      }
+    } catch (e) {}
+
+    let cheerSpeakStartTimer = null;
+    let celebrationAutoCloseTimer = null;
+    let activeGoalPhrase = null;
+
+    const GOAL_CHEER_PHRASES = [
+      {
+        jp: 'おめでとう！今日の学習目標を達成したね。よく頑張ったよ！ハートを20個プレゼントするね！',
+        kana: 'おめでとう！ きょうの がくしゅうもくひょうを たっせいしたね。 よく がんばったよ！ ハートを にじゅっこ プレゼントするね！',
+        vi: 'Chúc mừng nhé! Hôm nay cậu đã hoàn thành chỉ tiêu học rồi. Cố gắng tốt lắm! Tặng cậu 20 trái tim nha!'
+      },
+      {
+        jp: 'すごい！今日も目標クリアだね。本当によく頑張った！20ハート受け取ってね！',
+        kana: 'すごい！ きょうも もくひょう クリアだね。 ほんとうに よく がんばった！ にじゅう ハート うけとってね！',
+        vi: 'Giỏi quá đi! Hôm nay cũng hoàn thành chỉ tiêu rồi. Cậu đã rất nỗ lực! Nhận ngay 20 tim nhé!'
+      },
+      {
+        jp: 'お疲れ様！目標達成おめでとう。君のこと、本当に誇りに思うよ！ハート20個あげるね！',
+        kana: 'おつかれさま！ もくひょう たっせい おめでとう。 きみの こと、ほんとうに ほこりに おもうよ！ ハート にじゅっこ あげるね！',
+        vi: 'Cậu vất vả rồi! Chúc mừng đạt chỉ tiêu nhé. Tớ thật sự rất tự hào về cậu! Tặng cậu 20 tim này!'
+      }
+    ];
+
+    const JP_MALE_VOICE_RE = /\b(keita|ichiro|otoya|hattori|naoki|daichi|takumi|kenji|takeshi|ryo|hiro|kenta|sho|taro|male|man|boy|reed|rocko|eddy|grandpa)\b/i;
+    const JP_FEMALE_VOICE_RE = /\b(nanami|haruka|ayumi|kyoko|o-ren|sayaka|mayu|shiori|aoi|akane|female|woman|girl|google 日本語)\b/i;
+
+    function saveVoicePrefs() {
+      try { localStorage.setItem(VOICE_PREFS_KEY, JSON.stringify(voicePrefs)); } catch (e) {}
+    }
+
+    function getJapaneseVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      return (window.speechSynthesis.getVoices() || []).filter(v => /ja(-|_)/i.test(v.lang));
+    }
+
+    function selectDeepMaleJapaneseVoice() {
+      const jpVoices = getJapaneseVoices();
+      if (!jpVoices.length) return { voice: null, isNativeMale: false };
+
+      if (voicePrefs.voiceURI) {
+        const manual = jpVoices.find(v => v.voiceURI === voicePrefs.voiceURI || v.name === voicePrefs.voiceURI);
+        if (manual) {
+          const isMale = JP_MALE_VOICE_RE.test(manual.name) && !/female|woman|girl/i.test(manual.name);
+          return { voice: manual, isNativeMale: isMale };
+        }
+      }
+
+      const preferred = jpVoices.filter(v => /keita|ichiro|otoya|hattori|naoki|daichi|takumi/i.test(v.name));
+      const naturalMale = preferred.find(v => /natural|online|enhanced|premium/i.test(v.name));
+      if (naturalMale) return { voice: naturalMale, isNativeMale: true };
+      if (preferred.length) return { voice: preferred[0], isNativeMale: true };
+
+      const anyMale = jpVoices.find(v => JP_MALE_VOICE_RE.test(v.name) && !JP_FEMALE_VOICE_RE.test(v.name));
+      if (anyMale) return { voice: anyMale, isNativeMale: true };
+
+      const nonFemale = jpVoices.find(v => !JP_FEMALE_VOICE_RE.test(v.name));
+      if (nonFemale) return { voice: nonFemale, isNativeMale: false };
+
+      return { voice: jpVoices[0], isNativeMale: false };
+    }
+
+    function getEffectiveMalePitch(isNativeMale) {
+      if (typeof voicePrefs.pitch === 'number' && Number.isFinite(voicePrefs.pitch)) {
+        return Math.max(0.40, Math.min(1.10, voicePrefs.pitch));
+      }
+      // Giọng nam gốc (Keita, Ichiro, Otoya): hạ nhẹ 0.74 cho trầm ấm tự nhiên
+      // Fallback (Google 日本語...): hạ sâu 0.56 cho rõ chất nam trầm
+      return isNativeMale ? 0.74 : 0.56;
+    }
+
+    function formatPitchLabel(p) {
+      if (p <= 0.60) return `${p.toFixed(2)} (${currentLang === 'ja' ? '重低音' : 'Rất trầm'})`;
+      if (p <= 0.78) return `${p.toFixed(2)} (${currentLang === 'ja' ? '低音' : 'Trầm ấm'})`;
+      if (p <= 0.94) return `${p.toFixed(2)} (${currentLang === 'ja' ? '標準低め' : 'Hơi trầm'})`;
+      return `${p.toFixed(2)} (${currentLang === 'ja' ? '標準' : 'Trung bình'})`;
+    }
+
+    function populateVoiceSelectUI() {
+      const sel = document.getElementById('setVoiceSelect');
+      const pitchEl = document.getElementById('setVoicePitch');
+      const pitchValEl = document.getElementById('setVoicePitchVal');
+      const resetPitchBtn = document.getElementById('resetVoicePitchBtn');
+      if (!sel) return;
+      const jpVoices = getJapaneseVoices();
+      const autoPick = selectDeepMaleJapaneseVoice();
+      const autoLabel = currentLang === 'ja'
+        ? `自動（低音男性）${autoPick.voice ? ' - ' + autoPick.voice.name : ''}`
+        : `Tự động (Nam trầm)${autoPick.voice ? ' - ' + autoPick.voice.name : ''}`;
+
+      let html = `<option value="">${escHtml(autoLabel)}</option>`;
+      jpVoices.forEach(v => {
+        const tag = JP_MALE_VOICE_RE.test(v.name) && !/female|woman|girl/i.test(v.name) ? ' ♂' : '';
+        html += `<option value="${escHtml(v.voiceURI)}">${escHtml(v.name)}${tag}</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = [...sel.options].some(o => o.value === voicePrefs.voiceURI) ? voicePrefs.voiceURI : '';
+
+      const effPitch = getEffectiveMalePitch(autoPick.isNativeMale);
+      if (pitchEl) pitchEl.value = effPitch.toFixed(2);
+      if (pitchValEl) pitchValEl.textContent = formatPitchLabel(effPitch);
+      if (resetPitchBtn) {
+        const tip = currentLang === 'ja' ? '自動の低音ピッチに戻す' : 'Đặt lại độ trầm tự động';
+        resetPitchBtn.title = tip;
+        resetPitchBtn.setAttribute('aria-label', tip);
+      }
+    }
+
+    function speakDeepMaleJapanese(text, { onStart, onDone, fallbackMs = 5200 } = {}) {
+      if (cheerSpeakStartTimer) { clearTimeout(cheerSpeakStartTimer); cheerSpeakStartTimer = null; }
+      if (cheerSpeakTimeout) { clearTimeout(cheerSpeakTimeout); cheerSpeakTimeout = null; }
+
+      if (!('speechSynthesis' in window)) {
+        if (onStart) onStart();
+        cheerSpeakTimeout = setTimeout(() => { if (onDone) onDone(); }, 1000);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+
+      cheerSpeakStartTimer = setTimeout(() => {
+        try {
+          const { voice, isNativeMale } = selectDeepMaleJapaneseVoice();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = (voice && voice.lang) || 'ja-JP';
+          utter.rate = Math.max(0.72, Math.min(1.15, Number(voicePrefs.rate) || 0.88));
+          utter.pitch = getEffectiveMalePitch(isNativeMale);
+          if (voice) utter.voice = voice;
+
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            if (cheerSpeakTimeout) { clearTimeout(cheerSpeakTimeout); cheerSpeakTimeout = null; }
+            if (onDone) onDone();
+          };
+          utter.onend = finish;
+          utter.onerror = finish;
+          if (onStart) onStart();
+          window.speechSynthesis.speak(utter);
+          cheerSpeakTimeout = setTimeout(finish, fallbackMs);
+        } catch (e) {
+          if (onDone) onDone();
+        }
+      }, 45);
+    }
+
     function playSparkleChime(pitchBoost = 0) {
       try {
         const ctx = getCheerAudioContext();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const notes = [587.33, 783.99, 1046.5];
+        const notes = [392.0, 493.88, 587.33]; // Âm sắc ấm hơn để hợp giọng nam trầm
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq + pitchBoost * 35, now + idx * 0.065);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq + pitchBoost * 28, now + idx * 0.065);
           gain.gain.setValueAtTime(0.0001, now + idx * 0.065);
           gain.gain.exponentialRampToValueAtTime(0.065, now + idx * 0.065 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.32);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.34);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + idx * 0.065);
-          osc.stop(now + idx * 0.065 + 0.35);
+          osc.stop(now + idx * 0.065 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function playCelebrationFanfare() {
+      try {
+        const ctx = getCheerAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const seq = [
+          { f: 261.63, t: 0.00, d: 0.18 },
+          { f: 329.63, t: 0.10, d: 0.18 },
+          { f: 392.00, t: 0.20, d: 0.22 },
+          { f: 523.25, t: 0.32, d: 0.55 },
+          { f: 659.25, t: 0.32, d: 0.55 }
+        ];
+        seq.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.085, now + n.t + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
         });
       } catch (e) {}
     }
@@ -4417,17 +4947,14 @@
       if (widget) widget.classList.toggle('is-speaking', !!isOn);
       if (hint) {
         hint.textContent = isOn
-          ? (currentLang === 'ja' ? '🎶 ヨサンが応援しています...' : '🎶 Đang phát lời cổ vũ...')
+          ? (currentLang === 'ja' ? '🎶 応援ボイスを再生中（低音男性）...' : '🎶 Đang phát lời cổ vũ (giọng nam trầm)...')
           : t('cheer_hint');
       }
     }
 
     function playCheerAudio(card) {
       if (!card) return;
-      if (cheerSpeakTimeout) { clearTimeout(cheerSpeakTimeout); cheerSpeakTimeout = null; }
       playSparkleChime(0);
-      setCheerSpeakingUI(true);
-
       const jpClean = String(card.jp || 'ファイト！').replace(/[♡♥♪✨⭐🎀💕🍓🤍]/g, '').trim();
       const thumb = document.getElementById('cheerThumb');
       if (thumb) {
@@ -4435,33 +4962,206 @@
         void thumb.offsetWidth;
         thumb.classList.add('heart-react');
       }
+      speakDeepMaleJapanese(jpClean || 'Ganbatte ne!', {
+        onStart: () => setCheerSpeakingUI(true),
+        onDone: () => setCheerSpeakingUI(false),
+        fallbackMs: 5200
+      });
+    }
 
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(jpClean || 'Ganbatte ne!');
-          utter.lang = 'ja-JP';
-          utter.rate = 0.96;
-          utter.pitch = 1.08;
-          const voices = window.speechSynthesis.getVoices() || [];
-          const jpVoice = voices.find(v => /ja(-|_)/i.test(v.lang));
-          if (jpVoice) utter.voice = jpVoice;
+    function playDailyGoalVoice(phraseObj) {
+      const phrase = phraseObj || activeGoalPhrase || GOAL_CHEER_PHRASES[0];
+      speakDeepMaleJapanese(phrase.jp, {
+        onStart: () => setCheerSpeakingUI(true),
+        onDone: () => setCheerSpeakingUI(false),
+        fallbackMs: 9000
+      });
+    }
 
-          let finished = false;
-          const done = () => {
-            if (finished) return;
-            finished = true;
-            setCheerSpeakingUI(false);
-            if (cheerSpeakTimeout) { clearTimeout(cheerSpeakTimeout); cheerSpeakTimeout = null; }
-          };
-          utter.onend = done;
-          utter.onerror = done;
-          window.speechSynthesis.speak(utter);
-          cheerSpeakTimeout = setTimeout(done, 4800);
-          return;
-        } catch (e) {}
+    function launchCelebrationConfettiWave(count = 36) {
+      const colors = ['#EC4899', '#F43F5E', '#F59E0B', '#FACC15', '#A855F7', '#10B981', '#38BDF8'];
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece fx-over-modal';
+        c.style.left = `${Math.random() * 100}vw`;
+        c.style.width = `${8 + Math.floor(Math.random() * 7)}px`;
+        c.style.height = `${8 + Math.floor(Math.random() * 8)}px`;
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = `${2.2 + Math.random() * 1.9}s`;
+        c.style.animationDelay = `${Math.random() * 0.25}s`;
+        c.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
       }
-      cheerSpeakTimeout = setTimeout(() => setCheerSpeakingUI(false), 1200);
+    }
+
+    function launchScreenHeartBurst() {
+      const icons = ['💖', '💗', '💓', '💕', '🌸', '✨', '🏆'];
+      const anchors = [0.18, 0.5, 0.82];
+      anchors.forEach(ratioX => {
+        const cx = window.innerWidth * ratioX;
+        const cy = window.innerHeight * 0.78;
+        for (let i = 0; i < 8; i++) {
+          const el = document.createElement('span');
+          el.className = 'heart-float fx-over-modal';
+          el.textContent = icons[(i + Math.floor(ratioX * 10)) % icons.length];
+          el.style.left = `${cx + (Math.random() - 0.5) * 70}px`;
+          el.style.top = `${cy}px`;
+          el.style.fontSize = `${20 + Math.floor(Math.random() * 16)}px`;
+          el.style.setProperty('--sx', `${(Math.random() - 0.5) * 70}px`);
+          el.style.setProperty('--ex', `${(Math.random() - 0.5) * 180}px`);
+          el.style.setProperty('--rise', `${220 + Math.random() * 240}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+          el.style.setProperty('--dur', `${1.4 + Math.random() * 0.9}s`);
+          el.style.animationDelay = `${Math.random() * 0.35}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2700);
+        }
+      });
+    }
+
+    function closeGoalCelebration() {
+      if (celebrationAutoCloseTimer) { clearTimeout(celebrationAutoCloseTimer); celebrationAutoCloseTimer = null; }
+      const overlay = document.getElementById('goalCelebrationOverlay');
+      if (overlay) overlay.classList.remove('open');
+    }
+
+    function triggerDailyGoalCelebration(row) {
+      activeGoalPhrase = GOAL_CHEER_PHRASES[Math.floor(Math.random() * GOAL_CHEER_PHRASES.length)];
+      const cards = getCheerWidgetCards();
+      const card = cards.find(c => c.id === activeCheerCardId) || cards[0];
+      const avatarEl = document.getElementById('goalCelAvatar');
+      if (avatarEl) {
+        if (card && card.resolvedSrc) {
+          avatarEl.innerHTML = `<img src="${escHtml(card.resolvedSrc)}" alt="${escHtml(card.title || 'Yeosang')}" style="object-position:${card.posX ?? 50}% ${card.posY ?? 25}%;" />`;
+        } else {
+          avatarEl.innerHTML = `<span style="font-size:38px;">🌸</span>`;
+        }
+      }
+      document.getElementById('goalCelJp').textContent = activeGoalPhrase.jp;
+      document.getElementById('goalCelKana').textContent = `【${activeGoalPhrase.kana}】`;
+      document.getElementById('goalCelVi').textContent = `"${activeGoalPhrase.vi}"`;
+
+      const debtRemainHtml = row.remaining > 0
+        ? (currentLang === 'ja'
+            ? `<br/>※繰越負債/利子を含む残り時間: <strong>${fmtMin(row.remaining)}</strong>`
+            : `<br/>Còn <strong>${fmtMin(row.remaining)}</strong> để trả hết cả nợ cũ/lãi`)
+        : '';
+      document.getElementById('goalCelMeta').innerHTML = currentLang === 'ja'
+        ? `今日の学習 <strong>${fmtMin(row.studiedMin)}</strong> / 目標 <strong>${fmtMin(row.dailyTarget)}</strong><br/>現在の合計ハート: <strong>${state.cheerHearts} ハート</strong>${debtRemainHtml}`
+        : `Hôm nay đã học <strong>${fmtMin(row.studiedMin)}</strong> / Chỉ tiêu <strong>${fmtMin(row.dailyTarget)}</strong><br/>Tổng tim hiện tại: <strong>${state.cheerHearts} tim</strong>${debtRemainHtml}`;
+
+      const overlay = document.getElementById('goalCelebrationOverlay');
+      if (overlay) overlay.classList.add('open');
+
+      bounceCheerThumbAndBadges();
+      playCelebrationFanfare();
+      launchCelebrationConfettiWave(42);
+      launchScreenHeartBurst();
+      setTimeout(() => launchCelebrationConfettiWave(32), 450);
+      setTimeout(() => launchCelebrationConfettiWave(26), 950);
+      setTimeout(() => playDailyGoalVoice(activeGoalPhrase), 420);
+
+      showToast(
+        currentLang === 'ja'
+          ? `🎉 目標達成！+${DAILY_GOAL_BONUS_HEARTS} ハート獲得しました！`
+          : `🎉 Đạt chỉ tiêu học hôm nay! Cộng thêm +${DAILY_GOAL_BONUS_HEARTS} tim!`,
+        'pink'
+      );
+
+      if (celebrationAutoCloseTimer) clearTimeout(celebrationAutoCloseTimer);
+      celebrationAutoCloseTimer = setTimeout(closeGoalCelebration, 11000);
+    }
+
+    function renderTodayRewardStatus() {
+      const el = document.getElementById('dailyRewardStatusBadge');
+      if (!el) return;
+      const todayStr = getLocalDateStr();
+      const earned = !!(state.dailyRewardedDates && state.dailyRewardedDates[todayStr]);
+      el.classList.toggle('is-earned', earned);
+      el.title = currentLang === 'ja'
+        ? `毎日の学習目標を達成すると +${DAILY_GOAL_BONUS_HEARTS} ハート獲得`
+        : `Hoàn thành chỉ tiêu học mỗi ngày để nhận thưởng ${DAILY_GOAL_BONUS_HEARTS} tim`;
+      if (earned) {
+        el.textContent = currentLang === 'ja'
+          ? `✓ 本日 +${DAILY_GOAL_BONUS_HEARTS}ハート獲得済`
+          : `✓ Đã nhận +${DAILY_GOAL_BONUS_HEARTS} tim hôm nay`;
+      } else {
+        el.textContent = currentLang === 'ja'
+          ? `🎁 目標達成: +${DAILY_GOAL_BONUS_HEARTS}ハート`
+          : `🎁 Đạt chỉ tiêu: +${DAILY_GOAL_BONUS_HEARTS} tim`;
+      }
+    }
+
+    function checkDailyGoalReward() {
+      const todayStr = getLocalDateStr();
+      if (!state.dailyRewardedDates || typeof state.dailyRewardedDates !== 'object') {
+        state.dailyRewardedDates = {};
+      }
+      if (state.dailyRewardedDates[todayStr]) return false;
+      recalculateLedger();
+      const row = ledgerMap[todayStr];
+      if (!row || row.isRestDay || row.dailyTarget <= 0) return false;
+      if (row.studiedMin < row.dailyTarget) return false;
+
+      state.dailyRewardedDates[todayStr] = true;
+      state.cheerHearts = (Number(state.cheerHearts) || 0) + DAILY_GOAL_BONUS_HEARTS;
+      saveState();
+      renderCheerWidget();
+      renderGalleryHeartTotal();
+      renderTodayRewardStatus();
+      updateTodayLiveClock();
+      triggerDailyGoalCelebration(row);
+      return true;
+    }
+
+    let todayClockInterval = null;
+    let lastObservedTodayStr = getLocalDateStr();
+
+    function updateTodayLiveClock() {
+      const now = new Date();
+      const todayStr = getLocalDateStr(now);
+      if (todayStr !== lastObservedTodayStr) {
+        lastObservedTodayStr = todayStr;
+        lastTodayPct = null;
+        renderAll();
+        renderVocabPanel();
+        return;
+      }
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      const nowEl = document.getElementById('todayNowClockText');
+      if (nowEl) nowEl.textContent = `${hh}:${mm}:${ss}`;
+      const nowPill = document.getElementById('todayNowClockPill');
+      if (nowPill) nowPill.title = currentLang === 'ja' ? '現在時刻' : 'Giờ hiện tại';
+
+      const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      const leftSec = Math.max(0, Math.floor((endOfDay.getTime() - now.getTime()) / 1000));
+      const lh = String(Math.floor(leftSec / 3600)).padStart(2, '0');
+      const lm = String(Math.floor((leftSec % 3600) / 60)).padStart(2, '0');
+      const ls = String(leftSec % 60).padStart(2, '0');
+      const leftEl = document.getElementById('todayDayCountdownText');
+      const leftPill = document.getElementById('todayDayCountdownPill');
+      if (leftEl) {
+        leftEl.textContent = currentLang === 'ja'
+          ? `残り ${lh}:${lm}:${ls}`
+          : `Còn ${lh}:${lm}:${ls} hết ngày`;
+      }
+      if (leftPill) {
+        leftPill.title = currentLang === 'ja' ? '今日の残り時間' : 'Thời gian còn lại của ngày hôm nay';
+        const row = ledgerMap[todayStr];
+        const earned = !!(state.dailyRewardedDates && state.dailyRewardedDates[todayStr]);
+        const isDone = earned || (row && row.isRestDay);
+        leftPill.classList.toggle('is-done', !!isDone);
+        leftPill.classList.toggle('is-urgent', !isDone && leftSec < 3 * 3600);
+      }
+    }
+
+    function startTodayLiveClock() {
+      updateTodayLiveClock();
+      if (todayClockInterval) clearInterval(todayClockInterval);
+      todayClockInterval = setInterval(updateTodayLiveClock, 1000);
     }
 
     function launchHeartFountain(originEl, combo = 1) {
@@ -4723,10 +5423,11 @@
 
     function updateBrandSub() {
       const s = state.settings;
+      const curTarget = getDailyTargetForDate(getLocalDateStr());
       const modeName = s.interestMode === 'compound' ? t('mode_compound') : t('mode_simple');
       const subText = currentLang === 'ja'
-        ? `目標 ${fmtMin(s.dailyTargetMin)} / 日 • ${modeName} ${s.dailyRatePct}%/日`
-        : `Mục tiêu ${fmtMin(s.dailyTargetMin)} / ngày • ${modeName} ${s.dailyRatePct}%/ngày`;
+        ? `目標 ${fmtMin(curTarget)} / 日 • ${modeName} ${s.dailyRatePct}%/日`
+        : `Mục tiêu ${fmtMin(curTarget)} / ngày • ${modeName} ${s.dailyRatePct}%/ngày`;
       document.getElementById('brandSub').textContent = subText;
     }
 
@@ -4811,9 +5512,9 @@
         date: todayStr, isRestDay: false, restReason: '', manualDebtLogs: [], manualDebtToday: 0,
         debtReduceLogs: [], debtReducedToday: 0, effectiveDebtReduced: 0,
         waiveInterest: false, waiveReason: '', interestFree: false, sessions: [],
-        dailyTarget: state.settings.dailyTargetMin, carryInDebt: 0, carryInSurplus: 0,
-        interestToday: 0, totalRequired: state.settings.dailyTargetMin, studiedMin: 0,
-        remaining: state.settings.dailyTargetMin, surplus: 0, endBalance: state.settings.dailyTargetMin, isPass: false
+        dailyTarget: getDailyTargetForDate(todayStr), carryInDebt: 0, carryInSurplus: 0,
+        interestToday: 0, totalRequired: getDailyTargetForDate(todayStr), studiedMin: 0,
+        remaining: getDailyTargetForDate(todayStr), surplus: 0, endBalance: getDailyTargetForDate(todayStr), isPass: false
       };
       const { currentStreak } = computeStreaks();
 
@@ -4854,8 +5555,11 @@
         ? `今日の達成率 ${pct}%`
         : `Đạt ${pct}% mục tiêu hôm nay`;
 
-      // Celebrate once when crossing 100% KPI
-      if (lastTodayPct !== null && lastTodayPct < 100 && pct >= 100 && row.studiedMin > 0) {
+      // Celebrate once when crossing 100% KPI (skip duplicate toast/confetti if +20 hearts bonus overlay will trigger)
+      const willTriggerGoalBonus = !row.isRestDay && row.dailyTarget > 0
+        && row.studiedMin >= row.dailyTarget
+        && !(state.dailyRewardedDates && state.dailyRewardedDates[todayStr]);
+      if (lastTodayPct !== null && lastTodayPct < 100 && pct >= 100 && row.studiedMin > 0 && !willTriggerGoalBonus) {
         launchConfetti();
         showToast(currentLang === 'ja' ? '🎉 お疲れ様！今日のKPIを100%達成しました！' : '🎉 お疲れ様！Bạn đã hoàn thành 100% KPI hôm nay rồi!', 'pink');
       }
@@ -4876,7 +5580,8 @@
         statusBadge.textContent = currentLang === 'ja' ? '達成' : 'Đã đạt KPI';
         remainMeta.textContent = row.isRestDay ? (currentLang === 'ja' ? '休日・利子凍結中' : 'Ngày nghỉ đang được đóng băng') : (currentLang === 'ja' ? 'お疲れ様でした！' : 'Tuyệt vời! Bạn đã hoàn thành chỉ tiêu');
       } else {
-        const isHigh = row.remaining > state.settings.dailyTargetMin * 1.5;
+        const todayBaseRef = row.dailyTarget || getDailyTargetForDate(todayStr);
+        const isHigh = row.remaining > todayBaseRef * 1.5;
         remainBar.style.background = isHigh ? 'var(--danger)' : 'var(--warning)';
         remainLabel.textContent = currentLang === 'ja' ? '本日の残り時間' : 'Còn thiếu hôm nay';
         remainVal.textContent = fmtMin(row.remaining);
@@ -4919,7 +5624,8 @@
       const rate = Math.max(0, Number(state.settings.dailyRatePct) || 0) / 100;
       const tomorrowStr = addDays(todayStr, 1);
       const tomorrowObj = normalizeDay(state.days[tomorrowStr]);
-      const tomorrowBase = tomorrowObj.isRestDay ? 0 : state.settings.dailyTargetMin;
+      const todayBaseRefForProj = row.dailyTarget || getDailyTargetForDate(todayStr);
+      const tomorrowBase = tomorrowObj.isRestDay ? 0 : getDailyTargetForDate(tomorrowStr);
       const tomorrowManual = tomorrowObj.manualDebtLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
       const tomorrowReduced = tomorrowObj.debtReduceLogs.reduce((s, x) => s + (Number(x.minutes) || 0), 0);
       const tomorrowFree = tomorrowObj.waiveInterest || (tomorrowObj.isRestDay && state.settings.freezeInterestOnRestDay);
@@ -4943,7 +5649,7 @@
         const interestBase = state.settings.interestMode === 'compound' ? row.endBalance : row.endPrincipal;
         const tomorrowInt = tomorrowFree ? 0 : Math.round(interestBase * rate);
         const tomorrowTotal = Math.max(0, tomorrowBase + row.endBalance + tomorrowInt + tomorrowManual - tomorrowReduced);
-        projBox.className = row.endBalance > state.settings.dailyTargetMin ? 'projection-box danger' : 'projection-box warn';
+        projBox.className = row.endBalance > todayBaseRefForProj ? 'projection-box danger' : 'projection-box warn';
         if (currentLang === 'ja') {
           const waiveTomorrowTag = tomorrowFree ? ' <em>（明日は利子免除）</em>' : '';
           const manualTomorrowNote = tomorrowManual > 0 ? ` ＋ 予定追加 ${fmtMin(tomorrowManual)}` : '';
@@ -4967,6 +5673,8 @@
         listEl.innerHTML = sorted.map(s => renderSessionItemHtml(todayStr, s)).join('');
         bindSessionItemActions(listEl);
       }
+      renderTodayRewardStatus();
+      updateTodayLiveClock();
     }
 
     function renderSessionItemHtml(dateStr, s) {
@@ -5014,6 +5722,7 @@
       dObj.isRestDay = !dObj.isRestDay;
       saveState();
       renderAll();
+      if (!dObj.isRestDay) checkDailyGoalReward();
       showToast(dObj.isRestDay ? (currentLang === 'ja' ? '今日を休日に設定しました' : 'Đã đánh dấu hôm nay là Ngày nghỉ') : (currentLang === 'ja' ? '今日の通常KPIを再開しました' : 'Đã mở lại KPI bình thường cho hôm nay'));
     });
     document.getElementById('toggleWaiveTodayBtn').addEventListener('click', () => {
@@ -5076,6 +5785,7 @@
       document.getElementById('sessionNote').value = '';
       saveState();
       renderAll();
+      checkDailyGoalReward();
       spawnBurst(e.submitter || document.getElementById('addSessionForm'), ['✨', '🌸', '💖'], 8);
       showToast(currentLang === 'ja' ? `今日に ${fmtMin(dur)} を記録しました！` : `Đã lưu ${fmtMin(dur)} vào hôm nay!`);
     });
@@ -5275,6 +5985,7 @@
       else if (timerMode === 'stopwatch') stopwatchSec = 0;
       else { pomoPhase = 'focus'; pomoLeftSec = pomoFocusMin * 60; pomoElapsedFocusSec = 0; }
       saveState(); renderAll(); updateTimerUI();
+      checkDailyGoalReward();
       showToast(currentLang === 'ja' ? `タイマーから ${fmtMin(mins)} を今日に記録しました！` : `Đã lưu ${fmtMin(mins)} từ đồng hồ vào hôm nay!`);
     });
     document.querySelectorAll('.timer-mode-btn[data-tmode]').forEach(btn => {
@@ -5711,6 +6422,7 @@
       });
       document.getElementById('modalAddNote').value = '';
       saveState(); renderAll(); openDayModal(activeModalDate);
+      if (activeModalDate === getLocalDateStr()) checkDailyGoalReward();
       showToast(currentLang === 'ja' ? `${formatDisplayDate(activeModalDate)} に ${fmtMin(dur)} を追加しました` : `Đã thêm ${fmtMin(dur)} vào ngày ${formatDisplayDate(activeModalDate)}`);
     });
 
@@ -5746,6 +6458,7 @@
         saveState();
         renderAll();
         if (activeModalDate === dateStr) openDayModal(dateStr);
+        if (dateStr === getLocalDateStr()) checkDailyGoalReward();
         showToast(currentLang === 'ja' ? '学習セッションを更新しました！' : 'Đã cập nhật phiên học!');
       }
       closeEditSessionModal();
@@ -6364,16 +7077,35 @@
     /* =====================================================================
        13. TAB 5: SETTINGS, EXPORT / IMPORT & RESET
        ===================================================================== */
+    function renderTargetHistoryList() {
+      const box = document.getElementById('targetHistoryList');
+      if (!box) return;
+      const hist = normalizeTargetHistory(state.settings.dailyTargetHistory);
+      const keys = Object.keys(hist).sort();
+      const todayStr = getLocalDateStr();
+      if (!keys.length) {
+        box.innerHTML = `<span class="target-history-chip is-current">${currentLang === 'ja' ? '現在' : 'Hiện hành'}: ${fmtMin(state.settings.dailyTargetMin)}</span>`;
+        return;
+      }
+      box.innerHTML = keys.map((k, idx) => {
+        const isCurrent = idx === keys.length - 1 || (k <= todayStr && (idx === keys.length - 1 || keys[idx + 1] > todayStr));
+        return `<span class="target-history-chip ${isCurrent ? 'is-current' : ''}">${currentLang === 'ja' ? `${formatDisplayDate(k)}〜` : `Từ ${formatDisplayDate(k)}`}: ${fmtMin(hist[k])}</span>`;
+      }).join('');
+    }
+
     function populateSettingsForm() {
       const s = state.settings;
+      const curTarget = getDailyTargetForDate(getLocalDateStr());
       document.getElementById('setStartDate').value = s.startDate;
-      document.getElementById('setTargetHours').value = Math.floor(s.dailyTargetMin / 60);
-      document.getElementById('setTargetMinutes').value = s.dailyTargetMin % 60;
+      document.getElementById('setTargetHours').value = Math.floor(curTarget / 60);
+      document.getElementById('setTargetMinutes').value = curTarget % 60;
       document.getElementById('setDailyRate').value = s.dailyRatePct;
       document.getElementById('setInterestMode').value = s.interestMode;
       document.getElementById('setFreezeInterest').checked = !!s.freezeInterestOnRestDay;
       document.getElementById('setAllowSurplus').checked = !!s.allowSurplusCarry;
       document.getElementById('setCuteEffects').checked = s.cuteEffects !== false;
+      renderTargetHistoryList();
+      populateVoiceSelectUI();
     }
 
     document.getElementById('setCuteEffects').addEventListener('change', (e) => {
@@ -6386,14 +7118,38 @@
     });
 
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-      const startDate = document.getElementById('setStartDate').value || getLocalDateStr();
+      const todayStr = getLocalDateStr();
+      const oldStart = state.settings.startDate || todayStr;
+      const startDate = document.getElementById('setStartDate').value || todayStr;
       const tH = Math.max(0, Number(document.getElementById('setTargetHours').value) || 0);
       const tM = Math.max(0, Number(document.getElementById('setTargetMinutes').value) || 0);
       const rate = Math.max(0, Math.min(100, Number(document.getElementById('setDailyRate').value) || 0));
+
+      const oldTarget = getDailyTargetForDate(todayStr);
+      const newTarget = Math.max(15, tH * 60 + tM);
+      const hist = normalizeTargetHistory(state.settings.dailyTargetHistory);
+      const targetChanged = newTarget !== oldTarget;
+
+      if (targetChanged) {
+        // Chốt mốc chỉ tiêu cũ cho quá khứ để sửa đổi KHÔNG ảnh hưởng các ngày trước hôm nay
+        const baselineDate = oldStart < todayStr ? oldStart : (startDate < todayStr ? startDate : null);
+        if (baselineDate && !Object.keys(hist).some(k => k <= baselineDate)) {
+          hist[baselineDate] = oldTarget;
+        }
+        const earliestPast = Object.keys(state.days || {}).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && k < todayStr).sort()[0];
+        if (earliestPast && !Object.keys(hist).some(k => k <= earliestPast)) {
+          hist[earliestPast] = oldTarget;
+        }
+        hist[todayStr] = newTarget;
+      } else if (!Object.keys(hist).length) {
+        hist[oldStart <= todayStr ? oldStart : todayStr] = oldTarget;
+      }
+
       state.settings = {
         ...state.settings,
         startDate,
-        dailyTargetMin: Math.max(15, tH * 60 + tM),
+        dailyTargetMin: newTarget,
+        dailyTargetHistory: hist,
         dailyRatePct: rate,
         interestMode: document.getElementById('setInterestMode').value,
         freezeInterestOnRestDay: document.getElementById('setFreezeInterest').checked,
@@ -6401,7 +7157,17 @@
         cuteEffects: document.getElementById('setCuteEffects').checked
       };
       saveState(); renderAll(); renderAmbientEffects();
-      showToast(currentLang === 'ja' ? '設定を保存し、帳簿を再計算しました！' : 'Đã lưu cấu hình và tính lại toàn bộ sổ nợ!');
+      checkDailyGoalReward();
+
+      showToast(
+        targetChanged
+          ? (currentLang === 'ja'
+              ? `設定を保存しました！新目標 ${fmtMin(newTarget)} は今日（${formatDisplayDate(todayStr)}）以降にのみ適用されます。`
+              : `Đã lưu! Chỉ tiêu mới ${fmtMin(newTarget)} chỉ áp dụng từ hôm nay (${formatDisplayDate(todayStr)}) trở đi, giữ nguyên quá khứ.`)
+          : (currentLang === 'ja'
+              ? '設定を保存し、帳簿を再計算しました！'
+              : 'Đã lưu cấu hình và tính lại sổ nợ!')
+      );
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
@@ -6420,11 +7186,15 @@
           if (!parsed.settings || !parsed.days) throw new Error('Sai cấu trúc');
           const days = {};
           Object.keys(parsed.days || {}).forEach(k => { days[k] = normalizeDay(parsed.days[k]); });
+          const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
+          mergedSettings.dailyTargetHistory = normalizeTargetHistory(parsed.settings && parsed.settings.dailyTargetHistory);
           state = {
             ...defaultState(),
             ...parsed,
-            settings: { ...defaultState().settings, ...(parsed.settings || {}) },
+            settings: mergedSettings,
             days,
+            cheerHearts: Number(parsed.cheerHearts) || 0,
+            dailyRewardedDates: normalizeRewardedDates(parsed.dailyRewardedDates),
             vocabLearned: (parsed.vocabLearned && typeof parsed.vocabLearned === 'object') ? parsed.vocabLearned : {},
             customVocab: toSafeArray(parsed.customVocab)
           };
@@ -6461,12 +7231,54 @@
       });
     });
 
+    // Sự kiện Popup chúc mừng +20 tim
+    document.getElementById('goalCelCloseBtn').addEventListener('click', closeGoalCelebration);
+    document.getElementById('goalCelebrationOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'goalCelebrationOverlay') closeGoalCelebration();
+    });
+    document.getElementById('goalCelReplayBtn').addEventListener('click', () => {
+      if (celebrationAutoCloseTimer) clearTimeout(celebrationAutoCloseTimer);
+      playDailyGoalVoice(activeGoalPhrase);
+      celebrationAutoCloseTimer = setTimeout(closeGoalCelebration, 11000);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGoalCelebration();
+    });
+
+    // Sự kiện chọn & chỉnh độ trầm giọng đọc
+    document.getElementById('setVoiceSelect').addEventListener('change', (e) => {
+      voicePrefs.voiceURI = e.target.value || '';
+      saveVoicePrefs();
+      populateVoiceSelectUI();
+    });
+    document.getElementById('setVoicePitch').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      voicePrefs.pitch = val;
+      document.getElementById('setVoicePitchVal').textContent = formatPitchLabel(val);
+    });
+    document.getElementById('setVoicePitch').addEventListener('change', (e) => {
+      voicePrefs.pitch = Number(e.target.value);
+      saveVoicePrefs();
+    });
+    document.getElementById('resetVoicePitchBtn').addEventListener('click', () => {
+      voicePrefs.pitch = null;
+      saveVoicePrefs();
+      populateVoiceSelectUI();
+      showToast(currentLang === 'ja' ? '低音ピッチを自動設定に戻しました' : 'Đã đặt lại độ trầm tự động', 'success');
+    });
+    document.getElementById('testVoiceBtn').addEventListener('click', () => {
+      playDailyGoalVoice(GOAL_CHEER_PHRASES[0]);
+    });
+
     /* =====================================================================
        14. INIT
        ===================================================================== */
     window.addEventListener('DOMContentLoaded', async () => {
       if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.getVoices(); } catch (e) {}
+        try {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = populateVoiceSelectUI;
+        } catch (e) {}
       }
       buildTimerTicks();
       applyLanguage(currentLang, false);
@@ -6477,6 +7289,8 @@
       renderAll();
       renderVocabPanel();
       updateTimerUI();
+      populateVoiceSelectUI();
+      startTodayLiveClock();
       if (!document.getElementById('sessionTag').value) document.getElementById('sessionTag').value = 'Học với anh Huy';
     });
   </script>
