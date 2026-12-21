@@ -4289,12 +4289,111 @@
       box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-md);
     }
 
-    /* 6. Tùy chỉnh cỡ chữ & ẩn đồng hồ (khi chưa tới 5 phút cuối) */
+    /* 6. Tùy chỉnh cỡ chữ đồng bộ câu hỏi, bài đọc, đáp án & ẩn đồng hồ */
     #tab-n3exam .n3e-qlist {
       font-size: calc(14px * var(--n3e-font-scale, 1));
     }
-    #tab-n3exam .n3e-qlist .n3e-jp {
-      font-size: calc(1em * 1.07);
+    #tab-n3exam .n3e-qlist .n3e-qprompt {
+      font-size: calc(15.5px * var(--n3e-font-scale, 1));
+      font-weight: 700;
+      line-height: 1.85;
+      margin-bottom: 12px;
+    }
+    #tab-n3exam .n3e-qlist .n3e-mondai-desc {
+      font-size: calc(12.5px * var(--n3e-font-scale, 1));
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+    #tab-n3exam .n3e-qlist .n3e-listen-hint {
+      font-size: calc(12px * var(--n3e-font-scale, 1));
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    #tab-n3exam .n3e-qlist .n3e-passage {
+      font-size: calc(14px * var(--n3e-font-scale, 1));
+      line-height: 1.85;
+    }
+    #tab-n3exam .n3e-qlist .n3e-passage-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: calc(13.5px * var(--n3e-font-scale, 1));
+      margin-bottom: 8px;
+    }
+    #tab-n3exam .n3e-qlist .n3e-passage-trans {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: calc(12.5px * var(--n3e-font-scale, 1));
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    #tab-n3exam .n3e-qlist .n3e-passage p {
+      font-size: calc(14px * var(--n3e-font-scale, 1)) !important;
+      line-height: 1.85;
+    }
+    #tab-n3exam .n3e-qlist .n3e-passage .text-xs { font-size: calc(11.5px * var(--n3e-font-scale, 1)) !important; }
+    #tab-n3exam .n3e-qlist .n3e-passage .text-sm { font-size: calc(12.5px * var(--n3e-font-scale, 1)) !important; }
+    #tab-n3exam .n3e-qlist .n3e-passage .text-base,
+    #tab-n3exam .n3e-qlist .n3e-passage .text-\[15px\] { font-size: calc(14.5px * var(--n3e-font-scale, 1)) !important; }
+    #tab-n3exam .n3e-qlist .n3e-passage .text-lg { font-size: calc(16px * var(--n3e-font-scale, 1)) !important; }
+    #tab-n3exam .n3e-qlist .n3e-passage table,
+    #tab-n3exam .n3e-qlist .n3e-passage th,
+    #tab-n3exam .n3e-qlist .n3e-passage td {
+      font-size: calc(13px * var(--n3e-font-scale, 1)) !important;
+    }
+    #tab-n3exam .n3e-qlist .n3e-opt {
+      font-size: calc(14px * var(--n3e-font-scale, 1));
+      line-height: 1.65;
+    }
+    #tab-n3exam .n3e-qlist .n3e-num {
+      font-size: calc(11.5px * var(--n3e-font-scale, 1));
+      width: calc(22px * var(--n3e-font-scale, 1));
+      height: calc(22px * var(--n3e-font-scale, 1));
+    }
+    #tab-n3exam .n3e-qlist .n3e-sitbox,
+    #tab-n3exam .n3e-qlist .n3e-explain,
+    #tab-n3exam .n3e-qlist .n3e-script {
+      font-size: calc(12.8px * var(--n3e-font-scale, 1));
+      line-height: 1.65;
+    }
+    .n3e-font-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 520px) {
+      .n3e-font-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* Bộ chọn làm riêng từng phần trên thẻ đề thi */
+    #tab-n3exam .n3e-part-pick {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 2px;
+    }
+    #tab-n3exam .n3e-pp-btn {
+      padding: 5px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+    #tab-n3exam .n3e-pp-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    #tab-n3exam .n3e-pp-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary-soft);
     }
     body.n3e-hide-timer #tab-n3exam .n3e-timer:not(.urgent) {
       opacity: 0.18;
@@ -4640,46 +4739,6 @@
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .fc-track-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      user-select: none;
-    }
-    .fc-track-toggle input {
-      display: none;
-    }
-    .fc-track-slider {
-      position: relative;
-      width: 32px;
-      height: 18px;
-      border-radius: var(--radius-full);
-      background: var(--border-strong);
-      transition: background 0.2s ease;
-      flex-shrink: 0;
-    }
-    .fc-track-slider::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      left: 2px;
-      top: 2px;
-      border-radius: 50%;
-      background: #fff;
-      transition: transform 0.2s ease;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-    }
-    .fc-track-toggle input:checked + .fc-track-slider {
-      background: var(--primary);
-    }
-    .fc-track-toggle input:checked + .fc-track-slider::after {
-      transform: translateX(14px);
-    }
     .fc-bottom-actions {
       display: flex;
       align-items: center;
@@ -4802,6 +4861,11 @@
               <span class="vocab-total-meta" id="vocabTotalMeta">0 / 516 từ</span>
             </div>
             <div class="vocab-done-banner" id="vocabDailyDoneBanner" style="display:none;"></div>
+            <div id="vocabStudyMoreWrap" style="display:none; gap:6px; margin-top:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-xs btn-primary" id="vocabAddMore5Btn" style="flex:1;">+ Học thêm 5 từ</button>
+              <button type="button" class="btn btn-xs btn-pink-soft" id="vocabAddMore3Btn">+3 từ</button>
+              <button type="button" class="btn btn-xs" id="vocabAddMore1Btn">+1 từ</button>
+            </div>
           </div>
 
           <!-- Flashcard 2 mặt (Quizlet-style) -->
@@ -4871,14 +4935,9 @@
               </div>
             </div>
 
-            <!-- Thanh công cụ dưới cùng: Theo dõi tiến độ + Đã thuộc + Xáo trộn -->
+            <!-- Thanh công cụ dưới cùng: Đã thuộc + Xáo trộn (luôn theo dõi tiến độ mặc định) -->
             <div class="fc-bottom-toolbar">
-              <label class="fc-track-toggle" for="fcTrackProgressChk">
-                <span id="fcTrackLabel">Theo dõi tiến độ</span>
-                <input type="checkbox" id="fcTrackProgressChk" checked />
-                <span class="fc-track-slider"></span>
-              </label>
-              <div class="fc-bottom-actions">
+              <div class="fc-bottom-actions" style="width:100%; justify-content:space-between;">
                 <button type="button" class="btn btn-xs btn-success-soft" id="vocabToggleLearnBtn">✓ Đã thuộc</button>
                 <button type="button" class="fc-icon-btn" id="vocabShuffleBtn" title="Ngẫu nhiên" data-i18n-title="vocab_shuffle_title">🔀</button>
               </div>
@@ -9243,6 +9302,37 @@
       return ensureTodayVocabPlan();
     }
 
+    function addMoreTodayVocab(extraCount = 5) {
+      const todayStr = getLocalDateStr();
+      const currentPlan = ensureTodayVocabPlan();
+      const seen = new Set(currentPlan);
+      const all = getAllVocabItems();
+      const pool = all.filter(w => !seen.has(w.id) && !state.vocabLearned[w.id] && !state.vocabStudyLater[w.id]);
+
+      if (!pool.length) {
+        showToast(
+          currentLang === 'ja'
+            ? '未習得の単語はもうありません！すごい！'
+            : 'Bạn đã học hết toàn bộ từ chưa thuộc trong kho rồi!',
+          'success'
+        );
+        return;
+      }
+
+      const picked = pool.slice(0, extraCount).map(w => w.id);
+      state.vocabDailyPlan[todayStr] = [...currentPlan, ...picked];
+      vocabFilter = 'daily';
+      activeVocabId = picked[0];
+      saveState();
+      renderVocabPanel();
+      showToast(
+        currentLang === 'ja'
+          ? `今日の学習に +${picked.length} 単語を追加しました！`
+          : `Đã thêm +${picked.length} từ mới vào danh sách học hôm nay!`,
+        'success'
+      );
+    }
+
     function getFilteredVocabList() {
       const all = getAllVocabItems();
       const learnedMap = state.vocabLearned || {};
@@ -9419,7 +9509,9 @@
       const laterCount = all.filter(w => !!laterMap[w.id] && !learnedMap[w.id]).length;
       const gotToday = !!(state.vocabRewardedDates && state.vocabRewardedDates[getLocalDateStr()]);
 
-      document.getElementById('vocabDailyLabel').textContent = t('vocab_goal');
+      document.getElementById('vocabDailyLabel').textContent = (goalTotal > VOCAB_DAILY_GOAL_COUNT)
+        ? (currentLang === 'ja' ? `今日の目標（${goalTotal}単語）` : `Mục tiêu hôm nay (${goalTotal} từ)`)
+        : t('vocab_goal');
       document.getElementById('vocabProgCount').textContent = `${dailyDone} / ${goalTotal}`;
       document.getElementById('vocabProgFill').style.width = `${Math.min(100, pct)}%`;
 
@@ -9443,17 +9535,33 @@
       }
 
       const doneBanner = document.getElementById('vocabDailyDoneBanner');
+      const dailyIdSet = new Set(dailyIds);
+      const remainingPoolCount = all.filter(w => !dailyIdSet.has(w.id) && !learnedMap[w.id] && !laterMap[w.id]).length;
       if (doneBanner) {
         const showDone = dailyIds.length > 0 && dailyDone >= dailyIds.length;
         doneBanner.style.display = showDone ? 'block' : 'none';
         if (showDone) {
           doneBanner.textContent = gotToday
             ? (currentLang === 'ja'
-                ? `🎉 今日の5単語をすべて習得！+${VOCAB_DAILY_BONUS_HEARTS}ハート獲得済 ✨`
-                : `🎉 Đã thuộc đủ 5 từ hôm nay! Đã nhận +${VOCAB_DAILY_BONUS_HEARTS} tim ✨`)
+                ? `🎉 今日の${dailyDone}単語をすべて習得！+${VOCAB_DAILY_BONUS_HEARTS}ハート獲得済 ✨`
+                : `🎉 Đã thuộc hết ${dailyDone} từ hôm nay! Đã nhận +${VOCAB_DAILY_BONUS_HEARTS} tim ✨`)
             : (currentLang === 'ja'
-                ? '🎉 今日の目標単語をすべて覚えました！✨'
-                : '🎉 Đã thuộc hết mục tiêu từ vựng hôm nay! ✨');
+                ? `🎉 今日の目標単語（${dailyDone}語）をすべて覚えました！✨`
+                : `🎉 Đã thuộc hết mục tiêu từ vựng hôm nay (${dailyDone} từ)! ✨`);
+        }
+      }
+
+      const studyMoreWrap = document.getElementById('vocabStudyMoreWrap');
+      if (studyMoreWrap) {
+        const canStudyMore = dailyIds.length > 0 && dailyDone >= dailyIds.length && remainingPoolCount > 0;
+        studyMoreWrap.style.display = canStudyMore ? 'flex' : 'none';
+        if (canStudyMore) {
+          const b5 = document.getElementById('vocabAddMore5Btn');
+          const b3 = document.getElementById('vocabAddMore3Btn');
+          const b1 = document.getElementById('vocabAddMore1Btn');
+          if (b5) b5.textContent = currentLang === 'ja' ? '+ さらに5語学ぶ' : '+ Học thêm 5 từ';
+          if (b3) b3.textContent = currentLang === 'ja' ? '+3語' : '+3 từ';
+          if (b1) b1.textContent = currentLang === 'ja' ? '+1語' : '+1 từ';
         }
       }
 
@@ -9463,7 +9571,7 @@
       document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
         const f = btn.dataset.vfilter;
         btn.classList.toggle('active', f === vocabFilter);
-        if (f === 'daily') btn.textContent = t('vocab_filter_daily');
+        if (f === 'daily') btn.textContent = currentLang === 'ja' ? `今日(${goalTotal})` : `Hôm nay (${goalTotal})`;
         else if (f === 'all') btn.textContent = t('vocab_filter_all');
         else if (f === 'todo') btn.textContent = t('vocab_filter_todo');
         else if (f === 'later') {
@@ -9576,19 +9684,13 @@
         if (hintLbl) hintLbl.textContent = currentLang === 'ja' ? 'ヒントを表示' : 'Nhận gợi ý';
         const backLbl = document.getElementById('fcBackLabel');
         if (backLbl) backLbl.textContent = currentLang === 'ja' ? '意味・例文' : 'Nghĩa & Ví dụ';
-        const trackLbl = document.getElementById('fcTrackLabel');
-        if (trackLbl) trackLbl.textContent = currentLang === 'ja' ? '進捗を記録' : 'Theo dõi tiến độ';
-
-        // Đồng bộ công tắc Theo dõi tiến độ
-        const trackChk = document.getElementById('fcTrackProgressChk');
-        if (trackChk && learnBtn) {
-          learnBtn.style.display = trackChk.checked ? 'inline-flex' : 'none';
-        }
+        // Luôn theo dõi tiến độ mặc định
+        if (learnBtn) learnBtn.style.display = 'inline-flex';
       }
 
       if (!filtered.length) {
         listEl.innerHTML = (vocabFilter === 'daily' && dailyIds.length > 0 && dailyDone >= dailyIds.length)
-          ? `<div class="empty-state" style="padding:10px 8px;">${currentLang === 'ja' ? '今日の単語はすべて習得済みです。' : 'Tất cả 5 từ hôm nay đã được đánh dấu thuộc.'}</div>`
+          ? `<div class="empty-state" style="padding:10px 8px;">${currentLang === 'ja' ? '今日の単語はすべて習得済みです。' : `Tất cả ${dailyIds.length} từ hôm nay đã được đánh dấu thuộc.`}</div>`
           : `<div class="empty-state" style="padding:14px 8px;">${escHtml(t('vocab_empty'))}</div>`;
       } else {
         listEl.innerHTML = filtered.map(w => {
@@ -10622,10 +10724,6 @@
       e.stopPropagation();
       document.getElementById('fcCard')?.classList.remove('is-flipped');
     });
-    document.getElementById('fcTrackProgressChk')?.addEventListener('change', (e) => {
-      const learnBtn = document.getElementById('vocabToggleLearnBtn');
-      if (learnBtn) learnBtn.style.display = e.target.checked ? 'inline-flex' : 'none';
-    });
     document.getElementById('vocabSpeakBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       const word = getAllVocabItems().find(w => w.id === activeVocabId);
@@ -10678,6 +10776,9 @@
       activeVocabId = list[nextIdx].id;
       renderVocabPanel();
     });
+    document.getElementById('vocabAddMore5Btn')?.addEventListener('click', () => addMoreTodayVocab(5));
+    document.getElementById('vocabAddMore3Btn')?.addEventListener('click', () => addMoreTodayVocab(3));
+    document.getElementById('vocabAddMore1Btn')?.addEventListener('click', () => addMoreTodayVocab(1));
     document.getElementById('vocabShuffleBtn').addEventListener('click', () => {
       const list = getFilteredVocabList();
       if (!list.length) return;
@@ -16873,7 +16974,7 @@
     );
   </script>
 
-  <!-- ==================== MODULE THI THỬ JLPT N3 (6 ĐỀ • 128 CÂU • MIX MODE) ==================== -->
+  <!-- ==================== MODULE THI THỬ JLPT N3 (7 ĐỀ • 714 CÂU • MIX MODE) ==================== -->
   <script id="n3e-script">
   (function initN3ExamModule() {
     'use strict';
@@ -16893,7 +16994,7 @@
       section: 'listen', category: 'listening', mondai, prompt, options, answer, audioScript, explanation, situation, hideOptionsInExam
     });
 
-    /* ---------- ĐỀ 01 GỐC ĐẦY ĐỦ 48 CÂU TỪ FILE THI THỬ JLPT N3 ---------- */
+    /* ---------- ĐỀ 01 ĐẦY ĐỦ 102 CÂU (48 CÂU GỐC + 54 CÂU BỔ SUNG CHUẨN JLPT N3) ---------- */
     const EXAM1_PASSAGES = {
   cloze1: {
     title: '問題3：文章の文法（日本語の勉強と日記）',
@@ -17039,7 +17140,7 @@
   }
 };
 
-// All 48 Questions
+// All 48 Base Questions (+ 54 questions pushed below = 102 total)
 
     const EXAM1_QUESTIONS = [
   // ================= PHẦN 1: TỪ VỰNG (Q1 - Q15) =================
@@ -17659,7 +17760,8 @@
 ];
 
 // Patch Q26 to be 100% grammatically spotless in Japanese
-EXAM1_QUESTIONS[25].options = ['ほか', 'ために', 'わりに', 'せいで',
+EXAM1_QUESTIONS[25].options = ['ほか', 'ために', 'わりに', 'せいで'];
+EXAM1_QUESTIONS.push(
   qV("問題1（漢字読み）", "山頂から見た海の<span class=\"u-kanji\">景色</span>は、忘れないほど美しかった。", ["けいしき", "けしき", "きしき", "けしょく"], 1, "<strong>景色（けしき）</strong>: phong cảnh."),
   qV("問題1（漢字読み）", "日本には春・夏・秋・冬の四つの<span class=\"u-kanji\">季節</span>がある。", ["きせつ", "ぎせつ", "きぜつ", "きしつ"], 0, "<strong>季節（きせつ）</strong>: mùa trong năm."),
   qV("問題1（漢字読み）", "パソコンが急に動かなくなった<span class=\"u-kanji\">原因</span>を調べている。", ["けんいん", "げんしん", "げんいん", "がんいん"], 2, "<strong>原因（げんいん）</strong>: nguyên nhân."),
@@ -17714,11 +17816,11 @@ EXAM1_QUESTIONS[25].options = ['ほか', 'ために', 'わりに', 'せいで',
   qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["いいですよ、何でしょうか。", "それは大変でしたね。", "行ってらっしゃい。"], 0, [{"role": "male", "text": "今、少しお時間よろしいでしょうか。", "vi": "Nam: Bây giờ chị có rảnh chút không ạ?"}, {"role": "female", "text": "1、いいですよ、何でしょうか。 2、それは大変でしたね。 3、行ってらっしゃい。", "vi": "1. Được thôi, có chuyện gì thế? / 2. Vất vả quá. / 3. Đi cẩn thận nhé."}], "Trả lời khi được hỏi xin chút thời gian → đáp án <strong>1</strong>.", "", true),
   qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["ええ、本当に助かりました。", "いいえ、どういたしまして。", "わかりました、すぐやります。"], 0, [{"role": "female", "text": "さっきの資料、部長に確認してもらえた？", "vi": "Nữ: Tài liệu lúc nãy trưởng phòng kiểm tra giúp chưa?"}, {"role": "male", "text": "1、ええ、本当に助かりました。 2、いいえ、どういたしまして。 3、わかりました、すぐやります。", "vi": "1. Ừ, thật sự được giúp nhiều lắm. / 2. Không có gì. / 3. Rõ rồi làm ngay."}], "Xác nhận đã được giúp xong → đáp án <strong>1</strong>.", "", true),
   qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["おめでとうございます。", "おつかれさまでした。", "おやすみなさい。"], 1, [{"role": "male", "text": "今日の仕事は終わったので、お先に失礼します。", "vi": "Nam: Việc hôm nay xong rồi, tôi xin phép về trước."}, {"role": "female", "text": "1、おめでとうございます。 2、おつかれさまでした。 3、おやすみなさい。", "vi": "1. Chúc mừng. / 2. Anh vất vả rồi ạ. / 3. Chúc ngủ ngon."}], "Chào đồng nghiệp ra về → <strong>おつかれさまでした</strong>.", "", true)
-];
+);
 EXAM1_QUESTIONS[25].answer = 0;
 EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài việc (nhờ giáo viên tiếng Nhật sửa), tôi còn nhờ bạn người Nhật chỉ cho cách nói tự nhiên.';
 
-    /* ---------- NGÂN HÀNG 6 ĐỀ THI THỬ JLPT N3 (TỔNG 128 CÂU) ---------- */
+    /* ---------- NGÂN HÀNG 7 ĐỀ THI THỬ JLPT N3 (TỔNG 714 CÂU) ---------- */
     const N3_EXAMS = [
       {
         id: 'exam_1',
@@ -18544,6 +18646,165 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
           qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["お先に失礼します。お疲れさまでした。", "おはようございます。", "はじめまして。"], 0, [{"role": "female", "text": "今日の作業はここまでですね。お疲れさまでした。", "vi": "Nữ: Công việc hôm nay tới đây thôi nhé. Anh vất vả rồi."}, {"role": "male", "text": "1、お先に失礼します。お疲れさまでした。 2、おはようございます。 3、はじめまして。", "vi": "1. Tôi xin phép về trước, chị vất vả rồi ạ. / 2. Chào buổi sáng. / 3. Rất hân hạnh lần đầu gặp."}], "Chào ra về cuối ngày làm việc chuẩn mực → đáp án <strong>1</strong>.", "", true),
           qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["ありがとうございます。全力で頑張ります！", "いいえ、とんでもないです。", "はい、結構です。"], 0, [{"role": "male", "text": "いよいよ明日が試験だね。今までよく頑張ったからきっと大丈夫だよ！", "vi": "Nam: Mai thi rồi đấy. Cậu đã cố gắng rất nhiều nên nhất định sẽ ổn thôi!"}, {"role": "female", "text": "1、ありがとうございます。全力で頑張ります！ 2、いいえ、とんでもないです。 3、はい、結構です。", "vi": "1. Cảm ơn anh, em sẽ cố gắng hết sức! / 2. Không có gì đâu. / 3. Vâng đủ rồi."}], "Cảm ơn lời cổ vũ trước ngày thi → đáp án <strong>1</strong>.", "", true)
         ]
+      },
+      {
+        id: "exam_7",
+        code: "Đề 07",
+        level: "Chuẩn JLPT 102 câu",
+        durationMin: 140,
+        title: "Đề thi thử N3 số 7 — Nhà ở, Giao thông & Cộng đồng (102 câu)",
+        subtitle: "Chuẩn JLPT N3 (140 phút): 35 Từ vựng nhà ở/giao thông, 23 Ngữ pháp, 16 Đọc hiểu & 28 Nghe hiểu Audio JP",
+        passages: {
+          e7_cloze: {
+            title: "問題3（文章の文法）：引っ越しと近所付き合い",
+            html: "<p>先月、新しい町に引っ越してきた<span class=\"blank-box\">1</span>、どこに何があるのかまったくわからなかった。最初は少し不安だったが、思い切って隣の家に挨拶に<span class=\"blank-box\">2</span>。</p>\n<p>すると、隣の方は笑顔で「わからないことがあったら、いつでも聞いてくださいね」と言って<span class=\"blank-box\">3</span>。近所のスーパーやゴミの出し方<span class=\"blank-box\">4</span>親切に教えてもらえて、本当にうれしかった。</p>\n<p>挨拶ひとつで気持ちがこんなに安心できるのだと、改めて<span class=\"blank-box\">5</span>。これからも地域の人とのつながりを大切にしていきたい。</p>",
+            translation: "Tháng trước tôi vừa mới chuyển đến thị trấn mới nên hoàn toàn không biết gì ở đâu. Ban đầu hơi lo lắng, nhưng tôi đã quyết định mạnh dạn sang chào hỏi nhà bên cạnh. Thế rồi người hàng xóm mỉm cười nói với tôi rằng 'Có gì không biết cứ hỏi bất cứ lúc nào nhé'. Tôi rất vui vì còn được chỉ dẫn tận tình cả về siêu thị gần nhà lẫn cách vứt rác. Một lần nữa tôi bắt đầu cảm nhận được chỉ một lời chào thôi cũng giúp lòng yên tâm đến nhường nào. Từ nay tôi muốn tiếp tục trân trọng sự gắn kết với mọi người trong khu phố."
+          },
+          e7_r1: {
+            title: "問題4（お知らせ）：エレベーター定期点検のご案内",
+            html: "<p><strong>【住民の皆様へ：エレベーター定期点検】</strong></p>\n<p><strong>10月14日（水）10:00〜12:00</strong>の間、安全確認のためエレベーターの定期点検を行います。この時間帯はエレベーターが完全に停止いたしますので、階段をご利用ください。</p>\n<p>なお、大きな荷物をお持ちの方や階段のご利用が難しい方は、<strong>1階管理人室</strong>までお知らせください。ご不便をおかけしますが、ご協力をお願いいたします。</p>",
+            translation: "Thông báo bảo trì định kỳ thang máy từ 10:00–12:00 Thứ Tư ngày 14/10. Trong khung giờ này thang máy ngừng hoạt động hoàn toàn, vui lòng dùng cầu thang bộ. Ai mang hành lý lớn hoặc khó đi cầu thang xin báo cho phòng quản lý tầng 1."
+          },
+          e7_r1b: {
+            title: "問題4（お知らせ）：市バス5番路線 ダイヤ改正について",
+            html: "<p><strong>【市バス5番路線 運行時刻変更のお知らせ】</strong></p>\n<p>いつも市バスをご利用いただきありがとうございます。<strong>11月1日</strong>より、5番路線（駅前〜さくら台）の<strong>平日の最終バス</strong>を「22時15分発」から<strong>「21時50分発」</strong>に変更いたします。</p>\n<p>なお、朝の運行時刻および<strong>土曜・休日の最終バス（21時30分発）</strong>に変更はありません。ご利用の際はお間違いのないようご注意ください。</p>",
+            translation: "Từ ngày 1/11, chuyến xe buýt cuối ngày thường của tuyến số 5 đổi từ 22h15 thành 21h50. Lịch chạy buổi sáng và chuyến cuối thứ Bảy/ngày lễ (21h30) không thay đổi."
+          },
+          e7_r1c: {
+            title: "問題4（メール）：アパート内見予約の確認",
+            html: "<p><strong>件名：</strong>今週土曜日の内見予約について</p>\n<p>山田様　お世話になっております。みどり不動産の鈴木です。</p>\n<p>ご予約いただいた通り、今週<strong>土曜日15時</strong>に東口駅前にてお待ち合わせのうえ、2件のアパートをご案内いたします。当日は本人確認のため、<strong>運転免許証または在留カード</strong>をご持参ください。</p>\n<p>もしご都合が悪くなった場合は、<strong>金曜日の18時まで</strong>にお電話またはメールにてご連絡ください。</p>",
+            translation: "Xác nhận lịch xem phòng thứ Bảy tuần này lúc 15h trước cửa Đông nhà ga (xem 2 căn hộ). Vui lòng mang theo bằng lái xe hoặc thẻ ngoại kiều để xác minh danh tính. Nếu bận xin báo trước 18h thứ Sáu."
+          },
+          e7_r1d: {
+            title: "問題4（案内）：駅前駐輪場のご利用ルール",
+            html: "<p><strong>【さくら駅前駐輪場 利用案内】</strong></p>\n<p>当駐輪場は、入庫から<strong>最初の1時間は無料</strong>、1時間を超えた場合は<strong>当日中100円</strong>でご利用いただけます。</p>\n<p>ただし、<strong>3日以上連続して止めることは禁止</strong>されています。違反した自転車は市の保管場所へ移動され、返却の際には<strong>2,000円の手数料</strong>がかかりますのでご注意ください。</p>",
+            translation: "Bãi gửi xe đạp trước ga Sakura: miễn phí 1 giờ đầu, quá 1 giờ là 100 yên trong ngày. Cấm gửi liên tục từ 3 ngày trở lên; xe vi phạm sẽ bị chuyển về kho thành phố và mất phí chuộc 2.000 yên."
+          },
+          e7_r2: {
+            title: "問題5（中文）：カーシェアリングの広がり",
+            html: "<p>最近、都市部を中心に「カーシェアリング」を利用する人が増えている。自分で車を買わなくても、必要なときだけ15分単位で車を借りられるサービスだ。毎月の駐車場代や保険料、車検の費用がかからないため、月に数回しか車に乗らない人にとっては大きな節約になる。予約もスマートフォンのアプリから24時間簡単にできる。</p>\n<p>しかし、不便な点もある。週末や連休は予約が集中して希望の時間に借りられないことがあり、また返却時間に遅れると次の利用者に迷惑がかかるため、<span class=\"n3e-u\">予定を自由に延ばしにくい</span>のだ。前の利用者のマナーによっては、車内が汚れていることもある。</p>\n<p>それでも、環境への意識の高まりや維持費の上昇を考えると、車は「所有するもの」から「必要なときだけ共有するもの」へ変わっていくだろう。大切なのは、流行に流されるのではなく、自分の生活スタイルに合った利用方法を選ぶことである。</p>",
+            translation: "Gần đây dịch vụ chia sẻ xe (car sharing) đang phổ biến ở đô thị, cho phép thuê theo từng 15 phút mà không tốn phí đỗ xe, bảo hiểm hay đăng kiểm hàng năm, đặt dễ dàng 24/24 qua ứng dụng. Tuy nhiên vẫn có bất tiện như khó đặt dịp cuối tuần/lễ và khó tự ý kéo dài lịch trình vì trả muộn sẽ phiền người thuê sau. Dù vậy, xe đang chuyển từ 'sở hữu' sang 'chia sẻ'; điều quan trọng là chọn cách sử dụng phù hợp với lối sống của bản thân."
+          },
+          e7_r2b: {
+            title: "問題5（中文）：地域の防災訓練に参加して",
+            html: "<p>先週の日曜日、町内会が主催する防災訓練に初めて参加した。正直なところ、休日の朝に早く起きるのが面倒で、前日まで行こうかどうか迷っていた。だが、同じマンションに住む先輩に誘われて、思い切って参加してみることにしたのだ。</p>\n<p>会場の小学校では、消防署の方から消火器の正しい使い方を教わったり、水と耐熱の袋だけでご飯を炊く方法を体験したりした。実際に体を動かしてみると、本や動画で見るよりずっと分かりやすく、意外と難しくないことに驚いた。また、今まで廊下ですれ違うだけだった近所のお年寄りとも自然に会話ができ、連絡先を交換することもできた。</p>\n<p>地震や水害はいつ起きるかわからない。いざというときに助け合えるように、<span class=\"n3e-u\">普段から地域の人の顔を知っておくこと</span>こそが、一番の備えなのかもしれない。</p>",
+            translation: "Chủ nhật tuần trước tôi lần đầu tham gia diễn tập phòng chống thiên tai của khu phố. Ban đầu tôi ngại dậy sớm ngày nghỉ nên phân vân, nhưng được đàn anh cùng chung cư rủ nên đi. Tại trường tiểu học, tôi học cách dùng bình chữa cháy và nấu cơm bằng túi chịu nhiệt; khi tự tay làm mới bất ngờ vì dễ hiểu và không khó như tưởng tượng. Tôi còn làm quen được với người lớn tuổi gần nhà. Thiên tai không báo trước, nên quen mặt hàng xóm từ ngày thường có lẽ chính là sự chuẩn bị tốt nhất."
+          },
+          e7_r3: {
+            title: "問題6（長文）：昔ながらの商店街が再び注目される理由",
+            html: "<p>大型スーパーやインターネット通販の普及により、長い間「元気がない」「シャッターが閉まった店が多い」と言われていた昔ながらの商店街。しかし近年、こうした商店街が見直され、若い世代にも人気を集める例が全国各地で増えている。</p>\n<p>大型店には、品ぞろえが豊富で安く買えるという大きな魅力がある。一方で、商店街の良さは何といっても「人との距離の近さ」だ。八百屋の店主に「今日はこの大根が甘いよ」と勧められたり、魚屋で簡単な料理法を教えてもらったりするやり取りは、画面越しの買い物では決して味わえない。顔なじみの店が増えると、毎日の買い物そのものが楽しみになる。</p>\n<p>さらに最近では、空き店舗を利用して若い人がおしゃれなカフェやパン屋、雑貨店を開く動きも広がっている。昔からの店と新しい店が協力して季節のイベントやスタンプラリーを開くことで、休日に家族連れで訪れる人が増えた商店街もあるという。</p>\n<p>もちろん、店主の高齢化や後継者不足など、解決すべき課題はまだ多い。それでも、買い物をするだけの場所ではなく、地域の人々が集まり交流する場としての商店街の価値は、デジタル化が進む現代だからこそ、ますます大きくなっているのではないだろうか。</p>",
+            translation: "Từng bị cho là ảm đạm vì siêu thị lớn và mua sắm online, những khu phố mua sắm truyền thống (shotengai) gần đây đang được chú ý trở lại kể cả với giới trẻ. Nếu siêu thị mạnh về sự đa dạng và giá rẻ, thì sức hút của shotengai nằm ở 'khoảng cách gần gũi giữa người với người' qua những lời gợi ý của chủ quán rau, quán cá. Ngoài ra nhiều người trẻ mở quán cà phê, tiệm bánh tại các cửa hàng bỏ trống và hợp tác cùng tiệm cũ tổ chức sự kiện cuối tuần. Dù vẫn còn thách thức như chủ tiệm lớn tuổi và thiếu người kế nghiệp, trong thời đại số hóa, giá trị của shotengai như một nơi kết nối cộng đồng lại càng trở nên to lớn hơn."
+          },
+          e7_r4: {
+            title: "問題7（情報検索）：あおぞら市 レンタサイクル利用案内",
+            html: "<div class=\"jp-text space-y-3\">\n<p><strong>【あおぞら市 駅前レンタサイクル 料金・利用案内】</strong></p>\n<table style=\"width:100%; border-collapse:collapse; font-size:13px;\">\n  <tr style=\"background:var(--primary-soft);\">\n    <th style=\"border:1px solid var(--border); padding:6px;\">自転車の種類</th>\n    <th style=\"border:1px solid var(--border); padding:6px;\">基本料金（2時間まで）</th>\n    <th style=\"border:1px solid var(--border); padding:6px;\">追加料金（1時間ごと）</th>\n    <th style=\"border:1px solid var(--border); padding:6px;\">1日パック</th>\n    <th style=\"border:1px solid var(--border); padding:6px;\">利用条件</th>\n  </tr>\n  <tr><td style=\"border:1px solid var(--border); padding:6px;\">① 一般自転車</td><td style=\"border:1px solid var(--border); padding:6px;\">300円</td><td style=\"border:1px solid var(--border); padding:6px;\">100円</td><td style=\"border:1px solid var(--border); padding:6px;\">800円</td><td style=\"border:1px solid var(--border); padding:6px;\">中学生以上</td></tr>\n  <tr><td style=\"border:1px solid var(--border); padding:6px;\">② 電動アシスト</td><td style=\"border:1px solid var(--border); padding:6px;\">500円</td><td style=\"border:1px solid var(--border); padding:6px;\">200円</td><td style=\"border:1px solid var(--border); padding:6px;\">1,200円</td><td style=\"border:1px solid var(--border); padding:6px;\">16歳以上</td></tr>\n  <tr><td style=\"border:1px solid var(--border); padding:6px;\">③ 子ども用</td><td style=\"border:1px solid var(--border); padding:6px;\">200円</td><td style=\"border:1px solid var(--border); padding:6px;\">100円</td><td style=\"border:1px solid var(--border); padding:6px;\">600円</td><td style=\"border:1px solid var(--border); padding:6px;\">小学生以下（保護者同伴）</td></tr>\n</table>\n<p class=\"text-xs text-slate-500\">※<strong>営業時間：</strong>8:30〜18:00（最終受付 16:00）／ <strong>定休日：</strong>毎週火曜日<br/>※<strong>割引制度：</strong>あおぞら市民の方、または学生（学生証提示）は<strong>1日パックが100円引き</strong>になります（市民割引と学生割引の併用は不可。時間制料金は割引対象外）。<br/>※初回利用時は本人確認書類をご提示ください。</p>\n</div>",
+            translation: "Hướng dẫn thuê xe đạp trước ga TP Aozora: ① Xe thường (từ THCS): cơ bản 2h 300 yên, thêm 100 yên/h, gói ngày 800 yên; ② Xe trợ lực điện (từ 16 tuổi): cơ bản 2h 500 yên, thêm 200 yên/h, gói ngày 1.200 yên; ③ Xe trẻ em (tiểu học trở xuống, có người lớn đi kèm): cơ bản 2h 200 yên, thêm 100 yên/h, gói ngày 600 yên. Giờ mở cửa 8:30–18:00 (nhận khách đến 16:00), nghỉ Thứ Ba. Giảm 100 yên gói ngày cho cư dân TP Aozora hoặc học sinh/sinh viên (không cộng dồn, không áp dụng cho giá theo giờ)."
+          }
+        },
+        questions: [
+          qV("問題1（漢字読み）", "電車は予定通り10時に<span class=\"n3e-u\">到着</span>した。", ["とうちゃく", "どうちゃく", "とちゃく", "とうじゃく"], 0, "<strong>到着（とうちゃく）</strong>: đến nơi. Trái nghĩa là 出発（しゅっぱつ）."),
+          qV("問題1（漢字読み）", "自転車のブレーキが壊れたので、店で<span class=\"n3e-u\">修理</span>してもらった。", ["しゅり", "しゅうり", "じゅうり", "しゅうい"], 1, "<strong>修理（しゅうり）</strong>: sửa chữa. Chú ý trường âm しゅう."),
+          qV("問題1（漢字読み）", "朝の通勤時間は、駅前の<span class=\"n3e-u\">道路</span>がとても混んでいる。", ["とおろ", "とうろ", "どうろ", "どろ"], 2, "<strong>道路（どうろ）</strong>: đường bộ, con đường."),
+          qV("問題1（漢字読み）", "連休の最終日は、空港も新幹線もひどく<span class=\"n3e-u\">混雑</span>する。", ["こんさつ", "ごんざつ", "こんたつ", "こんざつ"], 3, "<strong>混雑（こんざつ）</strong>: đông đúc, chen chúc, tắc nghẽn."),
+          qV("問題1（漢字読み）", "このマンションは新しい<span class=\"n3e-u\">設備</span>が整っていて快適だ。", ["せつび", "ぜつび", "せび", "せつぴ"], 0, "<strong>設備（せつび）</strong>: trang thiết bị, cơ sở vật chất."),
+          qV("問題1（漢字読み）", "来月からアパートの<span class=\"n3e-u\">家賃</span>が少し上がるそうだ。", ["かちん", "いえちん", "やちん", "やじん"], 2, "<strong>家賃（やちん）</strong>: tiền thuê nhà hàng tháng."),
+          qV("問題1（漢字読み）", "この公園では、夜間に火を使うことが<span class=\"n3e-u\">禁止</span>されている。", ["ぎんし", "きんし", "きんじ", "こんし"], 1, "<strong>禁止（きんし）</strong>: nghiêm cấm (vd: 駐車禁止, 撮影禁止)."),
+          qV("問題1（漢字読み）", "自宅から会社までの<span class=\"n3e-u\">距離</span>は、自転車でおよそ5キロだ。", ["きょうり", "ぎょり", "くり", "きょり"], 3, "<strong>距離（きょり）</strong>: khoảng cách, cự ly."),
+          qV("問題2（表記）", "道で財布を拾ったので、近くの<span class=\"n3e-u\">けいさつ</span>に届けた。", ["警察", "警祭", "啓察", "経察"], 0, "<strong>警察（けいさつ）</strong>: cảnh sát. Gồm chữ 警 (cảnh) và 察 (sát)."),
+          qV("問題2（表記）", "申込用紙に氏名と現在の<span class=\"n3e-u\">じゅうしょ</span>を記入してください。", ["住処", "住所", "注所", "住書"], 1, "<strong>住所（じゅうしょ）</strong>: địa chỉ nơi ở."),
+          qV("問題2（表記）", "駅のすぐ近くにスーパーがあって、とても<span class=\"n3e-u\">べんり</span>だ。", ["便理", "弁利", "便利", "変利"], 2, "<strong>便利（べんり）</strong>: tiện lợi. Trái nghĩa là 不便（ふべん）."),
+          qV("問題2（表記）", "引っ越しのときに、古くなった<span class=\"n3e-u\">かぐ</span>を処分した。", ["家貝", "科具", "加具", "家具"], 3, "<strong>家具（かぐ）</strong>: đồ nội thất (bàn, ghế, tủ...)."),
+          qV("問題2（表記）", "自転車に乗るときは、ヘルメットをかぶると<span class=\"n3e-u\">あんぜん</span>だ。", ["案全", "安全", "安前", "暗全"], 1, "<strong>安全（あんぜん）</strong>: an toàn. Trái nghĩa là 危険（きけん）."),
+          qV("問題2（表記）", "駅に到着したら、すぐ私に<span class=\"n3e-u\">れんらく</span>してください。", ["蓮絡", "連格", "連絡", "練絡"], 2, "<strong>連絡（れんらく）</strong>: liên lạc."),
+          qV("問題3（文脈規定）", "信号が赤に変わったので、（　　）の前で立ち止まった。", ["駐車場", "横断歩道", "踏切", "改札口"], 1, "<strong>横断歩道（おうだんほどう）</strong>: vạch kẻ sang đường cho người đi bộ."),
+          qV("問題3（文脈規定）", "この町は電車もバスも本数が多く、（　　）がとてもいい。", ["交通の便", "天気予報", "予約状況", "営業時間"], 0, "<strong>交通の便がいい（こうつうのべんがいい）</strong>: giao thông thuận tiện."),
+          qV("問題3（文脈規定）", "台所の冷蔵庫が突然（　　）して、中が冷えなくなってしまった。", ["解決", "登録", "故障", "参加"], 2, "<strong>故障（こしょう）</strong>: hỏng hóc máy móc, thiết bị."),
+          qV("問題3（文脈規定）", "重いスーツケースを階段の上まで運んでくれて、本当に（　　）。", ["困った", "迷った", "疲れた", "助かった"], 3, "<strong>助かった（たすかった）</strong>: thật là may/được giúp đỡ rất nhiều."),
+          qV("問題3（文脈規定）", "夜遅い時間に大きな音を出すと、近所の（　　）になるので気をつけよう。", ["応援", "迷惑", "安心", "準備"], 1, "<strong>迷惑（めいわく）</strong>: sự phiền hà, quấy rầy (迷惑になる / 迷惑をかける)."),
+          qV("問題3（文脈規定）", "大雨の影響で、この路線の電車が15分ほど（　　）している。", ["遅延", "発展", "節約", "確認"], 0, "<strong>遅延（ちえん）</strong>: chậm chuyến, trễ giờ (thường dùng cho tàu xe)."),
+          qV("問題3（文脈規定）", "この新しいビルはオートロックやカメラがあり、（　　）対策がしっかりしている。", ["予報", "翻訳", "防犯", "観光"], 2, "<strong>防犯（ぼうはん）</strong>: phòng chống tội phạm, an ninh."),
+          qV("問題3（文脈規定）", "次の駅で急行に（　　）と、目的地に10分早く着きますよ。", ["受け取る", "片付ける", "見送る", "乗り換える"], 3, "<strong>乗り換える（のりかえる）</strong>: chuyển tàu, đổi tuyến xe."),
+          qV("問題3（文脈規定）", "サインをする前に、契約書の内容を隅々までよく（　　）してください。", ["移動", "確認", "割引", "注文"], 1, "<strong>確認（かくにん）</strong>: kiểm tra, xác nhận kỹ."),
+          qV("問題3（文脈規定）", "雨の日は駅の階段が（　　）やすいので、足元に注意してください。", ["曲がり", "乾き", "滑り", "壊れ"], 2, "<strong>滑りやすい（すべりやすい）</strong>: dễ bị trơn trượt."),
+          qV("問題3（文脈規定）", "いざというときの地震に備えて、水や食料を（　　）しておくことが大切だ。", ["準備", "説明", "報告", "紹介"], 0, "<strong>準備しておく</strong>: chuẩn bị sẵn trước."),
+          qV("問題4（言い換え類義）", "この通りの前はずっと<span class=\"n3e-u\">駐車</span>禁止になっています。", ["車を洗うこと", "車を止めること", "車を売ること", "車を借りること"], 1, "<strong>駐車（ちゅうしゃ）</strong> = 車を止めること (đỗ xe)."),
+          qV("問題4（言い換え類義）", "新しいアパートは駅から<span class=\"n3e-u\">徒歩</span>10分の場所にある。", ["走って", "自転車で", "歩いて", "バスで"], 2, "<strong>徒歩（とほ）</strong> = 歩いて (đi bộ)."),
+          qV("問題4（言い換え類義）", "午後に友達が遊びに来るので、午前中に部屋を<span class=\"n3e-u\">片付ける</span>つもりだ。", ["きれいに整理する", "大きく広げる", "電気を暗くする", "他の人に貸す"], 0, "<strong>片付ける（かたづける）</strong> = きれいに整理する (dọn dẹp gọn gàng)."),
+          qV("問題4（言い換え類義）", "会社の転勤で、来月大阪へ<span class=\"n3e-u\">引っ越す</span>ことになった。", ["旅行に出かける", "仕事を探す", "買い物に行く", "住む場所を変える"], 3, "<strong>引っ越す（ひっこす）</strong> = 住む場所を変える (chuyển nhà)."),
+          qV("問題4（言い換え類義）", "この路線バスは<span class=\"n3e-u\">終点</span>までおよそ40分かかります。", ["最初の停留所", "一番安い停留所", "最後の停留所", "一番大きい駅"], 2, "<strong>終点（しゅうてん）</strong> = 最後の停留所 (bến cuối, trạm cuối)."),
+          qV("問題5（用法）", "次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。<br/><strong>案の定（あんのじょう）</strong>", ["案の定、明日の天気が晴れるといいなと思う。", "空が急に暗くなったと思ったら、案の定雨が降り出した。", "健康のために、毎日案の定ジョギングをしている。", "美術館で案の定その絵を初めて見ることができた。"], 1, "<strong>案の定</strong>: đúng như dự đoán (thường là điều lo ngại/đã đoán trước)."),
+          qV("問題5（用法）", "次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。<br/><strong>うっかり</strong>", ["急いで家を出たので、うっかり鍵を部屋の中に忘れてしまった。", "彼は3年間留学したので、うっかり日本語が上手だ。", "電車に遅れそうだから、うっかり駅まで走って行こう。", "明日は祝日なので、うっかり会社は休みです。"], 0, "<strong>うっかり</strong>: lơ đãng, sơ ý, lỡ quên làm gì đó."),
+          qV("問題5（用法）", "次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。<br/><strong>なるべく</strong>", ["昨日の夕方は、なるべく強い雨が降った。", "このアパートは私一人にはなるべく広すぎる。", "夕方は道が混むので、なるべく早めに出発しましょう。", "彼はさっきなるべく東京駅に到着したばかりだ。"], 2, "<strong>なるべく</strong>: càng... càng tốt, cố gắng hết mức có thể (thường đi với câu đề nghị/ý chí)."),
+          qV("問題5（用法）", "次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。<br/><strong>ようやく</strong>", ["お腹がすいたから、ようやく今から昼ごはんを食べよう。", "彼女は健康のために、毎日ようやく6時に起きている。", "ようやく来週の木曜日に大事なテストがあります。", "大雪でバスが遅れていたが、1時間待ってようやく到着した。"], 3, "<strong>ようやく</strong>: cuối cùng thì cũng (sau thời gian chờ đợi/vất vả)."),
+          qV("問題5（用法）", "次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。<br/><strong>わざわざ</strong>", ["朝起きたら、毎日わざわざ顔を洗って歯を磨きます。", "雨の中、駅までわざわざ迎えに来てくれてありがとう。", "さっきまで晴れていたのに、わざわざ雨が降ってきた。", "このマンションはわざわざ駅から歩いて3分です。"], 1, "<strong>わざわざ</strong>: cất công, bỏ công sức làm việc gì đó (thường dùng khi cảm ơn hoặc ngạc nhiên)."),
+          qG("問題1（文法形式）", "道路の工事が終わる（　　）、この道は車が通れません。", ["まで", "ながら", "ばかり", "ほど"], 0, "<strong>～まで</strong>: cho đến khi (hành động/trạng thái kéo dài tới thời điểm kết thúc công trình)."),
+          qG("問題1（文法形式）", "新しい橋が完成した（　　）、通勤時間が半分に短くなった。", ["せいで", "おかげで", "わりに", "くせに"], 1, "<strong>～おかげで</strong>: nhờ có... (dùng cho kết quả tốt đẹp, tích cực)."),
+          qG("問題1（文法形式）", "激しく雨が降っている（　　）、店の前には大勢の人が並んでいる。", ["から", "ので", "のに", "ため"], 2, "<strong>～のに</strong>: mặc dù... thế nhưng vẫn... (diễn tả sự tương phản/bất ngờ)."),
+          qG("問題1（文法形式）", "引っ越しの荷物を減らすため、読まない本は友達にあげる（　　）。", ["はずがない", "わけではない", "かどうか", "ことにした"], 3, "<strong>～ことにした</strong>: đã quyết định làm gì (ý chí của bản thân)."),
+          qG("問題1（文法形式）", "駅前で事故があった（　　）、バスが30分も遅れてしまった。", ["おかげで", "せいで", "ように", "とおりに"], 1, "<strong>～せいで</strong>: tại vì... (dùng cho nguyên nhân dẫn đến kết quả tiêu cực)."),
+          qG("問題1（文法形式）", "夜は人通りが少なくて危ないので、明るい大通りを歩く（　　）。", ["ようにしている", "かもしれない", "らしい", "ばかりだ"], 0, "<strong>～ようにしている</strong>: cố gắng duy trì một thói quen tốt."),
+          qG("問題1（文法形式）", "この市民広場は、小さな子ども（　　）お年寄りまで、みんなに親しまれている。", ["より", "しか", "から", "でも"], 2, "<strong>AからBまで</strong>: từ A cho đến tận B (phạm vi đối tượng rộng)."),
+          qG("問題1（文法形式）", "自転車は決められた駐輪場（　　）止めてはいけません。", ["だけに", "ついでに", "とおりに", "以外に"], 3, "<strong>～以外に</strong>: ngoài... ra (không được đỗ ngoài bãi quy định)."),
+          qG("問題1（文法形式）", "大きな駅に近づく（　　）、周りの建物が高くなっていった。", ["につれて", "かわりに", "ように", "ことに"], 0, "<strong>～につれて</strong>: cùng với sự thay đổi A thì B cũng thay đổi theo."),
+          qG("問題1（文法形式）", "出発前に地図を何度も確認した（　　）、結局道に迷ってしまった。", ["おかげで", "にもかかわらず", "について", "によって"], 1, "<strong>～にもかかわらず</strong>: mặc dù đã... nhưng vẫn..."),
+          qG("問題1（文法形式）", "アパート契約の更新（　　）、ご不明な点はお問い合わせください。", ["にとって", "に対して", "に関して", "によって"], 2, "<strong>～に関して</strong>: liên quan đến (lĩnh vực/chủ đề trang trọng)."),
+          qG("問題1（文法形式）", "急いでいたので、玄関の電気をつけた（　　）出かけてしまったようだ。", ["だけ", "ばかり", "ほど", "まま"], 3, "<strong>V-たまま</strong>: giữ nguyên trạng thái (để đèn sáng nguyên rồi đi ra ngoài)."),
+          qG("問題1（文法形式）", "実際に一度住んでみない（　　）、この町の本当の住みやすさはわからない。", ["ことには", "ばかりに", "かわりに", "はずには"], 0, "<strong>～ないことには</strong>: nếu không làm A thì không thể B."),
+          qG("問題2（文の組み立て ★）", "この通りは、昼間 ＿＿＿ ＿＿＿ <strong>★</strong> ＿＿＿ 静かになる。", ["けれども", "にぎやかだ", "は", "夜になると"], 0, "Thứ tự đúng: <strong>は (3) → にぎやかだ (2) → けれども (1 ★) → 夜になると (4)</strong>."),
+          qG("問題2（文の組み立て ★）", "私は毎朝、電車が ＿＿＿ ＿＿＿ <strong>★</strong> ＿＿＿ している。", ["出るように", "家を", "混む", "前に"], 1, "Thứ tự đúng: <strong>混む (3) → 前に (4) → 家を (2 ★) → 出るように (1)</strong>."),
+          qG("問題2（文の組み立て ★）", "あの商店街のパン屋はおいしい ＿＿＿ ＿＿＿ <strong>★</strong> ＿＿＿ 人が多い。", ["遠く", "ので", "からも", "買いに来る"], 2, "Thứ tự đúng: <strong>ので (2) → 遠く (1) → からも (3 ★) → 買いに来る (4)</strong>."),
+          qG("問題2（文の組み立て ★）", "駅を出たら急に雨が ＿＿＿ ＿＿＿ <strong>★</strong> ＿＿＿ 助かりました。", ["貸してもらえて", "ので", "降ってきた", "傘を"], 3, "Thứ tự đúng: <strong>降ってきた (3) → ので (2) → 傘を (4 ★) → 貸してもらえて (1)</strong>."),
+          qG("問題2（文の組み立て ★）", "新しく部屋を探す ＿＿＿ ＿＿＿ <strong>★</strong> ＿＿＿ 確認したほうがいい。", ["周りに", "ときは", "スーパーがあるか", "どうか"], 2, "Thứ tự đúng: <strong>ときは (2) → 周りに (1) → スーパーがあるか (3 ★) → どうか (4)</strong>."),
+          qG("問題3（文章の文法）", "文章の<strong>【 1 】</strong>に入る最もよいものを選びなさい。", ["ばかりで", "ばかりに", "おかげで", "せいで"], 0, "<strong>～たばかりで</strong>: vì vừa mới (chuyển nhà đến) nên hoàn toàn chưa biết gì ở đâu.", "e7_cloze"),
+          qG("問題3（文章の文法）", "文章の<strong>【 2 】</strong>に入る最もよいものを選びなさい。", ["行くはずだった", "行くことにした", "行ったばかりだ", "行かないでおいた"], 1, "<strong>～ことにした</strong>: quyết định mạnh dạn sang chào hỏi hàng xóm.", "e7_cloze"),
+          qG("問題3（文章の文法）", "文章の<strong>【 3 】</strong>に入る最もよいものを選びなさい。", ["あげた", "もらった", "くれた", "やった"], 2, "<strong>～てくれた</strong>: người khác (hàng xóm) nói lời thân thiện cho phía mình.", "e7_cloze"),
+          qG("問題3（文章の文法）", "文章の<strong>【 4 】</strong>に入る最もよいものを選びなさい。", ["によって", "に対して", "をとおして", "についても"], 3, "<strong>～についても</strong>: cả về (siêu thị gần nhà và cách vứt rác) cũng được chỉ dẫn tận tình.", "e7_cloze"),
+          qG("問題3（文章の文法）", "文章の<strong>【 5 】</strong>に入る最もよいものを選びなさい。", ["感じるようになった", "感じてしまった", "感じなかった", "感じるはずがない"], 0, "<strong>～ようになった</strong>: bắt đầu cảm nhận ra/nhận thức rõ điều gì đó.", "e7_cloze"),
+          qR("問題4（短文読解）", "e7_r1", "10月14日（水）の11時に大きな荷物を持って帰ってきた住民は、どうすればよいですか。", ["点検員に頼んでエレベーターを動かしてもらう", "1階管理人室に知らせる", "12時まで荷物を外に置いたままにする", "すぐに階段で運ばなければならない"], 1, "Thông báo ghi rõ từ 10:00–12:00 thang máy dừng hẳn; người có hành lý lớn báo cho <strong>1階管理人室</strong>."),
+          qR("問題4（短文読解）", "e7_r1b", "11月の月曜日に5番路線の最終バスに乗る場合、何時発ですか。", ["21時30分", "21時50分", "22時00分", "22時15分"], 1, "Thứ Hai là ngày thường (平日) nên từ 1/11 chuyến cuối đổi sang <strong>21時50分発</strong>."),
+          qR("問題4（短文読解）", "e7_r1c", "山田さんが土曜日の内見のときに必ず持っていく必要があるものは何ですか。", ["契約金の現金", "部屋の間取り図", "運転免許証または在留カード", "印鑑2本"], 2, "Email ghi rõ mang theo giấy tờ tùy thân để xác minh: <strong>運転免許証または在留カード</strong>."),
+          qR("問題4（短文読解）", "e7_r1d", "朝9時から午後2時まで（5時間）自転車を止めた場合、利用料金はいくらですか。", ["無料", "100円", "400円", "2,000円"], 1, "Quá 1 giờ đầu miễn phí thì tính trọn gói trong ngày là <strong>100円</strong>."),
+          qR("問題5（中文読解）", "e7_r2", "カーシェアリングの利点として、文章の内容に合っているものはどれですか。", ["駐車場代や毎年の保険料がかからない", "連休でも必ず希望の時間に予約できる", "返却時間をいつでも自由に延ばせる", "誰でも無料で利用できる"], 0, "Đoạn 1 nêu rõ không mất phí đỗ xe, bảo hiểm hay đăng kiểm hàng năm (<em>駐車場代や保険料、車検の費用がかからない</em>)."),
+          qR("問題5（中文読解）", "e7_r2", "下線部「予定を自由に延ばしにくい」のはなぜですか。", ["アプリが夜間に使えなくなるから", "15分以上は借りられない決まりがあるから", "返却時間に遅れると次の利用者に迷惑がかかるから", "ガソリン代が急に高くなるから"], 2, "Đoạn 2: <em>返却時間に遅れると次の利用者に迷惑がかかるため、予定を自由に延ばしにくい</em>."),
+          qR("問題5（中文読解）", "e7_r2", "この文章で、筆者が一番伝えたいことは何ですか。", ["これからは誰でも自分で車を買うべきだ", "カーシェアリングは不便なので利用しないほうがいい", "都市部では駐車場代がどんどん安くなっている", "自分の生活スタイルに合った車の利用方法を選ぶことが大切だ"], 3, "Đoạn cuối nhấn mạnh cần chọn cách dùng xe phù hợp với lối sống của bản thân."),
+          qR("問題5（中文読解）", "e7_r2b", "筆者が前日まで防災訓練への参加を迷っていた理由は何ですか。", ["参加費が高いと思っていたから", "休日の朝に早く起きるのが面倒だったから", "会場の小学校が遠すぎたから", "天気予報で雨が降ると言っていたから"], 1, "Đoạn 1: <em>休日の朝に早く起きるのが面倒で、前日まで行こうかどうか迷っていた</em>."),
+          qR("問題5（中文読解）", "e7_r2b", "防災訓練に参加してみて、筆者が驚いたことは何ですか。", ["消火器の使い方や災害時の調理が意外と難しくなかったこと", "町内会の参加者が一人もいなかったこと", "耐熱の袋ではご飯がまったく炊けなかったこと", "訓練が夜遅くまで続いたこと"], 0, "Đoạn 2: tự tay thực hành thấy dễ hiểu hơn sách/video và bất ngờ vì <em>意外と難しくないこと</em>."),
+          qR("問題5（中文読解）", "e7_r2b", "下線部「普段から地域の人の顔を知っておくこと」について、筆者はどのように考えていますか。", ["プライバシーを守るために避けたほうがいい", "いざというときに助け合うための一番の備えになる", "あまり役には立たないが、楽しいのでやったほうがいい", "お年寄りだけがやれば十分だ"], 1, "Đoạn cuối khẳng định biết mặt hàng xóm từ ngày thường chính là sự chuẩn bị tốt nhất để giúp nhau khi hữu sự."),
+          qR("問題6（長文読解）", "e7_r3", "商店街ならではの魅力として、本文に挙げられているものはどれですか。", ["大型スーパーより品ぞろえが豊富で安いこと", "インターネットで24時間いつでも注文できること", "店主と気軽に会話しながら買い物を楽しめること", "すべての店に広い駐車場がついていること"], 2, "Đoạn 2 nhấn mạnh khoảng cách gần gũi giữa người với người và cuộc trò chuyện cùng chủ tiệm rau/cá."),
+          qR("問題6（長文読解）", "e7_r3", "若い世代が商店街に関わっている具体例はどれですか。", ["空き店舗を利用してカフェやパン屋を開いている", "古い商店街の建物をすべて取り壊している", "大型スーパーの中に新しい店を作っている", "商店街の地図をインターネットで販売している"], 0, "Đoạn 3: <em>空き店舗を利用して若い人がおしゃれなカフェやパン屋、雑貨店を開く動きも広がっている</em>."),
+          qR("問題6（長文読解）", "e7_r3", "本文の中で指摘されている、商店街が抱える課題は何ですか。", ["新しいカフェが多すぎて食料品が買えないこと", "イベントに来る家族連れが多すぎること", "店主の高齢化や後継者不足", "大型スーパーとの距離が遠すぎること"], 2, "Đoạn 4 nêu rõ thách thức là chủ tiệm lớn tuổi và thiếu người kế nghiệp (<em>店主の高齢化や後継者不足</em>)."),
+          qR("問題6（長文読解）", "e7_r3", "デジタル化が進む現代における商店街の価値を、筆者はどう見ていますか。", ["やがて完全に消えてしまうので残す意味はない", "買い物をするためだけの場所として残れば十分だ", "若い世代にはまったく必要とされていない", "地域の人々が集まり交流する場として、ますます大きくなっている"], 3, "Câu kết bài: giá trị làm nơi cộng đồng tụ họp giao lưu ngày càng lớn hơn trong thời đại số hóa."),
+          qR("問題7（情報検索）", "e7_r4", "あおぞら市外に住む大学生（19歳）が、電動アシスト自転車を4時間借りる場合、最も安い料金はいくらですか。", ["800円", "900円", "1,100円", "1,200円"], 1, "Tính theo giờ: 500円 (2 giờ đầu) + 200円×2 giờ = <strong>900円</strong> (rẻ hơn gói 1 ngày giảm giá sinh viên 1.200−100 = 1.100円)."),
+          qR("問題7（情報検索）", "e7_r4", "あおぞら市民の父親が「一般自転車」、小学生の子どもが「子ども用」をそれぞれ1日パックで借りる場合、2人の合計料金はいくらですか。", ["1,200円", "1,300円", "1,400円", "1,500円"], 0, "Cả 2 đều là cư dân TP Aozora nên mỗi gói 1 ngày giảm 100円: (800−100) + (600−100) = 700 + 500 = <strong>1,200円</strong>."),
+          qL("問題1（課題理解）", "男の人はまず何をしますか。", ["銀行へ行く", "ガス会社に電話する", "郵便局へ行く", "荷物を段ボールに入れる"], 1, [{"role": "narrator", "text": "1番。部屋で女の人と男の人が引っ越しの準備について話しています。男の人はまず何をしますか。", "vi": "Câu 1. Trong phòng, hai người nói về chuẩn bị chuyển nhà. Người nam trước tiên làm gì?"}, {"role": "female", "text": "荷造りはもう終わったの？", "vi": "Nữ: Anh đóng gói đồ xong chưa?"}, {"role": "male", "text": "うん、段ボールには全部入れたよ。あとは銀行と郵便局の手続きと、ガスを止める連絡が残ってるんだ。", "vi": "Nam: Rồi, cho hết vào thùng rồi. Còn thủ tục ngân hàng, bưu điện và báo cắt gas thôi."}, {"role": "female", "text": "ガス会社は17時までだから、銀行より先に電話したほうがいいよ。", "vi": "Nữ: Công ty gas làm đến 17h thôi, anh gọi điện trước khi ra ngân hàng đi."}, {"role": "male", "text": "そうだね、今すぐかけるよ。", "vi": "Nam: Đúng rồi, anh gọi ngay đây."}], "Người nam quyết định gọi ngay cho công ty gas trước (<em>今すぐかけるよ</em>) → đáp án <strong>2</strong>.", "", false),
+          qL("問題1（課題理解）", "女の人は駅に着いたら、最初にどこへ行きますか。", ["バス停", "改札の前の売店", "みどりの窓口", "駐輪場"], 2, [{"role": "narrator", "text": "2番。電話で男の人と女の人が話しています。女の人は駅に着いたら、最初にどこへ行きますか。", "vi": "Câu 2. Nói chuyện điện thoại. Người nữ tới ga sẽ đi đâu đầu tiên?"}, {"role": "male", "text": "駅に着いたら、南口のバス停で待ってるね。", "vi": "Nam: Cậu tới ga thì tớ đợi ở bến xe buýt cửa Nam nhé."}, {"role": "female", "text": "ありがとう。でもその前に定期券を更新したいから、みどりの窓口に寄っていくね。売店でお茶も買いたいけど、それは後でいいや。", "vi": "Nữ: Cảm ơn nhé. Nhưng trước đó tớ muốn gia hạn vé tháng nên sẽ ghé quầy Midori no Madoguchi trước. Mua trà ở quầy hàng để sau cũng được."}], "Người nữ ghé <strong>みどりの窓口</strong> để gia hạn vé tháng trước khi ra bến xe buýt → đáp án <strong>3</strong>.", "", false),
+          qL("問題1（課題理解）", "男の人は明日、管理人室で何を受け取りますか。", ["駐輪シール", "指定ゴミ袋", "郵便受けの鍵", "地域の防災地図"], 0, [{"role": "narrator", "text": "3番。マンションの受付で男の人が管理人と話しています。男の人は明日、管理人室で何を受け取りますか。", "vi": "Câu 3. Tại quầy quản lý chung cư. Ngày mai người nam nhận gì ở phòng quản lý?"}, {"role": "male", "text": "すみません、自転車置き場を使いたいんですが。", "vi": "Nam: Xin lỗi, tôi muốn dùng bãi gửi xe đạp ạ."}, {"role": "female", "text": "かしこまりました。今日こちらの申込書を書いていただければ、明日の朝、管理人室で駐輪シールをお渡しします。郵便受けの鍵とゴミ袋はもうお持ちですよね。", "vi": "Quản lý: Vâng, hôm nay anh điền đơn này, sáng mai tôi sẽ đưa tem gửi xe đạp ở phòng quản lý. Chìa khóa hòm thư và túi rác anh có rồi đúng không?"}, {"role": "male", "text": "はい、大丈夫です。よろしくお願いします。", "vi": "Nam: Vâng có rồi ạ. Xin nhờ cô."}], "Ngày mai nhận tem gửi xe đạp (<em>駐輪シール</em>) → đáp án <strong>1</strong>.", "", false),
+          qL("問題1（課題理解）", "女の人は今日、どこで夕食を買って帰りますか。", ["駅前のコンビニ", "デパートの地下", "スーパー", "商店街の総菜屋"], 3, [{"role": "narrator", "text": "4番。帰り道で夫婦が話しています。女の人は今日、どこで夕食を買って帰りますか。", "vi": "Câu 4. Vợ chồng nói chuyện trên đường về. Hôm nay người vợ mua bữa tối ở đâu?"}, {"role": "male", "text": "駅前のスーパー、今日は棚卸しで早く閉まったみたいだよ。", "vi": "Chồng: Siêu thị trước ga hôm nay kiểm kê nên đóng sớm rồi thì phải."}, {"role": "female", "text": "あら、困ったわね。コンビニのお弁当だと少し物足りないし、デパートは遠いし……。あ、商店街のお総菜屋さんならまだ開いてるはずだから、そこで買って帰りましょう。", "vi": "Vợ: Ôi phiền nhỉ. Cơm hộp cửa hàng tiện lợi hơi ít, bách hóa thì xa... À tiệm đồ ăn làm sẵn ở phố mua sắm chắc vẫn mở, mình mua ở đó về nhé."}], "Mua tại tiệm đồ ăn chế biến sẵn ở khu phố mua sắm (<em>商店街のお総菜屋さん</em>) → đáp án <strong>4</strong>.", "", false),
+          qL("問題1（課題理解）", "男の人はこれからどうやって会社へ行きますか。", ["西口からバスに乗る", "駅で1時間待つ", "歩いて行く", "タクシーを呼ぶ"], 0, [{"role": "narrator", "text": "5番。駅のホームで同僚2人が話しています。男の人はこれからどうやって会社へ行きますか。", "vi": "Câu 5. Hai đồng nghiệp nói chuyện trên sân ga. Người nam sẽ đi làm bằng cách nào?"}, {"role": "female", "text": "大変、強風で電車が40分くらい止まるってアナウンスがありましたよ。", "vi": "Nữ: Nguy rồi, có thông báo gió mạnh nên tàu dừng khoảng 40 phút đấy."}, {"role": "male", "text": "うーん、10時から大事な会議があるから待っていられないな。タクシー乗り場も長蛇の列だし、西口から出ている路線バスに乗り換えて行くよ。", "vi": "Nam: 10 giờ có họp quan trọng nên không đợi được. Chỗ bắt taxi xếp hàng dài quá, tôi chuyển sang xe buýt ở cửa Tây đi vậy."}], "Đi xe buýt tuyến từ cửa Tây (<em>西口から出ている路線バス</em>) → đáp án <strong>1</strong>.", "", false),
+          qL("問題1（課題理解）", "女の人は冷蔵庫の故障について、まず誰に連絡しますか。", ["近所の電気屋", "大家さん", "引っ越し業者", "友達"], 1, [{"role": "narrator", "text": "6番。職場で女の人と男の人が話しています。女の人はまず誰に連絡しますか。", "vi": "Câu 6. Ở nơi làm việc. Về việc tủ lạnh hỏng, người nữ liên lạc với ai trước tiên?"}, {"role": "female", "text": "今朝、部屋の冷蔵庫が急に動かなくなっちゃって。電気屋さんに修理を頼もうかと思ってるんです。", "vi": "Nữ: Sáng nay tủ lạnh phòng tôi tự dưng hỏng. Tôi đang định gọi tiệm điện sửa."}, {"role": "male", "text": "それ、最初から部屋に備え付けてあった冷蔵庫ですよね。だったら自分で頼む前に、まず大家さんに連絡したほうがいいですよ。無料で直してもらえるかもしれません。", "vi": "Nam: Đó là tủ lạnh có sẵn trong phòng phải không? Vậy trước khi tự gọi thợ, chị nên báo cho chủ nhà trước. Có khi được sửa miễn phí đấy."}, {"role": "female", "text": "なるほど！昼休みにすぐ大家さんに電話してみます。", "vi": "Nữ: Ra thế! Giờ nghỉ trưa tôi sẽ gọi ngay cho chủ nhà."}], "Gọi điện trước tiên cho chủ nhà (<em>大家さん</em>) → đáp án <strong>2</strong>.", "", false),
+          qL("問題2（ポイント理解）", "女の人が今のアパートを選んだ一番の理由は何ですか。", ["家賃が相場よりずっと安いこと", "駅から歩いて2分と近いこと", "日当たりがよくて静かなこと", "ペットと一緒に住めること"], 2, [{"role": "narrator", "text": "1番。カフェで友達2人が話しています。女の人が今のアパートを選んだ一番の理由は何ですか。", "vi": "Câu 1. Hai người bạn nói chuyện ở quán cà phê. Lý do chính người nữ chọn căn hộ hiện tại là gì?"}, {"role": "male", "text": "新しいアパート、駅から少し遠いんでしょう？家賃が安かったの？", "vi": "Nam: Căn hộ mới hơi xa ga nhỉ? Vì tiền thuê rẻ à?"}, {"role": "female", "text": "ううん、家賃は普通なんだけどね。部屋が南向きで日当たりがとてもよくて、しかも夜がすごく静かなのが決め手になったんだ。", "vi": "Nữ: Không, tiền thuê bình thường thôi. Nhưng phòng hướng Nam nắng đẹp mà ban đêm lại rất yên tĩnh, đó là lý do quyết định."}], "Yếu tố quyết định là nắng đẹp và yên tĩnh (<em>日当たりがとてもよくて、夜がすごく静か</em>) → đáp án <strong>3</strong>.", "", false),
+          qL("問題2（ポイント理解）", "次のバスはあと何分で到着しますか。", ["3分", "5分", "8分", "10分"], 2, [{"role": "narrator", "text": "2番。バス停で男の人と女の人が話しています。次のバスはあと何分で到着しますか。", "vi": "Câu 2. Ở trạm xe buýt. Chuyến xe buýt tiếp theo còn mấy phút nữa thì tới?"}, {"role": "male", "text": "時刻表を見ると、次のバスは10時15分発ですね。今10時10分だから、あと5分ですね。", "vi": "Nam: Xem bảng giờ thì chuyến tới là 10h15. Giờ là 10h10 nên còn 5 phút."}, {"role": "female", "text": "あ、電光掲示板を見てください。「道路混雑のため3分遅れ」って表示されていますよ。", "vi": "Nữ: À, anh nhìn bảng điện tử kìa. Đang báo 'trễ 3 phút do tắc đường' đấy."}], "5 phút dự kiến + 3 phút chậm = <strong>8分</strong> → đáp án <strong>3</strong>.", "", false),
+          qL("問題2（ポイント理解）", "引っ越し業者の料金は合計いくらになりますか。", ["28,000円", "30,000円", "32,000円", "35,000円"], 0, [{"role": "narrator", "text": "3番。電話で引っ越しの料金を確認しています。料金は合計いくらになりますか。", "vi": "Câu 3. Gọi điện xác nhận giá chuyển nhà. Tổng chi phí là bao nhiêu?"}, {"role": "male", "text": "単身パックの基本料金は3万円となっております。なお、平日の午後便をお選びいただくと、2,000円引きになります。", "vi": "Nhân viên: Giá cơ bản gói độc thân là 30.000 yên. Nếu chọn chuyến chiều ngày thường sẽ giảm 2.000 yên."}, {"role": "female", "text": "じゃあ、来週の水曜日の午後でお願いします。", "vi": "Nữ: Vậy cho tôi đặt chiều thứ Tư tuần sau nhé."}], "Chiều thứ Tư là chiều ngày thường: 30.000 − 2.000 = <strong>28,000円</strong> → đáp án <strong>1</strong>.", "", false),
+          qL("問題2（ポイント理解）", "男の人が自転車で通勤するようになった理由は何ですか。", ["定期券を落としてしまったから", "運動不足を解消したかったから", "会社の近くに駐車場がないから", "電車の運賃が倍になったから"], 1, [{"role": "narrator", "text": "4番。会社の玄関で同僚が話しています。男の人が自転車で通勤するようになった理由は何ですか。", "vi": "Câu 4. Trước cửa công ty. Tại sao người nam chuyển sang đi làm bằng xe đạp?"}, {"role": "female", "text": "最近、毎日自転車で来ているんですね。電車賃の節約ですか。", "vi": "Nữ: Dạo này anh ngày nào cũng đạp xe nhỉ. Để tiết kiệm tiền tàu à?"}, {"role": "male", "text": "それもあるんですが、一番は運動不足を解消したくて始めたんです。朝の風を浴びると頭もすっきりして気持ちいいですよ。", "vi": "Nam: Cũng có chút, nhưng lý do chính là tôi muốn giải quyết tình trạng thiếu vận động. Hứng gió sáng đầu óc tỉnh táo lắm."}], "Lý do chính là khắc phục thiếu vận động (<em>運動不足を解消したくて</em>) → đáp án <strong>2</strong>.", "", false),
+          qL("問題2（ポイント理解）", "マンションの断水は何時に終わる予定ですか。", ["午前9時", "午前11時", "正午", "午後1時"], 2, [{"role": "narrator", "text": "5番。マンションの館内放送を聞いてください。断水は何時に終わる予定ですか。", "vi": "Câu 5. Nghe loa thông báo chung cư. Việc cắt nước dự kiến kết thúc lúc mấy giờ?"}, {"role": "female", "text": "住民の皆様にお知らせいたします。水道管の交換工事のため、本日午前9時から正午まで全館で断水いたします。ご協力をよろしくお願いいたします。", "vi": "Thông báo: Do thi công thay ống nước, hôm nay toàn tòa nhà sẽ cắt nước từ 9 giờ sáng đến 12 giờ trưa (正午)."}], "Cắt nước đến <strong>正午</strong> (12 giờ trưa) → đáp án <strong>3</strong>.", "", false),
+          qL("問題2（ポイント理解）", "2人は週末、どこで待ち合わせることにしましたか。", ["駅の北口", "図書館の入り口", "公園のベンチ", "駅の南口の本屋の前"], 3, [{"role": "narrator", "text": "6番。男の人と女の人が週末の予定を決めています。2人はどこで待ち合わせますか。", "vi": "Câu 6. Hai người hẹn cuối tuần. Họ quyết định gặp nhau ở đâu?"}, {"role": "male", "text": "土曜日の10時に、いつもの駅の北口でいいかな。", "vi": "Nam: 10h thứ Bảy ở cửa Bắc ga như mọi khi nhé?"}, {"role": "female", "text": "北口は今工事中でわかりにくいみたいだよ。南口を出てすぐの本屋さんの前にしない？雨でも濡れないし。", "vi": "Nữ: Cửa Bắc đang sửa chữa khó tìm lắm. Hay gặp trước hiệu sách ngay cửa Nam đi? Mưa cũng không bị ướt."}, {"role": "male", "text": "いいね、じゃあそこにしよう。", "vi": "Nam: Hay đấy, vậy hẹn ở đó nhé."}], "Chốt địa điểm hẹn là trước hiệu sách ở cửa Nam (<em>南口の本屋さんの前</em>) → đáp án <strong>4</strong>.", "", false),
+          qL("問題3（概要理解）", "駅のアナウンスは主に何を伝えていますか。", ["新しい改札口の場所", "忘れ物の受け取り方", "電車が到着するホームの変更", "特急料金の値上げ"], 2, [{"role": "narrator", "text": "1番。駅のアナウンスを聞いてください。", "vi": "Câu 1. Nghe thông báo tại nhà ga."}, {"role": "male", "text": "お客様にご案内いたします。まもなく参ります10時12分発・快速東京行きは、線路の安全確認のため、到着ホームを2番線から4番線に変更いたします。ご乗車のお客様は4番線ホームへお移動ください。", "vi": "Nam: Chuyến tàu nhanh đi Tokyo lúc 10h12 do kiểm tra an toàn đường ray sẽ đổi sân ga đón từ số 2 sang số 4. Quý khách vui lòng di chuyển sang sân ga số 4."}], "Nội dung chính thông báo đổi sân ga tàu đến từ tuyến 2 sang tuyến 4 → đáp án <strong>3</strong>.", "駅のアナウンス", true),
+          qL("問題3（概要理解）", "町の防災放送は何を呼びかけていますか。", ["明日の資源ゴミの回収中止", "商店街のスタンプラリー開催", "今夜の大雨に対する警戒と注意", "市民公園の清掃ボランティア募集"], 2, [{"role": "narrator", "text": "2番。町の防災放送を聞いてください。", "vi": "Câu 2. Nghe phát thanh phòng chống thiên tai của khu phố."}, {"role": "female", "text": "こちらは防災あおぞら市です。今夜から明日の明け方にかけて、非常に激しい雨が降る見込みです。川の水位が急に上がる恐れがありますので、川や崖の近くには絶対に近づかないようご注意ください。", "vi": "Nữ: Từ tối nay đến rạng sáng mai dự báo có mưa rất lớn. Mực nước sông có thể dâng đột ngột, đề nghị người dân tuyệt đối không lại gần sông và vách núi."}], "Cảnh báo mưa lớn đêm nay và nhắc người dân tránh xa sông, vách núi → đáp án <strong>3</strong>.", "町の防災放送", true),
+          qL("問題3（概要理解）", "不動産屋の社員が説明している要点は何ですか。", ["家賃は毎月少しずつ変動すること", "契約を更新する際の手続きと費用について", "退去するときに鍵を郵送してはいけないこと", "住民は駐車場を無料で使えること"], 1, [{"role": "narrator", "text": "3番。不動産屋で社員が説明しています。", "vi": "Câu 3. Nghe nhân viên bất động sản giải thích."}, {"role": "male", "text": "お部屋のご契約期間は2年間となっております。2年後も引き続きお住まいになる場合は、期間満了の1か月前までに更新のお手続きと、家賃1か月分の更新料のお支払いが必要となりますのでご注意ください。", "vi": "Nam: Hợp đồng phòng có thời hạn 2 năm. Nếu tiếp tục ở sau 2 năm, quý khách cần làm thủ tục gia hạn trước khi hết hạn 1 tháng và đóng phí gia hạn bằng 1 tháng tiền nhà."}], "Giải thích về thủ tục và chi phí gia hạn hợp đồng thuê nhà sau 2 năm → đáp án <strong>2</strong>.", "不動産屋での説明", true),
+          qL("問題4（発話表現）", "混んでいるバスの中で、隣の人に次で降りたいことを伝えたいです。何と言いますか。", ["降りますから、そこをどいてください。", "すみません、次で降ります。", "ここで止めてください。"], 1, [{"role": "narrator", "text": "1番。混んでいるバスで、隣の人に次で降りたいことを伝えます。何と言いますか。", "vi": "Câu 1. Trên xe buýt đông, muốn báo người bên cạnh mình xuống ở bến tới thì nói gì?"}, {"role": "male", "text": "1、降りますから、そこをどいてください。 2、すみません、次で降ります。 3、ここで止めてください。", "vi": "1. Tôi xuống nên tránh ra đi. / 2. Xin lỗi, tôi xuống ở bến tiếp theo ạ. / 3. Dừng ở đây đi."}], "Cách nói lịch sự, tự nhiên khi muốn xin đường xuống xe buýt/tàu: <strong>すみません、次で降ります</strong>.", "バスの中", true),
+          qL("問題4（発話表現）", "道に迷ってしまい、通りかかった人に駅までの道を尋ねたいです。何と言いますか。", ["駅はどこにありますか、早く教えてください。", "駅まで一緒に連れて行ってくれませんか。", "すみません、駅へ行きたいんですが、どちらでしょうか。"], 2, [{"role": "narrator", "text": "2番。道に迷って、通りかかった人に駅までの道を尋ねます。何と言いますか。", "vi": "Câu 2. Bị lạc đường, hỏi người qua đường lối ra ga nói thế nào?"}, {"role": "female", "text": "1、駅はどこにありますか、早く教えてください。 2、駅まで一緒に連れて行ってくれませんか。 3、すみません、駅へ行きたいんですが、どちらでしょうか。", "vi": "1. Ga ở đâu chỉ nhanh đi. / 2. Dẫn tôi ra ga cùng được không? / 3. Xin lỗi, tôi muốn ra ga, đi hướng nào ạ?"}], "Cách hỏi đường lịch sự chuẩn Nhật: <strong>すみません、〜へ行きたいんですが、どちらでしょうか</strong>.", "道端", true),
+          qL("問題4（発話表現）", "新しいアパートに引っ越してきて、隣の部屋の方に初めて挨拶します。何と言いますか。", ["隣に引っ越してきた田中です。これからよろしくお願いします。", "田中と申します。このアパートは広くていいですね。", "隣に住みます。よろしく頼みますね。"], 0, [{"role": "narrator", "text": "3番。引っ越してきたばかりで、隣の人に初めて挨拶します。何と言いますか。", "vi": "Câu 3. Mới chuyển đến, lần đầu chào hỏi hàng xóm nói gì?"}, {"role": "male", "text": "1、隣に引っ越してきた田中です。これからよろしくお願いします。 2、田中と申します。このアパートは広くていいですね。 3、隣に住みます。よろしく頼みますね。", "vi": "1. Tôi là Tanaka mới chuyển sang bên cạnh, mong được giúp đỡ. / 2. Tôi là Tanaka, chung cư này rộng nhỉ. / 3. Tôi sống bên cạnh, nhờ nhé."}], "Câu chào tiêu chuẩn khi mới chuyển nhà đến gặp hàng xóm → đáp án <strong>1</strong>.", "マンションの玄関", true),
+          qL("問題4（発話表現）", "券売機で切符を買い間違えてしまいました。駅員に相談するとき、何と言いますか。", ["すみません、間違えて別の切符を買ってしまったんですが。", "この切符は間違いですよ。", "すぐにお金を返してください。"], 0, [{"role": "narrator", "text": "4番。切符を買い間違えて、駅員に相談します。何と言いますか。", "vi": "Câu 4. Mua nhầm vé tàu, nói với nhân viên nhà ga thế nào?"}, {"role": "female", "text": "1、すみません、間違えて別の切符を買ってしまったんですが。 2、この切符は間違いですよ。 3、すぐにお金を返してください。", "vi": "1. Xin lỗi, tôi lỡ mua nhầm vé khác rồi ạ... / 2. Vé này sai đấy. / 3. Trả lại tiền ngay đi."}], "Trình bày sự cố nhẹ nhàng với đuôi <strong>〜てしまったんですが</strong> để nhờ hỗ trợ → đáp án <strong>1</strong>.", "駅の改札", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["はい、市民病院の前で止まりますよ。", "いいえ、いつも歩いています。", "ありがとう、お大事になさってください。"], 0, [{"role": "female", "text": "すみません、このバスは市民病院に止まりますか。", "vi": "Nữ: Xin lỗi, xe buýt này có dừng ở bệnh viện thành phố không ạ?"}, {"role": "male", "text": "1、はい、市民病院の前で止まりますよ。 2、いいえ、いつも歩いています。 3、ありがとう、お大事になさってください。", "vi": "1. Có, dừng ngay trước cổng bệnh viện đấy. / 2. Không, tôi luôn đi bộ. / 3. Cảm ơn, chúc mau khỏe."}], "Trả lời xác nhận tuyến xe buýt có dừng hay không → đáp án <strong>1</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["いいえ、結構です。", "ええ、どうぞお座りください。", "いってらっしゃい。"], 1, [{"role": "male", "text": "すみません、こちらの席、空いていますか。", "vi": "Nam: Xin lỗi, ghế này có trống không ạ?"}, {"role": "female", "text": "1、いいえ、結構です。 2、ええ、どうぞお座りください。 3、いってらっしゃい。", "vi": "1. Không, đủ rồi. / 2. Vâng, mời anh ngồi ạ. / 3. Đi cẩn thận nhé."}], "Mời ngồi khi ghế trống → <strong>ええ、どうぞお座りください</strong> → đáp án <strong>2</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["はい、おかげさまでやっと落ち着きました。", "いいえ、どういたしまして。", "ごちそうさまでした。"], 0, [{"role": "female", "text": "先週末のお引っ越し、大変だったでしょう。", "vi": "Nữ: Cuối tuần trước chuyển nhà chắc vất vả lắm nhỉ."}, {"role": "male", "text": "1、はい、おかげさまでやっと落ち着きました。 2、いいえ、どういたしまして。 3、ごちそうさまでした。", "vi": "1. Vâng, nhờ trời cuối cùng cũng ổn định rồi ạ. / 2. Không có gì. / 3. Cảm ơn bữa ăn."}], "Đáp lời hỏi thăm sau khi chuyển nhà → <strong>おかげさまでやっと落ち着きました</strong> → đáp án <strong>1</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["いえ、さっき送りました。", "お疲れさまでした。", "えっ、本当に？ありがとう、助かるよ。"], 2, [{"role": "male", "text": "明日の朝、雨みたいだから駅まで車で送ろうか。", "vi": "Nam: Sáng mai hình như mưa đấy, để tớ lái xe đưa cậu ra ga nhé?"}, {"role": "female", "text": "1、いえ、さっき送りました。 2、お疲れさまでした。 3、えっ、本当に？ありがとう、助かるよ。", "vi": "1. Không, lúc nãy gửi rồi. / 2. Vất vả rồi. / 3. Ơ thật á? Cảm ơn nhé, đỡ quá."}], "Cảm ơn khi được đề nghị chở ra ga → đáp án <strong>3</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["おめでとうございます。", "改札の駅員さんにすぐ伝えたほうがいいですよ。", "はい、昨日買いました。"], 1, [{"role": "female", "text": "あの、電車の中で切符を落としてしまったみたいなんです。", "vi": "Nữ: À, hình như tôi đánh rơi vé trên tàu mất rồi."}, {"role": "male", "text": "1、おめでとうございます。 2、改札の駅員さんにすぐ伝えたほうがいいですよ。 3、はい、昨日買いました。", "vi": "1. Chúc mừng. / 2. Chị nên báo ngay cho nhân viên ở cổng soát vé ạ. / 3. Vâng, hôm qua mua rồi."}], "Khuyên báo ngay nhân viên soát vé khi làm rơi vé → đáp án <strong>2</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["いいえ、手紙は出しません。", "こちらこそよろしくお願いします。", "ええ、そこの角を右に曲がるとすぐありますよ。"], 2, [{"role": "male", "text": "すみません、この近くに郵便局はありませんか。", "vi": "Nam: Xin lỗi, gần đây có bưu điện nào không ạ?"}, {"role": "female", "text": "1、いいえ、手紙は出しません。 2、こちらこそよろしくお願いします。 3、ええ、そこの角を右に曲がるとすぐありますよ。", "vi": "1. Không, tôi không gửi thư. / 2. Phía tôi cũng mong được giúp đỡ. / 3. Có, rẽ phải ở góc kia là thấy ngay đấy ạ."}], "Chỉ đường đến bưu điện gần đó → đáp án <strong>3</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["それは大変だったね。急いで来なくても大丈夫だったのに。", "いいえ、どういたしまして。", "はい、私も電車に乗ります。"], 0, [{"role": "female", "text": "遅れてごめんなさい！電車が途中で止まっちゃって。", "vi": "Nữ: Xin lỗi tớ đến muộn! Tàu tự dưng dừng giữa chừng."}, {"role": "male", "text": "1、それは大変だったね。急いで来なくても大丈夫だったのに。 2、いいえ、どういたしまして。 3、はい、私も電車に乗ります。", "vi": "1. Vất vả rồi nhỉ, không cần vội đâu mà. / 2. Không có gì. / 3. Ừ tớ cũng đi tàu."}], "Thông cảm khi bạn đến muộn vì sự cố tàu → đáp án <strong>1</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["いいえ、これから壊します。", "ええ、昨日業者さんに見てもらってすっかり直りました。", "まだ家に帰っていません。"], 1, [{"role": "male", "text": "この前おっしゃっていたエアコンの調子、もう直りましたか。", "vi": "Nam: Cái điều hòa hôm trước chị nói đã sửa xong chưa ạ?"}, {"role": "female", "text": "1、いいえ、これから壊します。 2、ええ、昨日業者さんに見てもらってすっかり直りました。 3、まだ家に帰っていません。", "vi": "1. Không, sắp làm hỏng. / 2. Vâng, hôm qua thợ xem giúp nên khỏi hẳn rồi. / 3. Tôi chưa về nhà."}], "Trả lời xác nhận điều hòa đã được thợ sửa xong → đáp án <strong>2</strong>.", "", true),
+          qL("問題5（即時応答）", "発話を聞いて、最もよい返事を選んでください。", ["いいですね、予定を確認してから連絡しますね。", "ごめんなさい、昨日は掃除しませんでした。", "おやすみなさい。"], 0, [{"role": "female", "text": "来週の日曜日に町の清掃活動があるんだけど、一緒に参加しない？", "vi": "Nữ: Chủ nhật tuần sau khu phố có buổi dọn vệ sinh, cậu tham gia cùng không?"}, {"role": "male", "text": "1、いいですね、予定を確認してから連絡しますね。 2、ごめんなさい、昨日は掃除しませんでした。 3、おやすみなさい。", "vi": "1. Hay đấy, để mình xem lại lịch rồi báo cậu nhé. / 2. Xin lỗi hôm qua không dọn. / 3. Chúc ngủ ngon."}], "Phản hồi tự nhiên khi được rủ tham gia hoạt động cộng đồng → đáp án <strong>1</strong>.", "", true)
+        ]
       }
     ];
 
@@ -18565,7 +18826,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       examBg: 'default',        // 'default' | 'paper' | 'white' | 'mint' | 'dark' | 'sakura'
       focusSpotlight: false,    // Làm mờ các câu khác, sáng rõ câu đang làm
       hideTimer: false,         // Làm mờ đồng hồ (trừ 5 phút cuối)
-      fontScale: 1,             // 0.95 | 1 | 1.12 | 1.24
+      fontScale: 1,             // 0.95 | 1 | 1.12 | 1.24 | 1.38
       autoOpenPopup: true       // Tự mở popup tùy chọn khi bắt đầu làm đề
     };
 
@@ -18578,6 +18839,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       reviewPart: 'all',
       sheetCollapsed: false,
       focusedUid: null,
+      examPartPick: {},
       examUI: { ...DEFAULT_EXAM_UI },
       mix: {
         selectedExams: N3_EXAMS.map(e => e.id),
@@ -18666,7 +18928,13 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       );
 
       if (!isExamActive) {
-        if (tab) tab.style.removeProperty('--n3e-font-scale');
+        if (tab) {
+          if (mod.view === 'result' && tab.classList.contains('active')) {
+            tab.style.setProperty('--n3e-font-scale', String(ui.fontScale || 1));
+          } else {
+            tab.style.removeProperty('--n3e-font-scale');
+          }
+        }
         if (document.fullscreenElement && body.dataset.n3eFs === '1') {
           delete body.dataset.n3eFs;
           try { document.exitFullscreen(); } catch (e) {}
@@ -18726,7 +18994,8 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
         { val: 0.95, label: 'Nhỏ' },
         { val: 1, label: 'Chuẩn' },
         { val: 1.12, label: 'Lớn' },
-        { val: 1.24, label: 'Rất lớn' }
+        { val: 1.24, label: 'Rất lớn' },
+        { val: 1.38, label: 'Siêu lớn' }
       ];
 
       const wrap = document.createElement('div');
@@ -18765,7 +19034,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
 
           <div class="n3e-opt-section">
             <div class="n3e-opt-title">🔤 Cỡ chữ đề thi</div>
-            <div class="n3e-seg-grid" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
+            <div class="n3e-font-grid">
               ${fontOptions.map(f => `
                 <button type="button" class="n3e-seg-btn ${Number(ui.fontScale)===f.val?'active':''}" data-ffs="${f.val}">${f.label}</button>
               `).join('')}
@@ -18969,7 +19238,8 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       const summary = {
         attemptHearts: 0, passHearts: 0, totalHearts: 0,
         todayCount: 0, attemptLimitReached: false,
-        passAlreadyClaimed: false, passSkippedMix: false
+        passAlreadyClaimed: false, passSkippedMix: false,
+        passSkippedSinglePart: false
       };
       try {
         if (typeof state === 'undefined' || !state || typeof saveState !== 'function') return summary;
@@ -18994,7 +19264,9 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
           summary.attemptLimitReached = true;
         }
 
-        if (r.passed) {
+        if (r.passed && s.isSinglePart) {
+          summary.passSkippedSinglePart = true;
+        } else if (r.passed) {
           if (s.isMix) {
             if (s.isStandard102Mix) {
               summary.passHearts = N3_EXAM_PASS_HEARTS;
@@ -19090,26 +19362,38 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
     }
 
     function buildSessionParts(questions, isMix) {
-      return EXAM_PARTS.map(p => {
+      return EXAM_PARTS.map((p, origIdx) => {
         const qs = questions.filter(q => q.section === p.key);
         if (!qs.length) return null;
         const durationSec = isMix
           ? Math.min(p.durationSec, Math.max(60, Math.round((qs.length / p.stdCount) * p.durationSec)))
           : p.durationSec;
-        return { ...p, durationSec, count: qs.length };
+        return { ...p, origPartNum: origIdx + 1, durationSec, count: qs.length };
       }).filter(Boolean);
     }
 
     /* ---------- PHIÊN LÀM BÀI & CHẤM ĐIỂM ---------- */
-    function startExam(examId, mode) {
+    function startExam(examId, mode, partKey = 'all') {
       const ex = N3_EXAMS.find(e => e.id === examId);
       if (!ex) return;
       stopAudio();
-      const ordered = orderQuestionsByPart(ex.questions.map(q => prepQuestion(q, false)));
+      const isSinglePart = !!(partKey && partKey !== 'all');
+      const partIdx = isSinglePart ? EXAM_PARTS.findIndex(p => p.key === partKey) : -1;
+      const partDef = partIdx >= 0 ? EXAM_PARTS[partIdx] : null;
+      const rawQs = partDef ? ex.questions.filter(q => q.section === partDef.key) : ex.questions;
+      if (!rawQs.length) return;
+      const ordered = orderQuestionsByPart(rawQs.map(q => prepQuestion(q, false)));
+      const baseTitle = `${ex.code}: ${ex.title.replace(/^Đề thi thử N3 số \d+ — /, '')}`;
       launch({
         examId: ex.id,
-        title: `${ex.code}: ${ex.title.replace(/^Đề thi thử N3 số \d+ — /, '')}`,
-        mode, isMix: false, durationMin: ex.durationMin,
+        title: partDef ? `${baseTitle} — ${partDef.label}` : baseTitle,
+        mode,
+        isMix: false,
+        isSinglePart: !!partDef,
+        singlePartKey: partDef ? partDef.key : null,
+        singlePartLabel: partDef ? partDef.shortLabel : null,
+        singlePartNum: partDef ? (partIdx + 1) : null,
+        durationMin: partDef ? Math.round(partDef.durationSec / 60) : ex.durationMin,
         questions: ordered
       });
     }
@@ -19278,7 +19562,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
           <h3 style="margin:0 0 8px; font-size:16px;">${isLast ? 'Xác nhận nộp bài & chấm điểm?' : `Xác nhận nộp ${curPart.shortLabel}?`}</h3>
           <p style="margin:0 0 16px; font-size:13px; color:var(--text-muted); line-height:1.5;">
             ${unans > 0 ? `Phần này còn <strong>${unans} câu chưa chọn đáp án</strong>. ` : 'Bạn đã trả lời hết câu hỏi của phần này. '}
-            ${isLast ? 'Nộp ngay để chấm điểm cả bài thi chuẩn JLPT N3 nhé?' : 'Sau khi nộp sẽ khóa phần này và chuyển sang <strong>5 phút nghỉ giải lao</strong> trước khi làm phần tiếp theo.'}
+            ${isLast ? (s.isSinglePart ? `Nộp ngay để chấm điểm <strong>${curPart.label}</strong> nhé?` : 'Nộp ngay để chấm điểm cả bài thi chuẩn JLPT N3 nhé?') : 'Sau khi nộp sẽ khóa phần này và chuyển sang <strong>5 phút nghỉ giải lao</strong> trước khi làm phần tiếp theo.'}
           </p>
           <div style="display:flex; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-sm" id="n3e-m-cancel">Làm tiếp</button>
@@ -19298,9 +19582,16 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       s.submitted = true;
       s.phase = 'result';
       const r = scoreSession(s);
+      const partScore60 = s.isSinglePart
+        ? (s.singlePartKey === 'vocab' ? r.sv : (s.singlePartKey === 'listen' ? r.sl : r.sr))
+        : null;
       mod.history.unshift({
         date: new Date().toLocaleString('vi-VN'),
         title: s.title, isMix: s.isMix,
+        isSinglePart: !!s.isSinglePart,
+        singlePartKey: s.singlePartKey || null,
+        singlePartLabel: s.singlePartLabel || null,
+        partScore60,
         c: r.totC, t: r.totQ, score180: r.total180, passed: r.passed
       });
       saveMod();
@@ -19401,10 +19692,22 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
           </div>
 
           <div>
-            <h3 style="margin:4px 0 10px; font-size:15px; font-weight:800;">📋 Danh sách 6 Đề thi thử JLPT N3</h3>
+            <h3 style="margin:4px 0 10px; font-size:15px; font-weight:800;">📋 Danh sách ${N3_EXAMS.length} Đề thi thử JLPT N3</h3>
             <div class="n3e-grid">
               ${N3_EXAMS.map(ex => {
-                const last = mod.history.find(h => h.title.startsWith(ex.code + ':'));
+                const last = mod.history.find(h => !h.isSinglePart && h.title.startsWith(ex.code + ':'));
+                const selPart = (mod.examPartPick && mod.examPartPick[ex.id]) || 'all';
+                const partDef = selPart === 'all' ? null : EXAM_PARTS.find(p => p.key === selPart);
+                const partCount = partDef ? ex.questions.filter(q => q.section === partDef.key).length : ex.questions.length;
+                const metaLine = partDef
+                  ? `⏱ ${Math.round(partDef.durationSec / 60)} phút • ❓ ${partCount} câu • ${partDef.shortLabel}${partDef.key === 'listen' ? ' • 🎧 Audio JP' : ''}`
+                  : `⏱ 30p / 70p / 40p (+5p nghỉ) • ❓ ${ex.questions.length} câu • 🎧 Audio JP`;
+                const partChoices = [
+                  { key: 'all', label: 'Cả đề' },
+                  { key: 'vocab', label: 'P1 Từ vựng' },
+                  { key: 'gram_read', label: 'P2 NP-ĐH' },
+                  { key: 'listen', label: 'P3 Nghe' }
+                ];
                 return `<div class="n3e-card">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                     <span class="badge ${ex.id==='exam_1'?'badge-primary':'badge-success'}">${ex.code} • ${ex.level}</span>
@@ -19412,10 +19715,13 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
                   </div>
                   <div style="font-size:14.5px; font-weight:800; line-height:1.35;">${ex.title}</div>
                   <div style="font-size:12px; color:var(--text-muted); line-height:1.45;">${ex.subtitle}</div>
-                  <div style="font-size:11.5px; color:var(--text-muted);">⏱ 30p / 70p / 40p (+5p nghỉ) • ❓ ${ex.questions.length} câu • 🎧 Audio JP</div>
+                  <div style="font-size:11.5px; color:var(--text-muted);">${metaLine}</div>
+                  <div class="n3e-part-pick" role="group" aria-label="Chọn phạm vi làm bài ${ex.code}">
+                    ${partChoices.map(pc => `<button type="button" class="n3e-pp-btn ${selPart===pc.key?'active':''}" data-epart-exam="${ex.id}" data-epart-key="${pc.key}">${pc.label}</button>`).join('')}
+                  </div>
                   <div style="display:flex; gap:8px; margin-top:auto;">
-                    <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-sexam="${ex.id}" data-smode="exam">Thi thật</button>
-                    <button type="button" class="btn btn-sm" style="flex:1;" data-sexam="${ex.id}" data-smode="practice">Luyện tập</button>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-sexam="${ex.id}" data-smode="exam" data-spart="${selPart}">Thi thật</button>
+                    <button type="button" class="btn btn-sm" style="flex:1;" data-sexam="${ex.id}" data-smode="practice" data-spart="${selPart}">Luyện tập</button>
                   </div>
                 </div>`;
               }).join('')}
@@ -19429,10 +19735,10 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
             </div>
             ${mod.history.length ? `<div style="display:flex; flex-direction:column; gap:8px;">
               ${mod.history.slice(0, 10).map((h, idx) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-surface-2); font-size:12.5px; flex-wrap:wrap;">
-                <div><strong>${h.title}</strong> ${h.isMix?'<span class="badge badge-primary">Mix</span>':''}<div style="font-size:11.5px; color:var(--text-muted);">${h.date} • Đúng ${h.c}/${h.t} câu</div></div>
+                <div><strong>${h.title}</strong> ${h.isMix?'<span class="badge badge-primary">Mix</span>':''}${h.isSinglePart?'<span class="badge badge-primary">1 phần</span>':''}<div style="font-size:11.5px; color:var(--text-muted);">${h.date} • Đúng ${h.c}/${h.t} câu</div></div>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <strong>${h.score180}/180</strong>
-                  <span class="badge ${h.passed?'badge-success':'badge-danger'}">${h.passed?'ĐỖ (合格)':'CHƯA ĐẠT'}</span>
+                  <strong>${h.isSinglePart && h.partScore60 !== null && h.partScore60 !== undefined ? `${h.partScore60}/60` : `${h.score180}/180`}</strong>
+                  <span class="badge ${h.passed?'badge-success':'badge-danger'}">${h.isSinglePart ? (h.passed ? 'ĐẠT PHẦN' : 'CHƯA ĐẠT') : (h.passed ? 'ĐỖ (合格)' : 'CHƯA ĐẠT')}</span>
                   <button type="button" class="btn btn-xs btn-danger-soft" data-delh="${idx}" title="Xóa lần thi này" aria-label="Xóa lần thi này">✕</button>
                 </div>
               </div>`).join('')}
@@ -19453,7 +19759,12 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       document.getElementById('n3e-sho').onchange = e => { m.shuffleOptions = e.target.checked; saveMod(); };
       document.getElementById('n3e-mix-toggle').onclick = () => { m.expanded = !m.expanded; saveMod(); renderRoot(); };
       document.getElementById('n3e-go-mix').onclick = startMix;
-      root.querySelectorAll('[data-sexam]').forEach(b => b.onclick = () => startExam(b.dataset.sexam, b.dataset.smode));
+      root.querySelectorAll('[data-epart-exam]').forEach(b => b.onclick = () => {
+        if (!mod.examPartPick) mod.examPartPick = {};
+        mod.examPartPick[b.dataset.epartExam] = b.dataset.epartKey;
+        renderRoot();
+      });
+      root.querySelectorAll('[data-sexam]').forEach(b => b.onclick = () => startExam(b.dataset.sexam, b.dataset.smode, b.dataset.spart || 'all'));
       root.querySelectorAll('[data-delh]').forEach(b => b.onclick = () => {
         const idx = Number(b.dataset.delh);
         if (!Number.isInteger(idx) || idx < 0 || idx >= mod.history.length) return;
@@ -19513,11 +19824,11 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
               ${!review ? `<button type="button" class="btn btn-xs ${fl ? 'btn-warning-soft' : ''}" data-flg="${q.uid}">${fl ? '🚩 Đã gắn cờ' : '🏳 Gắn cờ'}</button>` : ''}
             </div>
           </div>
-          ${q.mondaiDesc ? `<div class="n3e-jp" style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">${q.mondaiDesc}</div>` : ''}
+          ${q.mondaiDesc ? `<div class="n3e-jp n3e-mondai-desc">${q.mondaiDesc}</div>` : ''}
           ${q.passageObj ? `<div class="n3e-passage n3e-jp">
-            <div style="font-weight:800; color:var(--primary); font-size:13px; margin-bottom:8px;">${q.passageObj.title}</div>
+            <div class="n3e-passage-title">${q.passageObj.title}</div>
             ${q.passageObj.html}
-            ${show && q.passageObj.translation ? `<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-strong); font-size:12px; color:var(--text-muted);"><strong>Dịch tham khảo:</strong> ${q.passageObj.translation}</div>` : ''}
+            ${show && q.passageObj.translation ? `<div class="n3e-passage-trans"><strong>Dịch tham khảo:</strong> ${q.passageObj.translation}</div>` : ''}
           </div>` : ''}
           ${q.situationSvg ? `<div class="n3e-sitbox">${q.situationSvg}</div>` : ''}
           ${q.section === 'listen' ? `<div class="n3e-audio">
@@ -19530,8 +19841,8 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
             ${show ? `<button type="button" class="btn btn-xs" data-scr="${q.uid}">${s.scripts[q.uid] ? 'Ẩn Script' : 'Xem Script & Dịch'}</button>` : ''}
           </div>
           ${show && s.scripts[q.uid] ? `<div class="n3e-script">${(q.audioScript || []).map(l => `<div><strong class="n3e-jp">${l.text}</strong><div style="color:var(--text-muted);">${l.vi}</div></div>`).join('')}</div>` : ''}` : ''}
-          <div class="n3e-jp" style="font-size:15px; font-weight:700; margin-bottom:12px;">${q.prompt}</div>
-          ${hideOptText ? `<div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">🎧 Chuẩn thi thật JLPT: Nghe audio rồi chọn số 1 / 2 / 3 (nội dung sẽ hiện sau khi nộp bài).</div>` : ''}
+          <div class="n3e-jp n3e-qprompt">${q.prompt}</div>
+          ${hideOptText ? `<div class="n3e-listen-hint">🎧 Chuẩn thi thật JLPT: Nghe audio rồi chọn số 1 / 2 / 3 (nội dung sẽ hiện sau khi nộp bài).</div>` : ''}
           <div class="n3e-opts">
             ${q.options.map((opt, idx) => {
               let cls = '';
@@ -19566,8 +19877,9 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
             const statusText = isDone
               ? '✓ Đã nộp'
               : (isActive ? 'Đang làm' : (isNext ? 'Sắp tới' : '🔒 Khóa'));
+            const pNum = p.origPartNum || (idx + 1);
             return `<div class="n3e-pstep ${cls}">
-              <span>P${idx + 1}. ${p.shortLabel} (${Math.round(p.durationSec / 60)}p)</span>
+              <span>P${pNum}. ${p.shortLabel} (${Math.round(p.durationSec / 60)}p)</span>
               <span>${statusText}</span>
             </div>`;
           }).join('')}
@@ -19624,7 +19936,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
             <div>
               <div style="font-weight:800; font-size:14.5px;">${s.title}</div>
               <div style="font-size:11.5px; color:var(--text-muted);">
-                <strong>${curPart.label}</strong> • Chế độ: <strong>${s.mode === 'exam' ? 'Thi thật' : 'Luyện tập'}</strong> • Phần này ${partDoneCount}/${partQs.length} (Tổng ${totalDone}/${s.questions.length})
+                <strong>${curPart.label}</strong> • Chế độ: <strong>${s.mode === 'exam' ? 'Thi thật' : 'Luyện tập'}</strong> • Đã chọn ${partDoneCount}/${partQs.length}${s.parts.length > 1 ? ` (Tổng ${totalDone}/${s.questions.length})` : ''}
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -19654,7 +19966,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
                     const badge = isDone ? `✓ ${pAns}/${pQs.length}` : (isLocked ? `🔒 ${pQs.length}` : `${pAns}/${pQs.length}`);
                     return `<div class="n3e-sgroup ${gCls}">
                       <div class="n3e-sgroup-head">
-                        <span>P${pIdx + 1}: ${p.shortLabel}</span>
+                        <span>P${p.origPartNum || (pIdx + 1)}: ${p.shortLabel}</span>
                         <span>${badge}</span>
                       </div>
                       <div class="n3e-sgrid">
@@ -19747,16 +20059,33 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
         rewardBadges.push(`<span class="badge badge-rest">Đề này đã nhận thưởng Đạt (+100 tim) trước đó</span>`);
       } else if (rw.passSkippedMix) {
         rewardBadges.push(`<span class="badge badge-warning">Chỉ đề xáo trộn form chuẩn 102 câu mới áp dụng thưởng Đạt +100 tim</span>`);
+      } else if (rw.passSkippedSinglePart) {
+        rewardBadges.push(`<span class="badge badge-rest">Luyện riêng 1 phần — Thi trọn bộ cả đề để nhận thưởng Đạt +100 tim</span>`);
       }
 
-      const partTabsHtml = [
-        { key: 'all', label: `Tất cả các phần (${r.totC}/${r.totQ})` },
-        ...s.parts.map((p, idx) => {
-          const qs = s.questions.filter(q => q.section === p.key);
-          const ok = qs.filter(q => s.answers[q.uid] === q.answer).length;
-          return { key: p.key, label: `Phần ${idx + 1}: ${p.shortLabel} (${ok}/${qs.length})` };
-        })
-      ].map(t => `<button type="button" class="btn btn-xs ${activePart === t.key ? 'btn-primary' : ''}" data-rpart="${t.key}">${t.label}</button>`).join('');
+      const partTabsList = s.parts.length > 1
+        ? [
+            { key: 'all', label: `Tất cả các phần (${r.totC}/${r.totQ})` },
+            ...s.parts.map((p, idx) => {
+              const qs = s.questions.filter(q => q.section === p.key);
+              const ok = qs.filter(q => s.answers[q.uid] === q.answer).length;
+              return { key: p.key, label: `Phần ${p.origPartNum || (idx + 1)}: ${p.shortLabel} (${ok}/${qs.length})` };
+            })
+          ]
+        : s.parts.map((p, idx) => {
+            const qs = s.questions.filter(q => q.section === p.key);
+            const ok = qs.filter(q => s.answers[q.uid] === q.answer).length;
+            return { key: 'all', label: `Phần ${p.origPartNum || (idx + 1)}: ${p.shortLabel} (${ok}/${qs.length})` };
+          });
+      const partTabsHtml = partTabsList.map(t => `<button type="button" class="btn btn-xs ${activePart === t.key ? 'btn-primary' : ''}" data-rpart="${t.key}">${t.label}</button>`).join('');
+
+      const nextSinglePartDef = (s.isSinglePart && s.examId && s.singlePartNum && s.singlePartNum < EXAM_PARTS.length)
+        ? EXAM_PARTS[s.singlePartNum]
+        : null;
+      const singleScore60 = s.isSinglePart
+        ? (s.singlePartKey === 'vocab' ? r.sv : (s.singlePartKey === 'listen' ? r.sl : r.sr))
+        : null;
+      const accuracyPct = Math.round((r.totC / Math.max(1, r.totQ)) * 100);
 
       const frameBorderStyle = card.frameColor ? `border-color:${card.frameColor};` : '';
       const fallbackHtml = typeof buildPhotocardFallbackHtml === 'function' ? buildPhotocardFallbackHtml(card, true) : '<span style="font-size:32px;">🌸💖</span>';
@@ -19766,7 +20095,7 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
         <div class="n3e-wrap">
           <div class="card" style="text-align:center;">
             <div style="font-size:34px;">${r.passed ? '🎉🏆🌸' : '💪📚✨'}</div>
-            <h2 style="margin:6px 0 4px;">${r.passed ? 'CHÚC MỪNG ĐỖ JLPT N3 (合格)!' : 'CHƯA ĐẠT NGƯỠNG ĐỖ — CỐ LÊN NHÉ!'}</h2>
+            <h2 style="margin:6px 0 4px;">${s.isSinglePart ? (r.passed ? `HOÀN THÀNH XUẤT SẮC PHẦN ${s.singlePartNum}!` : `HOÀN THÀNH PHẦN ${s.singlePartNum} — CỐ LÊN NHÉ!`) : (r.passed ? 'CHÚC MỪNG ĐỖ JLPT N3 (合格)!' : 'CHƯA ĐẠT NGƯỠNG ĐỖ — CỐ LÊN NHÉ!')}</h2>
             <p style="margin:0; font-size:13px; color:var(--text-muted);">${s.title}</p>
 
             ${rewardBadges.length ? `<div class="n3e-reward-bar">${rewardBadges.join('')}</div>` : ''}
@@ -19791,14 +20120,19 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
             </div>
 
             <div class="n3e-scores">
-              <div class="n3e-scard is-clickable ${activePart==='all'?'is-active':''}" data-rpart="all"><div style="font-size:12px; color:var(--text-muted);">Tổng điểm (Đỗ ≥ 95)</div><div class="n3e-sbig">${r.total180}/180</div><div style="font-size:11.5px; color:var(--text-muted);">Đúng ${r.totC}/${r.totQ} câu</div></div>
+              ${s.isSinglePart
+                ? `<div class="n3e-scard is-active"><div style="font-size:12px; color:var(--text-muted);">Điểm Phần ${s.singlePartNum} (Liệt &lt; 19)</div><div class="n3e-sbig">${singleScore60!==null?singleScore60+'/60':'—'}</div><div style="font-size:11.5px; color:var(--text-muted);">Đúng ${r.totC}/${r.totQ} câu (${accuracyPct}%)</div></div>`
+                : `<div class="n3e-scard is-clickable ${activePart==='all'?'is-active':''}" data-rpart="all"><div style="font-size:12px; color:var(--text-muted);">Tổng điểm (Đỗ ≥ 95)</div><div class="n3e-sbig">${r.total180}/180</div><div style="font-size:11.5px; color:var(--text-muted);">Đúng ${r.totC}/${r.totQ} câu</div></div>`}
               <div class="n3e-scard ${r.b.vocab.t?'is-clickable':''} ${activePart==='vocab'?'is-active':''}" ${r.b.vocab.t?'data-rpart="vocab"':''}><div style="font-size:12px; color:var(--text-muted);">Phần 1: Từ vựng (Liệt &lt; 19)</div><div class="n3e-sbig">${r.sv!==null?r.sv+'/60':'—'}</div><div style="font-size:11.5px; color:var(--text-muted);">${r.b.vocab.c}/${r.b.vocab.t} câu</div></div>
               <div class="n3e-scard ${r.b.reading.t?'is-clickable':''} ${activePart==='gram_read'?'is-active':''}" ${r.b.reading.t?'data-rpart="gram_read"':''}><div style="font-size:12px; color:var(--text-muted);">Phần 2: Ngữ pháp &amp; ĐH</div><div class="n3e-sbig">${r.sr!==null?r.sr+'/60':'—'}</div><div style="font-size:11.5px; color:var(--text-muted);">${r.b.reading.c}/${r.b.reading.t} câu</div></div>
               <div class="n3e-scard ${r.b.listening.t?'is-clickable':''} ${activePart==='listen'?'is-active':''}" ${r.b.listening.t?'data-rpart="listen"':''}><div style="font-size:12px; color:var(--text-muted);">Phần 3: Nghe hiểu</div><div class="n3e-sbig">${r.sl!==null?r.sl+'/60':'—'}</div><div style="font-size:11.5px; color:var(--text-muted);">${r.b.listening.c}/${r.b.listening.t} câu</div></div>
             </div>
 
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" id="n3e-rhome">← Về 6 đề &amp; Trộn đề</button>
+              <button type="button" class="btn btn-primary" id="n3e-rhome">← Về ${N3_EXAMS.length} đề &amp; Trộn đề</button>
+              ${s.isSinglePart && s.examId ? `<button type="button" class="btn" id="n3e-rretry-part">🔁 Làm lại Phần ${s.singlePartNum}</button>` : ''}
+              ${nextSinglePartDef ? `<button type="button" class="btn btn-pink-soft" id="n3e-rnext-part">▶ Làm tiếp Phần ${s.singlePartNum + 1}: ${nextSinglePartDef.shortLabel}</button>` : ''}
+              ${s.isSinglePart && s.examId ? `<button type="button" class="btn" id="n3e-rfull-exam">📝 Thi trọn bộ cả đề</button>` : ''}
               ${s.isMix ? `<button type="button" class="btn btn-pink-soft" id="n3e-rmix">🔀 Xáo trộn bộ mới</button>` : ''}
             </div>
           </div>
@@ -19821,6 +20155,12 @@ EXAM1_QUESTIONS[25].explanation = '<strong>〜ほか、...</strong>: ngoài vi�
       document.getElementById('n3e-rhome').onclick = () => { stopAudio(); stopResultCheerAudio(); mod.view = 'home'; renderRoot(); };
       const rm = document.getElementById('n3e-rmix');
       if (rm) rm.onclick = () => { stopResultCheerAudio(); startMix(); };
+      const rrp = document.getElementById('n3e-rretry-part');
+      if (rrp) rrp.onclick = () => { stopResultCheerAudio(); startExam(s.examId, s.mode, s.singlePartKey); };
+      const rnp = document.getElementById('n3e-rnext-part');
+      if (rnp && nextSinglePartDef) rnp.onclick = () => { stopResultCheerAudio(); startExam(s.examId, s.mode, nextSinglePartDef.key); };
+      const rfe = document.getElementById('n3e-rfull-exam');
+      if (rfe) rfe.onclick = () => { stopResultCheerAudio(); startExam(s.examId, s.mode, 'all'); };
       const cf = document.getElementById('n3e-cheer-frame');
       if (cf) {
         const img = cf.querySelector('img');
