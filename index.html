@@ -778,6 +778,110 @@
     .cheer-thumb.is-fallback img { display: none; }
     .photocard-art.is-fallback .photocard-fallback,
     .cheer-thumb.is-fallback .photocard-fallback { display: flex; }
+    .photocard.is-locked {
+      border-style: dashed;
+      border-color: rgba(236, 72, 153, 0.35);
+    }
+    .photocard.is-locked .photocard-art {
+      cursor: pointer;
+    }
+    .photocard.is-locked .photocard-img,
+    .photocard.is-locked .photocard-blur-bg,
+    .photocard.is-locked .photocard-fallback,
+    .photocard.is-locked .photocard-jp-overlay,
+    .photocard.is-locked .photocard-sticker-corner {
+      filter: blur(11px) grayscale(0.55);
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+    }
+    .photocard.is-locked .photocard-caption-locked {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .photocard-lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.52), rgba(131, 24, 67, 0.48));
+      backdrop-filter: blur(3px);
+      color: #FFFFFF;
+    }
+    .photocard-lock-icon {
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+    }
+    .photocard-lock-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+    }
+    .photocard-lock-sub {
+      font-size: 11px;
+      opacity: 0.92;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .unlock-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .unlock-picker-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+    .unlock-picker-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .unlock-picker-item.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.25);
+    }
+    .ticket-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      background: rgba(236, 72, 153, 0.12);
+      color: var(--primary);
+    }
+    .ticket-count-pill.is-empty {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+    }
     .photocard-jp-overlay {
       position: absolute;
       left: 0; right: 0; bottom: 0;
@@ -4304,15 +4408,15 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
           <h1 style="font-size:20px; font-weight:800; margin:0;" data-i18n="gal_title">Góc Yeosang 💖</h1>
-          <p style="font-size:13px; color:var(--text-muted); margin:2px 0 0;" data-i18n="gal_sub">20 khung thẻ ảnh Yeosang — bấm để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)</p>
+          <p style="font-size:13px; color:var(--text-muted); margin:2px 0 0;" data-i18n="gal_sub">20 khung thẻ ảnh Yeosang (mở sẵn 3 khung đầu, làm mờ các khung chưa mở) — bấm khung khóa để mở khóa, bấm ảnh đã mở để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div class="timer-mode-switch" role="group" aria-label="Chế độ fit khung ảnh" data-i18n-aria="aria_fitmode">
             <button type="button" class="timer-mode-btn active" id="fitModeCoverBtn" data-fitmode="cover" data-i18n="gal_fit_cover">Vừa khung (Cover)</button>
             <button type="button" class="timer-mode-btn" id="fitModeContainBtn" data-fitmode="contain" data-i18n="gal_fit_contain">Toàn ảnh (Contain)</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="batchUploadBtn" data-i18n="gal_batch_upload">Nạp nhanh ảnh từ máy (tối đa 20)</button>
-          <input type="file" id="batchUploadInput" accept="image/*" multiple style="display:none;" />
+          <button type="button" class="btn btn-pink-soft btn-sm" id="openUnlockFramePickerBtn">🔓 Mở khung khóa</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="openRefundFramePickerBtn" style="display:none;">↩️ Hoàn trả khung</button>
           <input type="file" id="singleReplaceInput" accept="image/*" style="display:none;" />
           <button type="button" class="badge badge-primary heart-badge-clickable" id="galleryHeartTotal" title="Xem lịch sử tim" data-i18n-title="hh_badge_title">Đã gửi: 0 tim</button>
           <button type="button" class="btn btn-sm" id="galleryHeartHistoryBtn" data-i18n="cheer_heart_history">📜 Lịch sử tim</button>
@@ -4615,6 +4719,18 @@
             </label>
           </div>
         </div>
+
+        <div class="settings-row">
+          <div class="settings-info">
+            <div class="settings-title" data-i18n="set_frame_cost_title">💖 Số tim để mở khóa khung ảnh Yeosang</div>
+            <div class="settings-desc" data-i18n="set_frame_cost_desc">Tùy chỉnh số tim cần dùng để mở 1 khung ảnh đang khóa (tự đồng bộ với Thẻ mở khóa khung trong Cửa hàng Phần thưởng).</div>
+          </div>
+          <div class="settings-control">
+            <input type="number" id="setFrameUnlockCost" class="input" min="1" max="100000" value="100" style="width:92px;" />
+            <span data-i18n="unit_hearts_frame">tim / khung</span>
+            <button type="button" class="btn btn-xs btn-primary" id="saveSettingsFrameUnlockCostBtn" data-i18n="btn_save_short">Lưu</button>
+          </div>
+        </div>
       </div>
 
       <div class="card is-collapsed" id="streakSettingsCard" style="margin-bottom:16px;">
@@ -4755,6 +4871,7 @@
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:13px; cursor:pointer;">
           <input type="checkbox" id="modalRestCheckbox" />
           <span data-i18n="modal_rest_chk">Đánh dấu là Ngày nghỉ (Đóng băng)</span>
+          <span id="modalRestTicketBadge" class="ticket-count-pill"></span>
         </label>
         <input type="text" id="modalRestReason" class="input" placeholder="Lý do nghỉ..." data-i18n-placeholder="modal_ph_rest" style="width:220px; padding:5px 9px; font-size:12.5px;" />
       </div>
@@ -4764,6 +4881,7 @@
         <label style="display:flex; align-items:center; gap:8px; font-weight:600; font-size:13px; color:var(--primary); cursor:pointer;">
           <input type="checkbox" id="modalWaiveCheckbox" />
           <span data-i18n="modal_waive_chk">Miễn lãi cho ngày này (không tính lãi mới)</span>
+          <span id="modalWaiveTicketBadge" class="ticket-count-pill"></span>
         </label>
         <input type="text" id="modalWaiveReason" class="input" placeholder="Lý do miễn lãi..." data-i18n-placeholder="modal_ph_waive" style="width:220px; padding:5px 9px; font-size:12.5px;" />
       </div>
@@ -5535,10 +5653,13 @@
         chart_tag_title: 'Phân bổ thời gian theo Chủ đề / Thẻ',
         chart_tag_sub: 'Tổng hợp toàn bộ các phiên học đã lưu',
         gal_title: 'Góc Yeosang 💖',
-        gal_sub: '20 khung thẻ ảnh Yeosang — bấm để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)',
+        gal_sub: '20 khung thẻ ảnh Yeosang (mở sẵn 3 khung đầu, làm mờ các khung chưa mở) — bấm khung khóa để mở khóa, bấm ảnh đã mở để xem lớn, chỉnh khung hoặc kéo thả ảnh từ máy để lưu offline (IndexedDB)',
+        btn_save_short: 'Lưu',
+        set_frame_cost_title: '💖 Số tim để mở khóa khung ảnh Yeosang',
+        set_frame_cost_desc: 'Tùy chỉnh số tim cần dùng để mở 1 khung ảnh đang khóa (tự đồng bộ với Thẻ mở khóa khung trong Cửa hàng Phần thưởng).',
+        unit_hearts_frame: 'tim / khung',
         gal_fit_cover: 'Vừa khung (Cover)',
         gal_fit_contain: 'Toàn ảnh (Contain)',
-        gal_batch_upload: 'Nạp nhanh ảnh từ máy (tối đa 20)',
         studio_title: 'Tạo thẻ ảnh Yeosang từ ảnh thật của bạn ✨',
         studio_sub: 'Khi bấm <strong>Lưu vào bộ sưu tập</strong>, web chỉ lưu <strong>ảnh sạch vừa khung</strong> (không dính kèm khung xem trước bên phải). Bấm <strong>Tải ảnh thẻ (PNG)</strong> để xuất ảnh có đầy đủ viền &amp; sticker.',
         studio_step1: '1. Chọn ảnh Yeosang từ máy',
@@ -5880,10 +6001,13 @@
         chart_tag_title: 'トピック / タグ別の学習時間内訳',
         chart_tag_sub: '保存済みのすべての学習セッションを集計',
         gal_title: 'ヨサンコーナー 💖',
-        gal_sub: 'ヨサンのフォトカード20枠 — クリックで拡大、枠調整や画像ドラッグ＆ドロップでオフライン保存（IndexedDB）',
+        gal_sub: 'ヨサンのフォトカード20枠（初期3枠解放済み・未解放はぼかし表示）— ロック枠をクリックして解放、解放済みは拡大・枠調整・ドラッグ＆ドロップ保存（IndexedDB）',
+        btn_save_short: '保存',
+        set_frame_cost_title: '💖 ヨサンフォト枠の解放ハート数',
+        set_frame_cost_desc: 'ロック中の枠を1つ解放するのに必要なハート数を設定します（ご褒美タブの枠解放カードと自動同期）。',
+        unit_hearts_frame: 'ハート / 枠',
         gal_fit_cover: '枠に合わせる (Cover)',
         gal_fit_contain: '全体表示 (Contain)',
-        gal_batch_upload: '端末から一括読込（最大20枚）',
         studio_title: 'マイ写真でヨサンフォトカード作成 ✨',
         studio_sub: '<strong>コレクションに保存</strong>を押すと、<strong>枠に合う綺麗な写真のみ</strong>が保存されます（右プレビュー枠は含みません）。<strong>PNGダウンロード</strong>で枠・ステッカー付き画像を出力できます。',
         studio_step1: '1. 端末からヨサンの写真を選択',
@@ -6206,7 +6330,7 @@
 
     const ALLOWED_HEART_TYPES = new Set([
       'send', 'daily_goal', 'vocab_daily', 'vocab_quiz',
-      'streak_3', 'streak_7', 'streak_custom', 'reward_redeem', 'legacy'
+      'streak_3', 'streak_7', 'streak_custom', 'reward_redeem', 'unlock_frame', 'refund_frame', 'legacy'
     ]);
 
     function normalizeHeartHistory(raw) {
@@ -6355,11 +6479,16 @@
       return out;
     }
 
+    const DEFAULT_UNLOCKED_FRAME_COUNT = 3;
+    const FRAME_UNLOCK_COST_HEARTS = 100;
+
     const DEFAULT_REWARD_ITEMS = [
       { id: 'rew_milktea', icon: '🧋', name: '1 ly trà sữa / đồ uống yêu thích', cost: 100, category: 'food', desc: 'Tự thưởng 1 ly đồ uống mát lạnh full topping sau chuỗi ngày chăm chỉ!', maxRedemptions: 0 },
       { id: 'rew_episode', icon: '🎬', name: 'Xem 1 tập phim / Show ATEEZ', cost: 60, category: 'fun', desc: 'Thoải mái giải trí 1 tập không cần cảm thấy áy náy.', maxRedemptions: 0 },
       { id: 'rew_snack',   icon: '🍰', name: 'Ăn món tráng miệng yêu thích', cost: 80, category: 'food', desc: 'Bánh ngọt, kem hoặc món ăn vặt khoái khẩu.', maxRedemptions: 0 },
-      { id: 'rew_rest',    icon: '🛌', name: '1 thẻ nghỉ ngơi / ngủ nướng', cost: 150, category: 'rest', desc: 'Tự cho bản thân thư giãn thêm buổi cuối tuần.', maxRedemptions: 0 },
+      { id: 'rew_rest',    icon: '🛌', name: '1 thẻ nghỉ ngơi / ngủ nướng', cost: 150, category: 'rest', desc: 'Bắt buộc dùng 1 thẻ này mỗi khi đánh dấu Ngày nghỉ trong lịch học.', maxRedemptions: 0 },
+      { id: 'rew_waive',   icon: '🌸', name: '1 thẻ miễn lãi ngày', cost: 120, category: 'rest', desc: 'Bắt buộc dùng 1 thẻ này mỗi khi bật Miễn lãi (0% lãi mới) cho 1 ngày bất kỳ.', maxRedemptions: 0 },
+      { id: 'rew_frame',   icon: '🔓', name: '1 thẻ mở khóa khung ảnh Yeosang', cost: 100, category: 'other', desc: 'Chọn mở khóa bất kỳ 1 khung ảnh nào đang khóa trong Góc Yeosang.', maxRedemptions: 0 },
       { id: 'rew_shop',    icon: '🛍️', name: 'Mua 1 món đồ nhỏ tự thưởng', cost: 250, category: 'shop', desc: 'Sticker, văn phòng phẩm, mỹ phẩm hoặc món nhỏ trong wishlist.', maxRedemptions: 0 }
     ];
 
@@ -6421,6 +6550,21 @@
         }));
     }
 
+    function normalizeFrameUnlockCost(raw) {
+      const n = Math.round(Number(raw));
+      return Number.isFinite(n) && n >= 1 ? Math.min(100000, n) : FRAME_UNLOCK_COST_HEARTS;
+    }
+
+    function normalizeUnlockedFrames(raw) {
+      const out = {};
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        Object.keys(raw).forEach(k => { if (raw[k]) out[k] = true; });
+      } else if (Array.isArray(raw)) {
+        raw.forEach(k => { if (k) out[String(k)] = true; });
+      }
+      return out;
+    }
+
     function normalizeRewardRedemptions(raw) {
       return toSafeArray(raw)
         .filter(x => x && typeof x === 'object')
@@ -6434,6 +6578,9 @@
           date: /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : getLocalDateStr(),
           createdAt: x.createdAt || new Date().toISOString(),
           used: !!x.used,
+          usedDate: /^\d{4}-\d{2}-\d{2}$/.test(x.usedDate || '') ? x.usedDate : '',
+          usedAt: x.usedAt || '',
+          usedTarget: String(x.usedTarget || ''),
           historyId: x.historyId || ''
         }))
         .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
@@ -6451,6 +6598,7 @@
           freezeInterestOnRestDay: true,
           allowSurplusCarry: false,
           cuteEffects: true,
+          frameUnlockCost: FRAME_UNLOCK_COST_HEARTS,
           streakRules: DEFAULT_STREAK_RULES.map(r => ({ ...r }))
         },
         days: {},
@@ -6469,7 +6617,10 @@
         customVocab: [],
         rewardCategories: DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c })),
         rewards: DEFAULT_REWARD_ITEMS.map(r => ({ ...r })),
-        rewardRedemptions: []
+        rewardRedemptions: [],
+        unlockedFrames: {},
+        frames3DefaultMigrationV1: true,
+        ticketRewardsV1: true
       };
     }
 
@@ -6477,10 +6628,12 @@
       return {
         isRestDay: !!(d && d.isRestDay),
         restReason: (d && d.restReason) || '',
+        restTicketId: (d && d.restTicketId) || '',
         manualDebtLogs: toSafeArray(d && d.manualDebtLogs),
         debtReduceLogs: toSafeArray(d && d.debtReduceLogs),
         waiveInterest: !!(d && d.waiveInterest),
         waiveReason: (d && d.waiveReason) || '',
+        waiveTicketId: (d && d.waiveTicketId) || '',
         sessions: toSafeArray(d && d.sessions)
       };
     }
@@ -6495,6 +6648,7 @@
         const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
         mergedSettings.dailyTargetHistory = normalizeTargetHistory(parsed.settings && parsed.settings.dailyTargetHistory);
         mergedSettings.streakRules = normalizeStreakRules(parsed.settings && parsed.settings.streakRules);
+        mergedSettings.frameUnlockCost = normalizeFrameUnlockCost(parsed.settings && parsed.settings.frameUnlockCost);
         const rewardCategories = normalizeRewardCategories(parsed.rewardCategories);
         return {
           ...defaultState(),
@@ -6516,7 +6670,10 @@
           customVocab: toSafeArray(parsed.customVocab),
           rewardCategories,
           rewards: normalizeRewards(parsed.rewards, rewardCategories),
-          rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions)
+          rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions),
+          unlockedFrames: normalizeUnlockedFrames(parsed.unlockedFrames),
+          frames3DefaultMigrationV1: !!parsed.frames3DefaultMigrationV1,
+          ticketRewardsV1: !!parsed.ticketRewardsV1
         };
       } catch (e) {
         return defaultState();
@@ -6639,6 +6796,7 @@
         const mergedSettings = { ...base.settings, ...(remote.settings || {}) };
         mergedSettings.dailyTargetHistory = normalizeTargetHistory(remote.settings && remote.settings.dailyTargetHistory);
         mergedSettings.streakRules = normalizeStreakRules(remote.settings && remote.settings.streakRules);
+        mergedSettings.frameUnlockCost = normalizeFrameUnlockCost(remote.settings && remote.settings.frameUnlockCost);
         const rewardCategories = normalizeRewardCategories(remote.rewardCategories);
         state = {
           ...base,
@@ -6659,7 +6817,10 @@
           customVocab: toSafeArray(remote.customVocab),
           rewardCategories,
           rewards: normalizeRewards(remote.rewards, rewardCategories),
-          rewardRedemptions: normalizeRewardRedemptions(remote.rewardRedemptions)
+          rewardRedemptions: normalizeRewardRedemptions(remote.rewardRedemptions),
+          unlockedFrames: normalizeUnlockedFrames(remote.unlockedFrames),
+          frames3DefaultMigrationV1: !!remote.frames3DefaultMigrationV1,
+          ticketRewardsV1: !!remote.ticketRewardsV1
         };
         if (typeof ensureStreakState === 'function') ensureStreakState();
         try {
@@ -7188,8 +7349,10 @@
 
     function getCheerWidgetCards() {
       const all = getAllCards().map(getEffectiveCard);
-      const withImg = all.filter(c => !!c.resolvedSrc);
-      return withImg.length ? withImg : all;
+      const unlocked = typeof isFrameUnlocked === 'function' ? all.filter(c => isFrameUnlocked(c.id)) : all;
+      const pool = unlocked.length ? unlocked : all;
+      const withImg = pool.filter(c => !!c.resolvedSrc);
+      return withImg.length ? withImg : pool;
     }
 
     function readFileAsDataUrl(file) {
@@ -9281,6 +9444,9 @@
       if (typeof renderRewardsTab === 'function' && document.getElementById('tab-rewards')?.classList.contains('active')) {
         renderRewardsTab();
       }
+      if (typeof renderCheerGallery === 'function' && document.getElementById('tab-cheer')?.classList.contains('active')) {
+        renderCheerGallery();
+      }
     }
 
     function updateBrandSub() {
@@ -9393,15 +9559,21 @@
         ? `開始日: ${formatDisplayDate(state.settings.startDate)} • 累積 ${ledger.length}日`
         : `Bắt đầu tính KPI từ: ${formatDisplayDate(state.settings.startDate)} • Đã theo dõi ${ledger.length} ngày`;
 
+      const restTicketCnt = typeof getAvailableTickets === 'function' ? getAvailableTickets('rest').length : 0;
+      const waiveTicketCnt = typeof getAvailableTickets === 'function' ? getAvailableTickets('waive').length : 0;
       const restBtn = document.getElementById('toggleRestDayBtn');
       const reasonBar = document.getElementById('restDayReasonBar');
-      restBtn.textContent = row.isRestDay ? t('btn_rest_on') : t('btn_rest_off');
+      restBtn.textContent = row.isRestDay
+        ? t('btn_rest_on')
+        : `${t('btn_rest_off')} (${currentLang === 'ja' ? `残${restTicketCnt}枚` : `${restTicketCnt} thẻ`})`;
       restBtn.classList.toggle('btn-warning-soft', row.isRestDay);
       reasonBar.style.display = row.isRestDay ? 'block' : 'none';
       document.getElementById('todayRestReasonInput').value = row.restReason || '';
 
       const waiveBtn = document.getElementById('toggleWaiveTodayBtn');
-      waiveBtn.textContent = row.waiveInterest ? t('btn_waive_on') : t('btn_waive_off');
+      waiveBtn.textContent = row.waiveInterest
+        ? t('btn_waive_on')
+        : `${t('btn_waive_off')} (${currentLang === 'ja' ? `残${waiveTicketCnt}枚` : `${waiveTicketCnt} thẻ`})`;
       waiveBtn.classList.toggle('btn-pink-soft', row.waiveInterest);
 
       document.getElementById('kpiModeBadge').textContent = state.settings.interestMode === 'compound' ? t('mode_compound') : t('mode_simple');
@@ -9586,25 +9758,44 @@
       });
     }
 
-    // Today quick buttons
+    // Today quick buttons (bắt buộc dùng Thẻ nghỉ ngơi / Thẻ miễn lãi)
     document.getElementById('toggleRestDayBtn').addEventListener('click', () => {
       const todayStr = getLocalDateStr();
       const dObj = ensureDay(todayStr);
-      dObj.isRestDay = !dObj.isRestDay;
+      if (!dObj.isRestDay) {
+        if (!requireAndConsumeTicket('rest', todayStr)) return;
+        dObj.isRestDay = true;
+      } else {
+        dObj.isRestDay = false;
+        const refunded = refundTicketForDate('rest', todayStr);
+        showToast(currentLang === 'ja'
+          ? (refunded ? '今日の通常KPIを再開し、お休みカードを1枚返還しました' : '今日の通常KPIを再開しました')
+          : (refunded ? 'Đã mở lại KPI hôm nay & hoàn lại 1 Thẻ nghỉ ngơi!' : 'Đã mở lại KPI bình thường cho hôm nay'));
+      }
       saveState();
       renderAll();
       if (!dObj.isRestDay) checkDailyGoalReward();
-      showToast(dObj.isRestDay ? (currentLang === 'ja' ? '今日を休日に設定しました' : 'Đã đánh dấu hôm nay là Ngày nghỉ') : (currentLang === 'ja' ? '今日の通常KPIを再開しました' : 'Đã mở lại KPI bình thường cho hôm nay'));
     });
     document.getElementById('toggleWaiveTodayBtn').addEventListener('click', () => {
       const todayStr = getLocalDateStr();
       const dObj = ensureDay(todayStr);
-      dObj.waiveInterest = !dObj.waiveInterest;
-      if (dObj.waiveInterest && !dObj.waiveReason) dObj.waiveReason = currentLang === 'ja' ? '本日の利子免除' : 'Miễn lãi hôm nay';
-      saveState();
-      renderAll();
-      if (dObj.waiveInterest) spawnBurst(document.getElementById('toggleWaiveTodayBtn'), ['🌸', '✨', '💖'], 8);
-      showToast(dObj.waiveInterest ? (currentLang === 'ja' ? '本日の利子免除をオンにしました（新規利子0分）！' : 'Đã bật miễn lãi hôm nay (0p lãi mới)!') : (currentLang === 'ja' ? '本日の利子免除を解除しました' : 'Đã hủy miễn lãi hôm nay'));
+      if (!dObj.waiveInterest) {
+        if (!requireAndConsumeTicket('waive', todayStr)) return;
+        dObj.waiveInterest = true;
+        if (!dObj.waiveReason) dObj.waiveReason = currentLang === 'ja' ? '本日の利子免除' : 'Miễn lãi hôm nay';
+        saveState();
+        renderAll();
+        spawnBurst(document.getElementById('toggleWaiveTodayBtn'), ['🌸', '✨', '💖'], 8);
+      } else {
+        dObj.waiveInterest = false;
+        dObj.waiveReason = '';
+        const refunded = refundTicketForDate('waive', todayStr);
+        saveState();
+        renderAll();
+        showToast(currentLang === 'ja'
+          ? (refunded ? '本日の利子免除を解除し、利子免除カードを1枚返還しました' : '本日の利子免除を解除しました')
+          : (refunded ? 'Đã hủy miễn lãi hôm nay & hoàn lại 1 Thẻ miễn lãi!' : 'Đã hủy miễn lãi hôm nay'));
+      }
     });
     document.getElementById('quickAddDebtTodayBtn').addEventListener('click', () => {
       const todayStr = getLocalDateStr();
@@ -9986,9 +10177,10 @@
       }
 
       document.getElementById('adjWaiveReason').value = dObj.waiveReason || '';
+      const waiveCntAdj = typeof getAvailableTickets === 'function' ? getAvailableTickets('waive').length : 0;
       document.getElementById('adjSaveWaiveBtn').textContent = dObj.waiveInterest
         ? (isJa ? '利子免除を更新' : 'Cập nhật miễn lãi')
-        : (isJa ? '利子免除を適用' : 'Áp dụng miễn lãi');
+        : (isJa ? `利子免除を適用 (残${waiveCntAdj}枚)` : `Áp dụng miễn lãi (${waiveCntAdj} thẻ)`);
       document.getElementById('adjCancelWaiveBtn').style.display = dObj.waiveInterest ? 'inline-flex' : 'none';
 
       // Summary list across all days (including future)
@@ -10087,13 +10279,20 @@
     document.getElementById('adjSaveWaiveBtn').addEventListener('click', () => {
       const dateStr = document.getElementById('adjDateInput').value;
       if (!dateStr) return;
+      const existing = normalizeDay(state.days[dateStr]);
+      const isUpdatingOnly = !!existing.waiveInterest;
+      if (!isUpdatingOnly) {
+        if (!requireAndConsumeTicket('waive', dateStr)) return;
+      }
       maybeShiftStartDate(dateStr);
       const dObj = ensureDay(dateStr);
       dObj.waiveInterest = true;
       dObj.waiveReason = document.getElementById('adjWaiveReason').value.trim() || (currentLang === 'ja' ? '利子免除' : 'Miễn lãi');
       saveState(); renderAll();
       spawnBurst(document.getElementById('adjSaveWaiveBtn'), ['🌸', '✨', '💖'], 8);
-      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} に利子免除を適用しました！` : `Đã áp dụng miễn lãi cho ngày ${formatDisplayDate(dateStr)}!`);
+      if (isUpdatingOnly) {
+        showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} の利子免除理由を更新しました！` : `Đã cập nhật lý do miễn lãi cho ngày ${formatDisplayDate(dateStr)}!`);
+      }
     });
     document.getElementById('adjCancelWaiveBtn').addEventListener('click', () => {
       const dateStr = document.getElementById('adjDateInput').value;
@@ -10101,8 +10300,14 @@
       const dObj = ensureDay(dateStr);
       dObj.waiveInterest = false;
       dObj.waiveReason = '';
+      const refunded = refundTicketForDate('waive', dateStr);
       saveState(); renderAll();
-      showToast(currentLang === 'ja' ? `${formatDisplayDate(dateStr)} の利子免除を解除しました` : `Đã hủy miễn lãi ngày ${formatDisplayDate(dateStr)}`, 'warning');
+      showToast(
+        currentLang === 'ja'
+          ? (refunded ? `${formatDisplayDate(dateStr)} の利子免除を解除し、カードを1枚返還しました` : `${formatDisplayDate(dateStr)} の利子免除を解除しました`)
+          : (refunded ? `Đã hủy miễn lãi ngày ${formatDisplayDate(dateStr)} & hoàn lại 1 Thẻ miễn lãi!` : `Đã hủy miễn lãi ngày ${formatDisplayDate(dateStr)}`),
+        'warning'
+      );
     });
 
     function renderCalendar() {
@@ -10249,6 +10454,18 @@
       document.getElementById('modalRestReason').value = rawDay.restReason || '';
       document.getElementById('modalWaiveCheckbox').checked = rawDay.waiveInterest;
       document.getElementById('modalWaiveReason').value = rawDay.waiveReason || '';
+      const rBadge = document.getElementById('modalRestTicketBadge');
+      const wBadge = document.getElementById('modalWaiveTicketBadge');
+      if (rBadge && typeof getAvailableTickets === 'function') {
+        const rc = getAvailableTickets('rest').length;
+        rBadge.textContent = isJaM ? `残 ${rc}枚` : (rc > 0 ? `Còn ${rc} thẻ` : 'Cần thẻ');
+        rBadge.classList.toggle('is-empty', rc === 0 && !rawDay.isRestDay);
+      }
+      if (wBadge && typeof getAvailableTickets === 'function') {
+        const wc = getAvailableTickets('waive').length;
+        wBadge.textContent = isJaM ? `残 ${wc}枚` : (wc > 0 ? `Còn ${wc} thẻ` : 'Cần thẻ');
+        wBadge.classList.toggle('is-empty', wc === 0 && !rawDay.waiveInterest);
+      }
 
       // Manual debt add & reduce logs list
       const mdList = document.getElementById('modalDebtList');
@@ -10292,8 +10509,23 @@
     document.getElementById('dayModalCloseBtn').addEventListener('click', () => { document.getElementById('dayModalBackdrop').classList.remove('open'); activeModalDate = null; });
     document.getElementById('modalRestCheckbox').addEventListener('change', (e) => {
       if (!activeModalDate) return;
-      maybeShiftStartDate(activeModalDate);
-      const dObj = ensureDay(activeModalDate); dObj.isRestDay = e.target.checked;
+      const wantOn = !!e.target.checked;
+      if (wantOn) {
+        if (!requireAndConsumeTicket('rest', activeModalDate)) {
+          e.target.checked = false;
+          return;
+        }
+        maybeShiftStartDate(activeModalDate);
+        const dObj = ensureDay(activeModalDate);
+        dObj.isRestDay = true;
+      } else {
+        const dObj = ensureDay(activeModalDate);
+        dObj.isRestDay = false;
+        const refunded = refundTicketForDate('rest', activeModalDate);
+        if (refunded) {
+          showToast(currentLang === 'ja' ? '休日を解除し、お休みカードを1枚返還しました' : 'Đã bỏ Ngày nghỉ & hoàn lại 1 Thẻ nghỉ ngơi!');
+        }
+      }
       saveState(); renderAll(); openDayModal(activeModalDate);
       checkDailyGoalReward();
     });
@@ -10304,11 +10536,28 @@
     });
     document.getElementById('modalWaiveCheckbox').addEventListener('change', (e) => {
       if (!activeModalDate) return;
-      maybeShiftStartDate(activeModalDate);
-      const dObj = ensureDay(activeModalDate); dObj.waiveInterest = e.target.checked;
-      if (dObj.waiveInterest && !dObj.waiveReason) dObj.waiveReason = document.getElementById('modalWaiveReason').value.trim() || (currentLang === 'ja' ? '利子免除' : 'Miễn lãi');
+      const wantOn = !!e.target.checked;
+      if (wantOn) {
+        if (!requireAndConsumeTicket('waive', activeModalDate)) {
+          e.target.checked = false;
+          return;
+        }
+        maybeShiftStartDate(activeModalDate);
+        const dObj = ensureDay(activeModalDate);
+        dObj.waiveInterest = true;
+        if (!dObj.waiveReason) dObj.waiveReason = document.getElementById('modalWaiveReason').value.trim() || (currentLang === 'ja' ? '利子免除' : 'Miễn lãi');
+      } else {
+        const dObj = ensureDay(activeModalDate);
+        dObj.waiveInterest = false;
+        dObj.waiveReason = '';
+        const refunded = refundTicketForDate('waive', activeModalDate);
+        showToast(
+          currentLang === 'ja'
+            ? (refunded ? '利子免除を解除し、利子免除カードを1枚返還しました' : '利子免除を解除しました')
+            : (refunded ? 'Đã hủy miễn lãi & hoàn lại 1 Thẻ miễn lãi!' : 'Đã hủy miễn lãi')
+        );
+      }
       saveState(); renderAll(); openDayModal(activeModalDate);
-      showToast(dObj.waiveInterest ? (currentLang === 'ja' ? 'この日の利子免除をオンにしました！' : 'Đã bật miễn lãi cho ngày này!') : (currentLang === 'ja' ? '利子免除を解除しました' : 'Đã hủy miễn lãi'));
     });
     document.getElementById('modalWaiveReason').addEventListener('change', (e) => {
       if (!activeModalDate) return;
@@ -10549,26 +10798,603 @@
       });
     });
 
+    function getFrameUnlockCost() {
+      return normalizeFrameUnlockCost(state && state.settings ? state.settings.frameUnlockCost : FRAME_UNLOCK_COST_HEARTS);
+    }
+
+    function updateFrameUnlockCost(newCost, syncRewardCard = true) {
+      const clean = normalizeFrameUnlockCost(newCost);
+      if (!state.settings || typeof state.settings !== 'object') state.settings = defaultState().settings;
+      state.settings.frameUnlockCost = clean;
+
+      if (syncRewardCard && Array.isArray(state.rewards)) {
+        state.rewards.forEach(r => {
+          if (r && (r.id === 'rew_frame' || (typeof getTicketTypeFromItem === 'function' && getTicketTypeFromItem(r) === 'frame'))) {
+            r.cost = clean;
+          }
+        });
+      }
+
+      saveState();
+      renderCheerGallery();
+      if (typeof renderRewardsTab === 'function') renderRewardsTab();
+      const setInput = document.getElementById('setFrameUnlockCost');
+      if (setInput) setInput.value = clean;
+    }
+
+    function ensureDefaultUnlockedFrames() {
+      if (!state.unlockedFrames || typeof state.unlockedFrames !== 'object' || Array.isArray(state.unlockedFrames)) {
+        state.unlockedFrames = {};
+      }
+      if (!state.frames3DefaultMigrationV1) {
+        const paidIds = new Set();
+        if (Array.isArray(state.heartHistory)) {
+          state.heartHistory.forEach(h => {
+            if (h && h.type === 'unlock_frame' && h.meta && h.meta.cardId) {
+              paidIds.add(String(h.meta.cardId));
+            }
+          });
+        }
+        if (Array.isArray(state.rewardRedemptions)) {
+          state.rewardRedemptions.forEach(r => {
+            if (r && r.used && typeof r.usedTarget === 'string' && r.usedTarget.startsWith('frame:')) {
+              paidIds.add(r.usedTarget.slice(6));
+            }
+          });
+        }
+        const first3Ids = BUILTIN_CARDS.slice(0, DEFAULT_UNLOCKED_FRAME_COUNT).map(c => c.id);
+        const first3Set = new Set(first3Ids);
+        const migrated = {};
+        Object.keys(state.unlockedFrames).forEach(k => {
+          if (state.unlockedFrames[k] && (first3Set.has(k) || paidIds.has(k))) {
+            migrated[k] = true;
+          }
+        });
+        first3Ids.forEach(id => { migrated[id] = true; });
+        state.unlockedFrames = migrated;
+        state.frames3DefaultMigrationV1 = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+      if (!Object.keys(state.unlockedFrames).length) {
+        BUILTIN_CARDS.slice(0, DEFAULT_UNLOCKED_FRAME_COUNT).forEach(c => {
+          state.unlockedFrames[c.id] = true;
+        });
+      }
+    }
+
+    function isFrameUnlocked(cardId) {
+      if (!cardId) return false;
+      if (customCards.some(c => c.id === cardId)) return true;
+      ensureDefaultUnlockedFrames();
+      return !!(state.unlockedFrames && state.unlockedFrames[cardId]);
+    }
+
+    function getLockedBuiltinCards() {
+      ensureDefaultUnlockedFrames();
+      return BUILTIN_CARDS
+        .map((c, idx) => ({ card: getEffectiveCard(c), index: idx }))
+        .filter(item => !isFrameUnlocked(item.card.id));
+    }
+
+    function getFrameDisplayLabel(cardId) {
+      const idx = BUILTIN_CARDS.findIndex(c => c.id === cardId);
+      if (idx >= 0) {
+        const num = String(idx + 1).padStart(2, '0');
+        return currentLang === 'ja' ? `枠 #${num}` : `Khung #${num}`;
+      }
+      return cardId || '';
+    }
+
+    function isFrameRefundable(cardId) {
+      if (!cardId) return false;
+      ensureDefaultUnlockedFrames();
+      const baseIdx = BUILTIN_CARDS.findIndex(c => c.id === cardId);
+      if (baseIdx < DEFAULT_UNLOCKED_FRAME_COUNT) return false;
+      return isFrameUnlocked(cardId);
+    }
+
+    function getRefundableBuiltinCards() {
+      ensureDefaultUnlockedFrames();
+      return BUILTIN_CARDS
+        .map((c, idx) => ({ card: getEffectiveCard(c), index: idx }))
+        .filter(item => item.index >= DEFAULT_UNLOCKED_FRAME_COUNT && isFrameUnlocked(item.card.id));
+    }
+
+    function getFrameRefundInfo(cardId) {
+      const historyList = Array.isArray(state.heartHistory) ? state.heartHistory : [];
+      const directEntry = historyList.find(h => h && h.type === 'unlock_frame' && h.meta && String(h.meta.cardId) === String(cardId));
+      if (directEntry) {
+        return {
+          mode: 'direct',
+          refundHearts: Math.max(1, Math.round(Math.abs(Number(directEntry.amount) || 0) || getFrameUnlockCost())),
+          historyEntry: directEntry,
+          redemption: null
+        };
+      }
+      const redList = Array.isArray(state.rewardRedemptions) ? state.rewardRedemptions : [];
+      const ticketEntry = redList.find(r => r && r.used && r.usedTarget === `frame:${cardId}`);
+      if (ticketEntry) {
+        return {
+          mode: 'ticket',
+          refundHearts: Math.max(1, Math.round(Number(ticketEntry.cost) || getFrameUnlockCost())),
+          historyEntry: null,
+          redemption: ticketEntry
+        };
+      }
+      return {
+        mode: 'fallback',
+        refundHearts: getFrameUnlockCost(),
+        historyEntry: null,
+        redemption: null
+      };
+    }
+
+    function refundUnlockedFrame(cardId, onSuccess = null) {
+      ensureDefaultUnlockedFrames();
+      if (!isFrameRefundable(cardId)) {
+        showToast(
+          currentLang === 'ja'
+            ? '初期解放の3枠は返還できません。'
+            : 'Không thể hoàn trả 3 khung ảnh mặc định ban đầu!',
+          'warning'
+        );
+        return false;
+      }
+      const baseIdx = BUILTIN_CARDS.findIndex(c => c.id === cardId);
+      const frameNum = String(baseIdx + 1).padStart(2, '0');
+      const card = getEffectiveCard(BUILTIN_CARDS[baseIdx]);
+      const info = getFrameRefundInfo(cardId);
+      const isJaR = currentLang === 'ja';
+      const title = isJaR ? '枠の返還・ハート戻し' : 'Hoàn trả khung ảnh đã mua';
+      const msg = isJaR
+        ? `枠 #${frameNum}（${card.label || card.title || 'Yeosang'}）をロック状態に戻して、+${info.refundHearts} 💖 ハートを受け取りますか？`
+        : `Hoàn trả Khung #${frameNum} (${card.label || card.title || 'Yeosang'}) về trạng thái khóa và nhận lại +${info.refundHearts} 💖 tim?`;
+
+      openConfirm(title, msg, () => {
+        const today = getLocalDateStr();
+        if (state.unlockedFrames) delete state.unlockedFrames[cardId];
+
+        if (info.mode === 'direct' && info.historyEntry && Array.isArray(state.heartHistory)) {
+          const idx = state.heartHistory.findIndex(h => h && h.id === info.historyEntry.id);
+          if (idx !== -1) state.heartHistory.splice(idx, 1);
+        } else if (info.mode === 'ticket' && info.redemption) {
+          state.rewardRedemptions = (state.rewardRedemptions || []).filter(r => r && r.id !== info.redemption.id);
+          let removedHist = false;
+          if (info.redemption.historyId && Array.isArray(state.heartHistory)) {
+            const beforeLen = state.heartHistory.length;
+            state.heartHistory = state.heartHistory.filter(h => h && h.id !== info.redemption.historyId);
+            removedHist = state.heartHistory.length < beforeLen;
+          }
+          if (!removedHist && typeof recordHeartHistory === 'function') {
+            recordHeartHistory('refund_frame', info.refundHearts, today, {
+              cardId,
+              frameNum,
+              frameLabel: BUILTIN_CARDS[baseIdx].label || ''
+            });
+          }
+        } else if (typeof recordHeartHistory === 'function') {
+          recordHeartHistory('refund_frame', info.refundHearts, today, {
+            cardId,
+            frameNum,
+            frameLabel: BUILTIN_CARDS[baseIdx].label || ''
+          });
+        }
+
+        state.cheerHearts = Math.max(0, Math.round((Number(state.cheerHearts) || 0) + info.refundHearts));
+
+        if (activeLightboxCard && activeLightboxCard.id === cardId) {
+          document.getElementById('lightboxBackdrop')?.classList.remove('open');
+          activeLightboxCard = null;
+        }
+
+        saveState();
+        renderCheerGallery();
+        renderCheerWidget();
+        renderGalleryHeartTotal();
+        if (typeof renderRewardsTab === 'function') renderRewardsTab();
+        if (typeof renderHeartHistoryModal === 'function' && document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
+          renderHeartHistoryModal();
+        }
+        if (typeof updateClearHeartsButtons === 'function') updateClearHeartsButtons();
+
+        showToast(
+          isJaR
+            ? `↩️ 枠 #${frameNum} を返還し、+${info.refundHearts} 💖 ハートを受け取りました！`
+            : `↩️ Đã hoàn trả Khung #${frameNum} và nhận lại +${info.refundHearts} 💖 tim!`,
+          'success'
+        );
+        if (typeof onSuccess === 'function') onSuccess();
+      });
+      return true;
+    }
+
+    function updateUnlockPickerHeaderBtn() {
+      const btn = document.getElementById('openUnlockFramePickerBtn');
+      const refundBtn = document.getElementById('openRefundFramePickerBtn');
+      ensureDefaultUnlockedFrames();
+      const total = BUILTIN_CARDS.length;
+      const unlockedCnt = BUILTIN_CARDS.filter(c => isFrameUnlocked(c.id)).length;
+      const lockedCnt = total - unlockedCnt;
+      const refundableCnt = getRefundableBuiltinCards().length;
+      const ticketCnt = typeof getAvailableTickets === 'function' ? getAvailableTickets('frame').length : 0;
+
+      if (btn) {
+        if (lockedCnt <= 0) {
+          btn.textContent = currentLang === 'ja' ? `✨ 全枠解放済み (${total}/${total})` : `✨ Đã mở đủ ${total}/${total} khung`;
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+          const ticketTxt = ticketCnt > 0 ? (currentLang === 'ja' ? ` • 券${ticketCnt}` : ` • ${ticketCnt} thẻ`) : '';
+          btn.textContent = currentLang === 'ja'
+            ? `🔓 枠を解放 (${unlockedCnt}/${total}${ticketTxt})`
+            : `🔓 Mở khung khóa (${unlockedCnt}/${total}${ticketTxt})`;
+        }
+      }
+
+      if (refundBtn) {
+        if (refundableCnt > 0) {
+          refundBtn.style.display = '';
+          refundBtn.textContent = currentLang === 'ja'
+            ? `↩️ 枠を返還 (${refundableCnt})`
+            : `↩️ Hoàn trả khung (${refundableCnt})`;
+        } else {
+          refundBtn.style.display = 'none';
+        }
+      }
+    }
+
+    function unlockSpecificFrame(cardId, mode = 'auto') {
+      ensureDefaultUnlockedFrames();
+      if (!cardId) return false;
+      const baseIdx = BUILTIN_CARDS.findIndex(c => c.id === cardId);
+      if (baseIdx < 0) return false;
+      if (isFrameUnlocked(cardId)) {
+        showToast(currentLang === 'ja' ? 'この枠はすでに解放されています！' : 'Khung này đã được mở khóa rồi!', 'warning');
+        return true;
+      }
+      const frameNum = String(baseIdx + 1).padStart(2, '0');
+      const today = getLocalDateStr();
+      const frameTickets = typeof getAvailableTickets === 'function' ? getAvailableTickets('frame') : [];
+      const unlockedCardObj = getEffectiveCard(BUILTIN_CARDS[baseIdx]);
+
+      if (mode === 'ticket' || (mode === 'auto' && frameTickets.length > 0)) {
+        const ticket = frameTickets[frameTickets.length - 1];
+        if (!ticket) {
+          showToast(currentLang === 'ja' ? '枠解放カードがありません！' : 'Bạn chưa có Thẻ mở khóa khung ảnh trong kho!', 'warning');
+          return false;
+        }
+        ticket.used = true;
+        ticket.usedDate = today;
+        ticket.usedAt = new Date().toISOString();
+        ticket.usedTarget = `frame:${cardId}`;
+        state.unlockedFrames[cardId] = true;
+        saveState();
+        renderCheerGallery();
+        renderCheerWidget();
+        if (typeof renderRewardsTab === 'function') renderRewardsTab();
+        spawnBurst(null, ['🔓', '✨', '💖'], 14);
+        if (state.settings.cuteEffects !== false && typeof launchConfetti === 'function') launchConfetti();
+        if (typeof playCheerAudio === 'function') playCheerAudio(unlockedCardObj);
+        showToast(
+          currentLang === 'ja'
+            ? `🔓 枠解放カードで 枠 #${frameNum} を解放しました！（残り ${frameTickets.length - 1} 枚）`
+            : `🔓 Đã dùng Thẻ mở khung để mở khóa Khung #${frameNum}! (còn ${frameTickets.length - 1} thẻ)`,
+          'pink'
+        );
+        return true;
+      }
+
+      const unlockCost = getFrameUnlockCost();
+      const availHearts = typeof getRedeemableHearts === 'function' ? getRedeemableHearts() : (Number(state.cheerHearts) || 0);
+      if (availHearts < unlockCost) {
+        showToast(
+          currentLang === 'ja'
+            ? `枠 #${frameNum} を解放するには学習ハート ${unlockCost} 💖（または枠解放カード1枚）が必要です！`
+            : `Cần ${unlockCost} 💖 tim học tập (hoặc 1 Thẻ mở khóa khung) để mở Khung #${frameNum}!`,
+          'warning'
+        );
+        return false;
+      }
+
+      state.cheerHearts = Math.max(0, Math.round((Number(state.cheerHearts) || 0) - unlockCost));
+      if (typeof recordHeartHistory === 'function') {
+        recordHeartHistory('unlock_frame', -unlockCost, today, {
+          cardId,
+          frameNum,
+          frameLabel: BUILTIN_CARDS[baseIdx].label || ''
+        });
+      }
+      state.unlockedFrames[cardId] = true;
+      saveState();
+      renderCheerGallery();
+      renderCheerWidget();
+      renderGalleryHeartTotal();
+      if (typeof renderRewardsTab === 'function') renderRewardsTab();
+      if (typeof renderHeartHistoryModal === 'function' && document.getElementById('heartHistoryBackdrop')?.classList.contains('open')) {
+        renderHeartHistoryModal();
+      }
+      if (typeof updateClearHeartsButtons === 'function') updateClearHeartsButtons();
+      spawnBurst(null, ['🔓', '✨', '💖'], 14);
+      if (state.settings.cuteEffects !== false && typeof launchConfetti === 'function') launchConfetti();
+      if (typeof playCheerAudio === 'function') playCheerAudio(unlockedCardObj);
+      showToast(
+        currentLang === 'ja'
+          ? `🔓 枠 #${frameNum} を解放しました！（-${unlockCost} 💖）`
+          : `🔓 Đã mở khóa Khung #${frameNum} thành công! (-${unlockCost} 💖)`,
+        'pink'
+      );
+      return true;
+    }
+
+    let selectedUnlockFrameId = null;
+    let unlockPickerTicketOnly = false;
+
+    function openUnlockFramePickerModal(preferredCardId = null, ticketOnly = false) {
+      const locked = getLockedBuiltinCards();
+      if (!locked.length) {
+        showToast(currentLang === 'ja' ? '🎉 すべての枠がすでに解放されています！' : '🎉 Tất cả 20 khung ảnh đều đã được mở khóa!', 'success');
+        return;
+      }
+      unlockPickerTicketOnly = !!ticketOnly;
+      const isJaU = currentLang === 'ja';
+
+      let backdrop = document.getElementById('unlockFramePickerBackdrop');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'unlockFramePickerBackdrop';
+        backdrop.className = 'modal-backdrop';
+        backdrop.innerHTML = `
+          <div class="modal" style="max-width:580px;">
+            <div class="modal-header">
+              <div>
+                <h3 class="modal-title" id="unlockPickerTitle"></h3>
+                <div style="font-size:12px; color:var(--text-muted);" id="unlockPickerSub"></div>
+              </div>
+              <button type="button" class="icon-btn" id="closeUnlockPickerBtn" aria-label="Đóng">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div id="unlockPickerHint" style="font-size:13px; color:var(--text-muted); margin-bottom:12px; padding:10px 12px; border-radius:10px; background:var(--primary-soft); border:1px solid var(--border);"></div>
+            <div id="unlockPickerGrid" class="unlock-picker-grid"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-sm" id="cancelUnlockPickerBtn"></button>
+              <button type="button" class="btn btn-primary btn-sm" id="confirmUnlockPickerBtn"></button>
+            </div>
+          </div>`;
+        document.body.appendChild(backdrop);
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+        document.getElementById('closeUnlockPickerBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+        document.getElementById('cancelUnlockPickerBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+        document.getElementById('confirmUnlockPickerBtn').addEventListener('click', () => {
+          if (!selectedUnlockFrameId) return;
+          const ok = unlockSpecificFrame(selectedUnlockFrameId, unlockPickerTicketOnly ? 'ticket' : 'auto');
+          if (ok) backdrop.classList.remove('open');
+        });
+      }
+
+      selectedUnlockFrameId = (preferredCardId && locked.some(x => x.card.id === preferredCardId))
+        ? preferredCardId
+        : locked[0].card.id;
+
+      const ticketCnt = typeof getAvailableTickets === 'function' ? getAvailableTickets('frame').length : 0;
+      const availHearts = typeof getRedeemableHearts === 'function' ? getRedeemableHearts() : 0;
+
+      document.getElementById('unlockPickerTitle').textContent = isJaU
+        ? '🔓 解放したい枠を自由に選択'
+        : '🔓 Chọn bất kỳ khung đang khóa để mở';
+      document.getElementById('unlockPickerSub').textContent = isJaU
+        ? `未解放の枠: ${locked.length}件 — 好きな番号を選んで解放できます`
+        : `Còn ${locked.length} khung đang khóa — bạn có thể chọn mở bất kỳ khung nào tùy thích`;
+      document.getElementById('cancelUnlockPickerBtn').textContent = isJaU ? '閉じる' : 'Đóng';
+
+      const unlockCost = getFrameUnlockCost();
+      const hintEl = document.getElementById('unlockPickerHint');
+      if (ticketCnt > 0) {
+        hintEl.innerHTML = isJaU
+          ? `🎟️ <strong>枠解放カード ${ticketCnt}枚</strong> 所持中！下のロック中の枠から好きな1枠を選んで解放してください。`
+          : `🎟️ Bạn đang có <strong>${ticketCnt} Thẻ mở khóa khung</strong>. Hãy bấm chọn bất kỳ khung nào bên dưới để mở ngay!`;
+      } else {
+        hintEl.innerHTML = isJaU
+          ? `💖 学習ハート <strong>${unlockCost} 💖</strong> で好きな枠を1つ解放できます（交換可能残高: <strong>${availHearts} 💖</strong>）。「ご褒美」タブで枠解放カードを交換しても使えます。`
+          : `💖 Có thể mở bất kỳ khung nào bằng <strong>${unlockCost} 💖 tim học tập</strong> (Số dư khả dụng: <strong>${availHearts} 💖</strong>) hoặc đổi <strong>Thẻ mở khóa khung</strong> ở tab Phần thưởng.`;
+      }
+
+      const gridEl = document.getElementById('unlockPickerGrid');
+      const renderPickerItems = () => {
+        gridEl.innerHTML = locked.map(({ card, index }) => {
+          const num = String(index + 1).padStart(2, '0');
+          const isSel = card.id === selectedUnlockFrameId;
+          return `
+            <button type="button" class="unlock-picker-item ${isSel ? 'is-selected' : ''}" data-pick-frame="${escHtml(card.id)}">
+              <span style="font-size:22px;">${isSel ? '🔓' : '🔒'}</span>
+              <strong style="font-size:13px;">${isJaU ? `枠 #${num}` : `Khung #${num}`}</strong>
+              <span style="font-size:11px; color:var(--text-muted); line-height:1.25;">${escHtml(card.label || card.title || 'Yeosang')}</span>
+            </button>`;
+        }).join('');
+
+        gridEl.querySelectorAll('[data-pick-frame]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedUnlockFrameId = btn.dataset.pickFrame;
+            renderPickerItems();
+          });
+        });
+
+        const selObj = locked.find(x => x.card.id === selectedUnlockFrameId) || locked[0];
+        const selNum = String(selObj.index + 1).padStart(2, '0');
+        const okBtn = document.getElementById('confirmUnlockPickerBtn');
+        const canUnlock = ticketCnt > 0 || (!unlockPickerTicketOnly && availHearts >= unlockCost);
+        okBtn.disabled = !canUnlock;
+        if (ticketCnt > 0) {
+          okBtn.textContent = isJaU ? `🔓 枠 #${selNum} をカードで解放` : `🔓 Mở Khung #${selNum} bằng thẻ`;
+        } else {
+          okBtn.textContent = isJaU
+            ? `🔓 枠 #${selNum} を解放 (${unlockCost} 💖)`
+            : `🔓 Mở Khung #${selNum} (${unlockCost} 💖)`;
+        }
+      };
+
+      renderPickerItems();
+      backdrop.classList.add('open');
+    }
+
+    let selectedRefundFrameId = null;
+
+    function openRefundFramePickerModal(preferredCardId = null) {
+      const refundable = getRefundableBuiltinCards();
+      const isJaR = currentLang === 'ja';
+      if (!refundable.length) {
+        showToast(isJaR ? '返還できる購入済みの枠がありません。' : 'Hiện chưa có khung đã mua nào để hoàn trả!', 'warning');
+        return;
+      }
+
+      let backdrop = document.getElementById('refundFramePickerBackdrop');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'refundFramePickerBackdrop';
+        backdrop.className = 'modal-backdrop';
+        backdrop.innerHTML = `
+          <div class="modal" style="max-width:580px;">
+            <div class="modal-header">
+              <div>
+                <h3 class="modal-title" id="refundPickerTitle"></h3>
+                <div style="font-size:12px; color:var(--text-muted);" id="refundPickerSub"></div>
+              </div>
+              <button type="button" class="icon-btn" id="closeRefundPickerBtn" aria-label="Đóng">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div id="refundPickerHint" style="font-size:13px; color:var(--text-muted); margin-bottom:12px; padding:10px 12px; border-radius:10px; background:var(--danger-soft, rgba(244,63,94,0.08)); border:1px solid var(--border);"></div>
+            <div id="refundPickerGrid" class="unlock-picker-grid"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-sm" id="cancelRefundPickerBtn"></button>
+              <button type="button" class="btn btn-danger btn-sm" id="confirmRefundPickerBtn"></button>
+            </div>
+          </div>`;
+        document.body.appendChild(backdrop);
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+        document.getElementById('closeRefundPickerBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+        document.getElementById('cancelRefundPickerBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+        document.getElementById('confirmRefundPickerBtn').addEventListener('click', () => {
+          if (!selectedRefundFrameId) return;
+          const targetId = selectedRefundFrameId;
+          backdrop.classList.remove('open');
+          refundUnlockedFrame(targetId);
+        });
+      }
+
+      selectedRefundFrameId = (preferredCardId && refundable.some(x => x.card.id === preferredCardId))
+        ? preferredCardId
+        : refundable[refundable.length - 1].card.id;
+
+      document.getElementById('refundPickerTitle').textContent = isJaR
+        ? '↩️ 購入済みの枠を返還してハートを戻す'
+        : '↩️ Hoàn trả khung đã mua để nhận lại tim';
+      document.getElementById('refundPickerSub').textContent = isJaR
+        ? `返還可能な枠: ${refundable.length}件（初期3枠を除くすべての解放済み枠）`
+        : `Có thể hoàn trả ${refundable.length} khung đã mua (tất cả khung từ #04 trở đi đã mở khóa)`;
+      document.getElementById('refundPickerHint').innerHTML = isJaR
+        ? '💡 枠を返還すると再びロック（ぼかし表示）状態に戻り、購入時に使用したハートが全額残高へ返還されます。'
+        : '💡 Khi hoàn trả, khung ảnh sẽ trở lại trạng thái khóa (làm mờ) và toàn bộ số tim bạn đã dùng để mua khung đó sẽ được hoàn lại vào số dư.';
+      document.getElementById('cancelRefundPickerBtn').textContent = isJaR ? '閉じる' : 'Đóng';
+
+      const gridEl = document.getElementById('refundPickerGrid');
+      const renderRefundItems = () => {
+        gridEl.innerHTML = refundable.map(({ card, index }) => {
+          const num = String(index + 1).padStart(2, '0');
+          const isSel = card.id === selectedRefundFrameId;
+          const rInfo = getFrameRefundInfo(card.id);
+          return `
+            <button type="button" class="unlock-picker-item ${isSel ? 'is-selected' : ''}" data-pick-refund="${escHtml(card.id)}">
+              <span style="font-size:20px;">${isSel ? '↩️' : '🖼️'}</span>
+              <strong style="font-size:13px;">${isJaR ? `枠 #${num}` : `Khung #${num}`}</strong>
+              <span style="font-size:11px; color:var(--text-muted); line-height:1.25;">${escHtml(card.label || card.title || 'Yeosang')}</span>
+              <span style="font-size:11px; font-weight:700; color:var(--primary);">+${rInfo.refundHearts} 💖</span>
+            </button>`;
+        }).join('');
+
+        gridEl.querySelectorAll('[data-pick-refund]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedRefundFrameId = btn.dataset.pickRefund;
+            renderRefundItems();
+          });
+        });
+
+        const selObj = refundable.find(x => x.card.id === selectedRefundFrameId) || refundable[0];
+        const selNum = String(selObj.index + 1).padStart(2, '0');
+        const selInfo = getFrameRefundInfo(selObj.card.id);
+        const okBtn = document.getElementById('confirmRefundPickerBtn');
+        okBtn.textContent = isJaR
+          ? `↩️ 枠 #${selNum} を返還 (+${selInfo.refundHearts} 💖)`
+          : `↩️ Hoàn trả Khung #${selNum} (+${selInfo.refundHearts} 💖)`;
+      };
+
+      renderRefundItems();
+      backdrop.classList.add('open');
+    }
+
+    document.getElementById('openUnlockFramePickerBtn')?.addEventListener('click', () => {
+      openUnlockFramePickerModal(null, false);
+    });
+    document.getElementById('openRefundFramePickerBtn')?.addEventListener('click', () => {
+      openRefundFramePickerModal(null);
+    });
+
+    function handleSaveSettingsFrameUnlockCost() {
+      const input = document.getElementById('setFrameUnlockCost');
+      const val = normalizeFrameUnlockCost(input?.value);
+      updateFrameUnlockCost(val, true);
+      showToast(
+        currentLang === 'ja'
+          ? `枠の解放ハート数を ${val} 💖 に変更しました！`
+          : `Đã lưu số tim mở khóa khung ảnh là ${val} 💖!`,
+        'success'
+      );
+    }
+
+    document.getElementById('saveSettingsFrameUnlockCostBtn')?.addEventListener('click', handleSaveSettingsFrameUnlockCost);
+    document.getElementById('setFrameUnlockCost')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSaveSettingsFrameUnlockCost();
+      }
+    });
+
     function populateCustomSlotSelect() {
       const sel = document.getElementById('customTargetSlot');
       if (!sel) return;
       const cur = sel.value || 'new';
       let html = `<option value="new">${currentLang === 'ja' ? 'コレクション先頭に新規カードとして追加' : 'Thêm thành thẻ mới ở đầu bộ sưu tập'}</option>`;
       BUILTIN_CARDS.forEach((c, idx) => {
-        html += `<option value="${c.id}">${currentLang === 'ja' ? `枠 #${String(idx + 1).padStart(2, '0')} を上書き (${escHtml(c.label)})` : `Ghi đè vào Khung #${String(idx + 1).padStart(2, '0')} (${escHtml(c.label)})`}</option>`;
+        const unlocked = isFrameUnlocked(c.id);
+        const lockSuffix = unlocked ? '' : (currentLang === 'ja' ? ' 🔒 未解放' : ' 🔒 Đang khóa');
+        html += `<option value="${c.id}" ${unlocked ? '' : 'disabled'}>${currentLang === 'ja' ? `枠 #${String(idx + 1).padStart(2, '0')} を上書き (${escHtml(c.label)})${lockSuffix}` : `Ghi đè vào Khung #${String(idx + 1).padStart(2, '0')} (${escHtml(c.label)})${lockSuffix}`}</option>`;
       });
       sel.innerHTML = html;
-      sel.value = [...sel.options].some(o => o.value === cur) ? cur : 'new';
+      sel.value = [...sel.options].some(o => o.value === cur && !o.disabled) ? cur : 'new';
     }
 
     function renderCheerGallery() {
       applyGalleryFitUI();
+      ensureDefaultUnlockedFrames();
+      updateUnlockPickerHeaderBtn();
       populateCustomSlotSelect();
       const grid = document.getElementById('yeosangGalleryGrid');
-      const cards = getAllCards().map(getEffectiveCard);
+      const allCards = getAllCards().map(getEffectiveCard);
+      const cards = allCards;
       const isContain = galleryFitMode === 'contain';
+      const frameTicketCnt = typeof getAvailableTickets === 'function' ? getAvailableTickets('frame').length : 0;
+      const unlockCost = getFrameUnlockCost();
 
-      grid.innerHTML = cards.map((card, i) => {
+      const cardsHtml = cards.map((card, i) => {
+        const unlocked = isFrameUnlocked(card.id);
+        const refundable = !card.isCustom && isFrameRefundable(card.id);
+        const refundInfo = refundable ? getFrameRefundInfo(card.id) : null;
         const hasSrc = !!card.resolvedSrc && isSafeMediaSrc(card.resolvedSrc);
         const safeSrc = hasSrc ? escHtml(card.resolvedSrc) : '';
         const safeCssSrc = hasSrc ? escHtml(String(card.resolvedSrc).replace(/\\/g, '\\\\')) : '';
@@ -10576,6 +11402,42 @@
           ? ''
           : `object-position:${card.posX}% ${card.posY}%; transform:scale(${card.scale});`;
         const frameCls = card.frameColor ? `frame-${escHtml(card.frameColor)}` : '';
+        const builtinIdx = BUILTIN_CARDS.findIndex(x => x.id === card.id);
+        const numStr = String((builtinIdx >= 0 ? builtinIdx : i) + 1).padStart(2, '0');
+
+        if (!unlocked) {
+          const lockSub = frameTicketCnt > 0
+            ? (currentLang === 'ja' ? `🎟️ カードで解放可 / ${unlockCost} 💖` : `🎟️ Dùng thẻ / ${unlockCost} 💖`)
+            : (currentLang === 'ja' ? `💖 ${unlockCost} ハートで解放` : `💖 Mở khóa (${unlockCost} tim)`);
+          return `
+        <div class="photocard ${frameCls} is-locked" data-card-id="${escHtml(card.id)}">
+          <div class="photocard-art ${isContain ? 'fit-contain' : ''} ${hasSrc ? '' : 'is-fallback'}" data-unlock-card="${escHtml(card.id)}">
+            ${card.sticker ? `<div class="photocard-sticker-corner" aria-hidden="true">${escHtml(card.sticker)}</div>` : ''}
+            ${hasSrc ? `<div class="photocard-blur-bg" style="background-image:url('${safeCssSrc}')"></div>` : ''}
+            ${hasSrc ? `<img class="photocard-img" loading="lazy" decoding="async" src="${safeSrc}" alt="${escHtml(card.title)}" style="${imgStyle}" />` : ''}
+            ${buildPhotocardFallbackHtml(card, false)}
+            <div class="photocard-jp-overlay">${escHtml(card.jp)}</div>
+            <div class="photocard-lock-overlay">
+              <div class="photocard-lock-icon">🔒</div>
+              <div class="photocard-lock-title">${currentLang === 'ja' ? `枠 #${numStr} 未解放` : `Khung #${numStr} đang khóa`}</div>
+              <div class="photocard-lock-sub">${lockSub}</div>
+            </div>
+          </div>
+          <div class="photocard-meta">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div>
+                <div class="photocard-caption photocard-caption-locked">${currentLang === 'ja' ? '🔒 解放して応援メッセージを見る' : '🔒 Mở khóa để xem ảnh & lời cổ vũ'}</div>
+                <div class="photocard-sub">${escHtml(card.label || 'Yeosang')}</div>
+              </div>
+              <span class="badge" style="font-size:10px;">#${numStr}</span>
+            </div>
+            <div class="photocard-tools">
+              <button type="button" class="btn btn-xs btn-pink-soft" style="width:100%; justify-content:center;" data-unlock-card="${escHtml(card.id)}">${currentLang === 'ja' ? `🔓 枠 #${numStr} を解放 (${unlockCost} 💖)` : `🔓 Mở Khung #${numStr} (${unlockCost} 💖)`}</button>
+            </div>
+          </div>
+        </div>`;
+        }
+
         return `
         <div class="photocard ${frameCls}" data-card-id="${escHtml(card.id)}">
           <div class="photocard-art ${isContain ? 'fit-contain' : ''} ${hasSrc ? '' : 'is-fallback'}" data-open-lb="${escHtml(card.id)}">
@@ -10590,9 +11452,9 @@
               <div>
                 <div class="photocard-caption">${escHtml(card.vi || card.title)}</div>
                 ${card.kana ? `<div class="photocard-kana">【${escHtml(card.kana)}】</div>` : ''}
-                <div class="photocard-sub">${escHtml(card.romaji || card.label || '')}</div>
+                <div class="photocard-sub">${escHtml(card.label || card.romaji || '')}</div>
               </div>
-              <span class="badge badge-primary" style="font-size:10px;">#${String(i + 1).padStart(2, '0')}</span>
+              <span class="badge badge-primary" style="font-size:10px;">#${numStr}</span>
             </div>
             <div class="photocard-tools">
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -10600,11 +11462,17 @@
                 <button type="button" class="btn btn-xs" data-frame-id="${escHtml(card.id)}" title="${currentLang === 'ja' ? '位置X/Y・ズーム・応援文を調整' : 'Căn chỉnh vị trí X/Y, zoom và lời chúc'}">${currentLang === 'ja' ? '枠調整' : 'Chỉnh khung'}</button>
                 <button type="button" class="btn btn-xs btn-pink-soft" data-heart-card="${escHtml(card.id)}" title="${currentLang === 'ja' ? 'ハートを送る' : 'Gửi tim'}">💖</button>
               </div>
-              ${card.isCustom ? `<button type="button" class="btn btn-xs btn-danger-soft" data-del-card="${escHtml(card.id)}">${t('btn_delete')}</button>` : ''}
+              ${card.isCustom
+                ? `<button type="button" class="btn btn-xs btn-danger-soft" data-del-card="${escHtml(card.id)}">${t('btn_delete')}</button>`
+                : (refundable
+                    ? `<button type="button" class="btn btn-xs btn-danger-soft" data-refund-card="${escHtml(card.id)}" title="${currentLang === 'ja' ? `この枠を返還して +${refundInfo.refundHearts} 💖 を受け取る` : `Hoàn trả khung này để nhận lại +${refundInfo.refundHearts} 💖`}">${currentLang === 'ja' ? '↩️ 返還' : '↩️ Hoàn trả'}</button>`
+                    : '')}
             </div>
           </div>
         </div>`;
       }).join('');
+
+      grid.innerHTML = cardsHtml;
 
       grid.querySelectorAll('.photocard').forEach(el => {
         const cid = el.dataset.cardId;
@@ -10613,24 +11481,46 @@
         if (img) {
           img.addEventListener('error', () => { art.classList.add('is-fallback'); });
         }
-        el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag-over'); });
+        el.addEventListener('dragover', e => {
+          if (!isFrameUnlocked(cid)) return;
+          e.preventDefault(); el.classList.add('drag-over');
+        });
         el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
         el.addEventListener('drop', async e => {
           e.preventDefault(); el.classList.remove('drag-over');
+          if (!isFrameUnlocked(cid)) {
+            openUnlockFramePickerModal(cid, false);
+            return;
+          }
           const file = e.dataTransfer?.files?.[0];
           if (file && file.type.startsWith('image/')) await saveUploadedImageToCard(cid, file);
         });
       });
 
+      grid.querySelectorAll('[data-unlock-card]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          openUnlockFramePickerModal(el.dataset.unlockCard, false);
+        });
+      });
+      grid.querySelectorAll('[data-open-unlock-picker]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          openUnlockFramePickerModal(null, false);
+        });
+      });
       grid.querySelectorAll('[data-open-lb]').forEach(el => {
         el.addEventListener('click', () => {
-          const found = getAllCards().map(getEffectiveCard).find(c => c.id === el.dataset.openLb);
+          const cid = el.dataset.openLb;
+          if (!isFrameUnlocked(cid)) { openUnlockFramePickerModal(cid, false); return; }
+          const found = getAllCards().map(getEffectiveCard).find(c => c.id === cid);
           if (found) openLightbox(found);
         });
       });
       grid.querySelectorAll('[data-replace-id]').forEach(btn => {
         btn.addEventListener('click', e => {
           e.stopPropagation();
+          if (!isFrameUnlocked(btn.dataset.replaceId)) { openUnlockFramePickerModal(btn.dataset.replaceId, false); return; }
           replacingCardId = btn.dataset.replaceId;
           document.getElementById('singleReplaceInput').click();
         });
@@ -10645,6 +11535,12 @@
         btn.addEventListener('click', e => {
           e.stopPropagation();
           sendHeartToYeosang(btn);
+        });
+      });
+      grid.querySelectorAll('[data-refund-card]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          refundUnlockedFrame(btn.dataset.refundCard);
         });
       });
       grid.querySelectorAll('[data-del-card]').forEach(btn => {
@@ -10665,6 +11561,10 @@
     }
 
     async function saveUploadedImageToCard(cardId, file) {
+      if (!isFrameUnlocked(cardId)) {
+        openUnlockFramePickerModal(cardId, false);
+        return;
+      }
       try {
         const rawUrl = await readFileAsDataUrl(file);
         const img = new Image();
@@ -10689,26 +11589,7 @@
       replacingCardId = null;
     });
 
-    document.getElementById('batchUploadBtn').addEventListener('click', () => {
-      document.getElementById('batchUploadInput').click();
-    });
 
-    document.getElementById('batchUploadInput').addEventListener('change', async (e) => {
-      const files = [...(e.target.files || [])].filter(f => f.type.startsWith('image/')).slice(0, 20);
-      if (!files.length) return;
-      const targets = BUILTIN_CARDS.slice(0, 20);
-      let loaded = 0;
-      // Điền ưu tiên vào các khung trống trước (#7 -> #20), nếu đầy hết thì lần lượt từ #1
-      const emptySlots = targets.filter(c => !getEffectiveCard(c).resolvedSrc);
-      const order = [...emptySlots, ...targets.filter(c => !emptySlots.includes(c))];
-      for (let i = 0; i < files.length; i++) {
-        const slot = order[i % order.length];
-        await saveUploadedImageToCard(slot.id, files[i]);
-        loaded++;
-      }
-      e.target.value = '';
-      showToast(currentLang === 'ja' ? `ヨサンの画像を ${loaded} 枚読み込みました！` : `Đã nạp nhanh ${loaded} ảnh Yeosang vào bộ sưu tập!`, 'pink');
-    });
 
     // Frame Editor Modal
     function updateFramePreview() {
@@ -10727,6 +11608,10 @@
     }
 
     function openFrameEditor(cardId) {
+      if (!isFrameUnlocked(cardId)) {
+        openUnlockFramePickerModal(cardId, false);
+        return;
+      }
       const base = getAllCards().find(c => c.id === cardId);
       if (!base) return;
       const eff = getEffectiveCard(base);
@@ -10782,6 +11667,10 @@
     });
 
     function openLightbox(card) {
+      if (card && !isFrameUnlocked(card.id)) {
+        openUnlockFramePickerModal(card.id, false);
+        return;
+      }
       activeLightboxCard = card;
       document.getElementById('lightboxTitle').textContent = card.title || 'YEOSANG • 여상';
       const art = document.getElementById('lightboxArt');
@@ -10948,6 +11837,11 @@
       const sticker = document.getElementById('customSticker').value || '';
       const cleanImgUrl = resizeImageToDataUrl(uploadedCustomImg, 960, 0.88);
       if (targetSlot !== 'new') {
+        if (!isFrameUnlocked(targetSlot)) {
+          showToast(currentLang === 'ja' ? 'この枠はまだロック中です！先に解放してください。' : 'Khung này đang bị khóa! Hãy mở khóa khung trước khi ghi đè.', 'warning');
+          openUnlockFramePickerModal(targetSlot, false);
+          return;
+        }
         try {
           await idbSetImage(targetSlot, cleanImgUrl);
           idbImageMap[targetSlot] = cleanImgUrl;
@@ -11043,6 +11937,8 @@
       document.getElementById('setFreezeInterest').checked = !!s.freezeInterestOnRestDay;
       document.getElementById('setAllowSurplus').checked = !!s.allowSurplusCarry;
       document.getElementById('setCuteEffects').checked = s.cuteEffects !== false;
+      const setFrameCostEl = document.getElementById('setFrameUnlockCost');
+      if (setFrameCostEl) setFrameCostEl.value = getFrameUnlockCost();
       renderTargetHistoryList();
       if (typeof updateClearHeartsButtons === 'function') updateClearHeartsButtons();
     }
@@ -11084,6 +11980,7 @@
         hist[oldStart <= todayStr ? oldStart : todayStr] = oldTarget;
       }
 
+      const frameUnlockCost = normalizeFrameUnlockCost(document.getElementById('setFrameUnlockCost')?.value);
       state.settings = {
         ...state.settings,
         startDate,
@@ -11093,8 +11990,16 @@
         interestMode: document.getElementById('setInterestMode').value,
         freezeInterestOnRestDay: document.getElementById('setFreezeInterest').checked,
         allowSurplusCarry: document.getElementById('setAllowSurplus').checked,
-        cuteEffects: document.getElementById('setCuteEffects').checked
+        cuteEffects: document.getElementById('setCuteEffects').checked,
+        frameUnlockCost
       };
+      if (Array.isArray(state.rewards)) {
+        state.rewards.forEach(r => {
+          if (r && (r.id === 'rew_frame' || (typeof getTicketTypeFromItem === 'function' && getTicketTypeFromItem(r) === 'frame'))) {
+            r.cost = frameUnlockCost;
+          }
+        });
+      }
       saveState(); renderAll(); renderAmbientEffects();
       checkDailyGoalReward();
 
@@ -11130,6 +12035,7 @@
           const mergedSettings = { ...defaultState().settings, ...(parsed.settings || {}) };
           mergedSettings.dailyTargetHistory = normalizeTargetHistory(parsed.settings && parsed.settings.dailyTargetHistory);
           mergedSettings.streakRules = normalizeStreakRules(parsed.settings && parsed.settings.streakRules);
+          mergedSettings.frameUnlockCost = normalizeFrameUnlockCost(parsed.settings && parsed.settings.frameUnlockCost);
           const rewardCategories = normalizeRewardCategories(parsed.rewardCategories);
           state = {
             ...defaultState(),
@@ -11151,7 +12057,10 @@
             customVocab: toSafeArray(parsed.customVocab),
             rewardCategories,
             rewards: normalizeRewards(parsed.rewards, rewardCategories),
-            rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions)
+            rewardRedemptions: normalizeRewardRedemptions(parsed.rewardRedemptions),
+            unlockedFrames: normalizeUnlockedFrames(parsed.unlockedFrames),
+            frames3DefaultMigrationV1: !!parsed.frames3DefaultMigrationV1,
+            ticketRewardsV1: !!parsed.ticketRewardsV1
           };
           if (typeof ensureStreakState === 'function') ensureStreakState();
           lastTodayPct = null;
@@ -11265,6 +12174,24 @@
           icon: rIcon,
           cls: 'is-redeem',
           title: isJaH ? `ご褒美交換: ${rName}` : `Đổi thưởng: ${rName}`,
+          detail: whenStr
+        };
+      }
+      if (item.type === 'unlock_frame') {
+        const fNum = m.frameNum ? `#${m.frameNum}` : '';
+        return {
+          icon: '🔓',
+          cls: 'is-redeem',
+          title: isJaH ? `ヨサン枠解放 ${fNum}`.trim() : `Mở khóa khung Yeosang ${fNum}`.trim(),
+          detail: whenStr
+        };
+      }
+      if (item.type === 'refund_frame') {
+        const fNum = m.frameNum ? `#${m.frameNum}` : '';
+        return {
+          icon: '↩️',
+          cls: 'is-send',
+          title: isJaH ? `ヨサン枠返還 ${fNum}`.trim() : `Hoàn trả khung Yeosang ${fNum}`.trim(),
           detail: whenStr
         };
       }
@@ -11470,6 +12397,28 @@
       }
 
       const info = getHeartHistoryEntryDisplay(target);
+      if (target.type === 'unlock_frame') {
+        const refundAmt = Math.abs(Number(target.amount) || 0);
+        const cardIdToLock = target.meta && target.meta.cardId;
+        const msg = currentLang === 'ja'
+          ? `「${info.title}」を取り消して +${refundAmt} ハートを返還し、枠をロックに戻しますか？`
+          : `Hoàn tác "${info.title}", hoàn lại +${refundAmt} tim và khóa lại khung này?`;
+        openConfirm(t('confirm_del_heart_entry_title'), msg, () => {
+          const idx = (state.heartHistory || []).findIndex(x => x && x.id === entryId);
+          if (idx !== -1) state.heartHistory.splice(idx, 1);
+          if (cardIdToLock && state.unlockedFrames) delete state.unlockedFrames[cardIdToLock];
+          state.cheerHearts = Math.max(0, (Number(state.cheerHearts) || 0) + refundAmt);
+          saveState();
+          renderCheerGallery();
+          renderCheerWidget();
+          renderGalleryHeartTotal();
+          renderHeartHistoryModal();
+          if (typeof renderRewardsTab === 'function') renderRewardsTab();
+          updateClearHeartsButtons();
+          showToast(currentLang === 'ja' ? `+${refundAmt} ハートを返還しました` : `Đã hoàn lại +${refundAmt} tim & khóa lại khung!`, 'success');
+        });
+        return;
+      }
       if (target.type === 'reward_redeem') {
         if (typeof ensureRewardState === 'function') ensureRewardState();
         const linked = (state.rewardRedemptions || []).find(r => r.historyId === target.id);
@@ -12943,6 +13892,16 @@
     let rewardSort = 'default';
     let pendingRedeemId = null;
 
+    function getTicketTypeFromItem(item) {
+      if (!item) return null;
+      const rid = String(item.rewardId || item.id || '').toLowerCase();
+      const name = String(item.name || '').toLowerCase();
+      if (rid === 'rew_waive' || name.includes('miễn lãi') || name.includes('免除')) return 'waive';
+      if (rid === 'rew_rest' || name.includes('nghỉ ngơi') || name.includes('thẻ nghỉ') || name.includes('ngủ nướng') || name.includes('お休み')) return 'rest';
+      if (rid === 'rew_frame' || name.includes('mở khóa khung') || name.includes('mở khung') || name.includes('枠解放')) return 'frame';
+      return null;
+    }
+
     function ensureRewardState() {
       if (!Array.isArray(state.rewardCategories) || !state.rewardCategories.length) {
         state.rewardCategories = DEFAULT_REWARD_CATEGORIES.map(c => ({ ...c }));
@@ -12953,6 +13912,84 @@
       if (!Array.isArray(state.rewardRedemptions)) {
         state.rewardRedemptions = [];
       }
+      // Tự động bổ sung Thẻ miễn lãi & Thẻ mở khóa khung cho dữ liệu cũ (chỉ chạy 1 lần)
+      if (!state.ticketRewardsV1) {
+        const hasWaive = state.rewards.some(r => getTicketTypeFromItem(r) === 'waive');
+        const hasFrame = state.rewards.some(r => getTicketTypeFromItem(r) === 'frame');
+        const hasRest = state.rewards.some(r => getTicketTypeFromItem(r) === 'rest');
+        const defRest = DEFAULT_REWARD_ITEMS.find(r => r.id === 'rew_rest');
+        const defWaive = DEFAULT_REWARD_ITEMS.find(r => r.id === 'rew_waive');
+        const defFrame = DEFAULT_REWARD_ITEMS.find(r => r.id === 'rew_frame');
+        if (!hasRest && defRest) state.rewards.push({ ...defRest });
+        if (!hasWaive && defWaive) state.rewards.push({ ...defWaive });
+        if (!hasFrame && defFrame) state.rewards.push({ ...defFrame, cost: getFrameUnlockCost() });
+        state.ticketRewardsV1 = true;
+      }
+    }
+
+    function getAvailableTickets(type) {
+      ensureRewardState();
+      return (state.rewardRedemptions || []).filter(item => !item.used && getTicketTypeFromItem(item) === type);
+    }
+
+    function requireAndConsumeTicket(type, dateStr) {
+      const isWaive = type === 'waive';
+      const flagKey = isWaive ? 'waiveInterest' : 'isRestDay';
+      const ticketKey = isWaive ? 'waiveTicketId' : 'restTicketId';
+      const label = isWaive
+        ? (currentLang === 'ja' ? '利子免除カード' : 'Thẻ miễn lãi')
+        : (currentLang === 'ja' ? 'お休みカード' : 'Thẻ nghỉ ngơi');
+      const icon = isWaive ? '🌸' : '🛌';
+
+      const existing = normalizeDay(state.days[dateStr]);
+      if (existing[flagKey] && existing[ticketKey]) return true;
+
+      const available = getAvailableTickets(type);
+      if (!available.length) {
+        showToast(
+          currentLang === 'ja'
+            ? `⚠️ ${label}がありません！先に「ご褒美」タブで交換してください。`
+            : `⚠️ Bạn chưa có ${label}! Hãy vào tab Phần thưởng để đổi thẻ trước khi đánh dấu.`,
+          'warning'
+        );
+        return false;
+      }
+
+      const dObj = ensureDay(dateStr);
+      const ticket = available[available.length - 1];
+      ticket.used = true;
+      ticket.usedDate = dateStr;
+      ticket.usedAt = new Date().toISOString();
+      ticket.usedTarget = `${type}:${dateStr}`;
+      dObj[ticketKey] = ticket.id;
+
+      showToast(
+        currentLang === 'ja'
+          ? `${icon} ${label}を1枚使用しました（残り ${available.length - 1} 枚）`
+          : `${icon} Đã dùng 1 ${label} cho ngày ${formatDisplayDate(dateStr)} (còn ${available.length - 1} thẻ)`,
+        'success'
+      );
+      return true;
+    }
+
+    function refundTicketForDate(type, dateStr) {
+      const isWaive = type === 'waive';
+      const ticketKey = isWaive ? 'waiveTicketId' : 'restTicketId';
+      const dObj = ensureDay(dateStr);
+      const tid = dObj[ticketKey];
+      let refunded = false;
+      if (tid) {
+        const found = (state.rewardRedemptions || []).find(x => x.id === tid);
+        if (found) {
+          found.used = false;
+          found.usedDate = '';
+          found.usedAt = '';
+          found.usedTarget = '';
+          refunded = true;
+        }
+        dObj[ticketKey] = '';
+      }
+      return refunded;
     }
 
     // Tổng số tim đến từ nút "Gửi tim 💖" (không tính vào số dư đổi thưởng)
@@ -13102,10 +14139,25 @@
           const statusBadge = item.used
             ? `<span class="reward-status-badge is-used">${isJaR ? '使用済み' : 'Đã dùng'}</span>`
             : `<span class="reward-status-badge is-unused">${isJaR ? '未使用チケット' : 'Chưa dùng'}</span>`;
+          const ticketType = getTicketTypeFromItem(item);
           const toggleLabel = item.used
             ? (isJaR ? '未使用に戻す' : 'Chưa dùng')
             : (isJaR ? '✓ 使用済みにする' : '✓ Đánh dấu đã dùng');
           const refundLabel = isJaR ? '↩ 返還' : '↩ Hoàn tim';
+          let usageDetail = '';
+          if (item.used && item.usedTarget) {
+            if (item.usedTarget.startsWith('frame:')) {
+              const cid = item.usedTarget.slice(6);
+              usageDetail = isJaR ? ` • ${getFrameDisplayLabel(cid)} 解放済み` : ` • Đã mở ${getFrameDisplayLabel(cid)}`;
+            } else if (item.usedDate) {
+              usageDetail = isJaR ? ` • ${formatDisplayDate(item.usedDate)} に使用` : ` • Dùng cho ngày ${formatDisplayDate(item.usedDate)}`;
+            }
+          }
+          const actionBtnHtml = (ticketType === 'frame' && !item.used)
+            ? `<button type="button" class="btn btn-primary btn-sm" data-rr-use-frame="${escHtml(item.id)}">${isJaR ? '🔓 枠を選んで解放' : '🔓 Chọn khung để mở'}</button>`
+            : ((ticketType === 'rest' || ticketType === 'waive') && !item.used
+                ? `<span class="badge badge-primary" style="font-size:11px;">${isJaR ? 'カレンダーで自動消費' : 'Tự dùng khi đánh dấu'}</span>`
+                : `<button type="button" class="btn btn-sm" data-rr-toggle="${escHtml(item.id)}">${escHtml(toggleLabel)}</button>`);
 
           return `
             <div class="reward-hist-item ${item.used ? 'is-used' : ''}">
@@ -13113,11 +14165,11 @@
                 <div class="reward-hist-icon" aria-hidden="true">${escHtml(item.icon)}</div>
                 <div class="reward-hist-info">
                   <div class="reward-hist-name">${escHtml(item.name)} ${statusBadge}</div>
-                  <div class="reward-hist-meta">${formatDisplayDate(item.date)} • -${item.cost} 💖</div>
+                  <div class="reward-hist-meta">${formatDisplayDate(item.date)} • -${item.cost} 💖${escHtml(usageDetail)}</div>
                 </div>
               </div>
               <div class="reward-hist-actions">
-                <button type="button" class="btn btn-sm" data-rr-toggle="${escHtml(item.id)}">${escHtml(toggleLabel)}</button>
+                ${actionBtnHtml}
                 <button type="button" class="btn btn-danger-soft btn-sm" data-rr-refund="${escHtml(item.id)}">${escHtml(refundLabel)}</button>
               </div>
             </div>`;
@@ -13179,6 +14231,13 @@
         const idx = state.rewards.findIndex(r => r.id === editId);
         if (idx !== -1) {
           state.rewards[idx] = { ...state.rewards[idx], name, cost, icon, category, maxRedemptions, desc };
+          if (editId === 'rew_frame' || (typeof getTicketTypeFromItem === 'function' && getTicketTypeFromItem(state.rewards[idx]) === 'frame')) {
+            if (!state.settings || typeof state.settings !== 'object') state.settings = defaultState().settings;
+            state.settings.frameUnlockCost = cost;
+            const setInput = document.getElementById('setFrameUnlockCost');
+            if (setInput) setInput.value = cost;
+            if (typeof renderCheerGallery === 'function') renderCheerGallery();
+          }
           showToast(currentLang === 'ja' ? 'ご褒美を更新しました！' : 'Đã cập nhật phần thưởng!', 'success');
         }
       } else {
@@ -13285,6 +14344,9 @@
         date: today,
         createdAt: nowIso,
         used: false,
+        usedDate: '',
+        usedAt: '',
+        usedTarget: '',
         historyId: createdHistId
       });
 
@@ -13306,15 +14368,38 @@
           : `Đã đổi thành công "${item.name}"! (-${item.cost} 💖)`,
         'pink'
       );
+      if (getTicketTypeFromItem(item) === 'frame' && typeof openUnlockFramePickerModal === 'function' && getLockedBuiltinCards().length > 0) {
+        setTimeout(() => openUnlockFramePickerModal(null, true), 260);
+      }
     }
 
     function toggleRedemptionUsed(redemptionId) {
       ensureRewardState();
       const target = state.rewardRedemptions.find(r => r.id === redemptionId);
       if (!target) return;
+      const tType = getTicketTypeFromItem(target);
+      if (target.used && target.usedTarget && (tType === 'rest' || tType === 'waive')) {
+        showToast(
+          currentLang === 'ja'
+            ? `このカードは ${formatDisplayDate(target.usedDate)} に使用中です。カレンダーで解除すると自動で戻ります！`
+            : `Thẻ này đang gắn với ngày ${formatDisplayDate(target.usedDate)}. Hãy bỏ đánh dấu ngày đó để hệ thống tự hoàn thẻ!`,
+          'warning'
+        );
+        return;
+      }
+      if (target.used && target.usedTarget && tType === 'frame') {
+        showToast(
+          currentLang === 'ja'
+            ? 'このカードは枠の解放に使用済みです。'
+            : 'Thẻ này đã dùng để mở khóa khung ảnh nên không thể đổi về chưa dùng.',
+          'warning'
+        );
+        return;
+      }
       target.used = !target.used;
       saveState();
       renderRewardsTab();
+      renderAll();
       showToast(
         target.used
           ? (currentLang === 'ja' ? '使用済みにしました ✓' : 'Đã đánh dấu sử dụng quà ✓')
@@ -13327,6 +14412,23 @@
       ensureRewardState();
       const target = state.rewardRedemptions.find(r => r.id === redemptionId);
       if (!target) return;
+      const tType = getTicketTypeFromItem(target);
+      if (target.used && target.usedTarget && (tType === 'rest' || tType === 'waive')) {
+        showToast(
+          currentLang === 'ja'
+            ? `先に ${formatDisplayDate(target.usedDate)} の設定を解除してから返還してください。`
+            : `Thẻ đang dùng cho ngày ${formatDisplayDate(target.usedDate)}. Hãy hủy đánh dấu ngày đó trước khi hoàn tim!`,
+          'warning'
+        );
+        return;
+      }
+      if (target.used && target.usedTarget && tType === 'frame') {
+        const usedCardId = String(target.usedTarget).startsWith('frame:') ? String(target.usedTarget).slice(6) : '';
+        if (usedCardId && typeof isFrameRefundable === 'function' && isFrameRefundable(usedCardId) && typeof refundUnlockedFrame === 'function') {
+          refundUnlockedFrame(usedCardId);
+          return;
+        }
+      }
 
       const msg = currentLang === 'ja'
         ? `「${target.name}」の交換を取り消して、+${target.cost} ハートを戻しますか？`
@@ -13361,8 +14463,8 @@
 
     function resetDefaultRewards() {
       const msg = currentLang === 'ja'
-        ? 'ご褒美リストを初期の5件に戻しますか？（交換済み履歴は残ります）'
-        : 'Khôi phục danh sách phần thưởng về 5 món mẫu ban đầu? (Kho quà đã đổi vẫn giữ nguyên.)';
+        ? 'ご褒美リストを初期の7件（お休み・利子免除・枠解放カード含む）に戻しますか？（交換済み履歴は残ります）'
+        : 'Khôi phục danh sách phần thưởng về 7 món mẫu ban đầu (gồm Thẻ nghỉ ngơi, Thẻ miễn lãi & Thẻ mở khung)? (Kho quà đã đổi vẫn giữ nguyên.)';
       openConfirm(
         currentLang === 'ja' ? '初期リストに戻す' : 'Khôi phục phần thưởng mẫu',
         msg,
@@ -13697,6 +14799,8 @@
       });
 
       document.getElementById('rewardHistoryList')?.addEventListener('click', (e) => {
+        const useFrameBtn = e.target.closest('[data-rr-use-frame]');
+        if (useFrameBtn) { openUnlockFramePickerModal(null, true); return; }
         const toggleBtn = e.target.closest('[data-rr-toggle]');
         if (toggleBtn) { toggleRedemptionUsed(toggleBtn.dataset.rrToggle); return; }
         const refundBtn = e.target.closest('[data-rr-refund]');
